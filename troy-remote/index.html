@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troy Remote for Android</title>
+<meta name="description" content="Troy Remote: the Android companion app for Triton. Talk to Troy, control your PC and get alerts on your phone. This app is not Triton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../docs/docs.css?v=17">
+<style>
+  /* Troy Remote page only (same layout as /lab/). Shared tokens and the top bar come from docs.css. */
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle, rgba(163, 177, 186, 0.22) 1.4px, transparent 1.8px),
+      radial-gradient(circle, rgba(163, 177, 186, 0.10) 1px, transparent 1.4px);
+    background-size: 150px 150px, 30px 30px;
+    background-attachment: fixed;
+  }
+  .up { max-width: 1040px; margin: 0 auto; padding: 72px 32px 112px; }
+  .up-hero { margin-bottom: 56px; }
+  .up-hero h1 { margin: 18px 0 20px; font-size: clamp(40px, 11vw, 104px); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--fg-strong); }
+  .up-hero h1 .dot { color: var(--accent); }
+  .up-hero .lead { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--fg-body); }
+  .up-hero .page-meta { margin-top: 24px; }
+
+  /* "This is not Triton": shown near the top and again next to the download button */
+  .not-triton { max-width: 760px; margin: 0 0 56px; padding: 18px 20px; border-radius: 14px; border: 1px solid #5A3A1E; border-left: 4px solid #F2B533; background: #18140D; }
+  .not-triton h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-strong); }
+  .not-triton h2 svg { flex: none; color: #F2B533; }
+  .not-triton p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg-body); }
+  .not-triton p + p { margin-top: 8px; }
+  .not-triton a { color: #F2B533; font-weight: 600; }
+
+  .feature { max-width: 760px; padding-top: 40px; border-top: 1px solid var(--line-soft); }
+  .feature + .feature { margin-top: 64px; }
+  .feature h2 { margin: 10px 0 14px; font-size: 36px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg-strong); }
+  .feature .doc > p:first-of-type { font-size: 17px; }
+  .feature .doc h3 { margin-top: 32px; }
+
+  /* Download block */
+  .dl { max-width: 760px; margin: 0 0 72px; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); }
+  .dl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .dl-head h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg-strong); }
+  .dl-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 16px var(--sans); text-decoration: none; }
+  .dl-btn:hover { background: #8CC4D8; color: var(--bg); }
+  .dl-btn small { font-family: var(--mono); font-size: 12px; font-weight: 400; opacity: 0.8; }
+  .dl-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--fg-dim); }
+  .dl-facts b { font-weight: 600; color: var(--fg-body); }
+  .dl .not-triton { margin: 20px 0 0; padding: 14px 16px; }
+  .dl .not-triton p { font-size: 15px; }
+  .sha { margin: 16px 0 0; font-size: 13px; color: var(--fg-muted); }
+  .sha code { display: block; margin-top: 4px; font-family: var(--mono); font-size: 12px; color: var(--fg-dim); overflow-wrap: anywhere; }
+
+  .steps { margin: 0; padding-left: 22px; }
+  .steps li { margin: 0 0 10px; line-height: 1.6; }
+  .note { margin: 20px 0 0 !important; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); font-size: 15px; line-height: 1.6; }
+
+  .site-footer { max-width: 1040px; margin: 0 auto; }
+  @media (max-width: 1024px) { .topbar .brand a + a { display: none; } }
+  @media (max-width: 640px) {
+    .up { padding: 40px 16px 80px; }
+    .up-hero { margin-bottom: 40px; }
+    .not-triton { margin-bottom: 40px; }
+    .dl { padding: 18px; margin-bottom: 48px; }
+    .dl-btn { width: 100%; justify-content: center; }
+    .topbar .brand a + a { display: none; }
+    .topbar .links > a:first-of-type { display: inline-flex; }
+    .up-hero .lead { font-size: 16px; }
+    .feature h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand" style="display:flex"><a href="../" style="text-decoration:none"><b>Strombos</b></a><a href="./" style="text-decoration:none"><span>Troy Remote</span></a></div>
+  <nav class="links" aria-label="Site"><details class="proj"><summary aria-label="Project: Triton. Switch project">Triton<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="proj-menu"><span class="t">Projects</span><a href="../">Triton<small>Current</small></a><a href="../anasynthe/">Anasynthe</a></div></details><a href="../docs/">Docs</a><a href="../upcoming/">Upcoming</a><a href="../lab/">Lab</a><a href="../#download">Download</a></nav>
+</header>
+
+<main class="up" id="main">
+
+  <div class="up-hero">
+    <span class="eyebrow">Triton · Android companion app</span>
+    <h1>Troy Remote<span class="dot">.</span></h1>
+    <p class="lead">An Android app for your phone that links to Triton on your PC. Talk to Troy, control the PC, and get Troy's replies and emergency alerts on your phone.</p>
+    <div class="page-meta"><span class="pill accent">Android 8.0+</span><span class="pill">APK</span><span class="pill">Version 1.0.476948</span></div>
+  </div>
+
+  <section class="not-triton" aria-labelledby="not-triton">
+    <h2 id="not-triton"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>Troy Remote is not Triton</h2>
+    <p><strong>Triton</strong> is the desktop shell. It runs on your PC and needs Java 21 or higher. <strong>Troy Remote</strong> is a separate Android app that only connects to a Triton that's already running on your PC. Installing it on your phone doesn't give you Triton.</p>
+    <p>Looking for Triton itself? <a href="../#download">Download Triton for your PC</a>.</p>
+  </section>
+
+  <section class="dl" aria-labelledby="download">
+    <div class="dl-head"><h2 id="download">Download Troy Remote</h2><span class="pill">Android</span></div>
+    <a class="dl-btn" href="TroyRemote-1.0.476948.apk" download type="application/vnd.android.package-archive"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download APK <small>2.9 MB</small></a>
+    <ul class="dl-facts">
+      <li><b>Version</b> 1.0.476948</li>
+      <li><b>Needs</b> Android 8.0 or later</li>
+      <li><b>Pairs with</b> Triton running on your PC</li>
+    </ul>
+    <div class="not-triton" role="note">
+      <p><strong>This is not Triton.</strong> This APK is the phone app only. It does nothing without Triton on a PC. To get Triton, <a href="../#download">download it from the homepage</a>.</p>
+    </div>
+    <p class="sha">SHA-256<code>5443bddb5ddeefeccc44d2f12ec49f96e48a6a2fa5385c1e529fe50035eabf4e</code></p>
+  </section>
+
+  <section class="feature" aria-labelledby="install">
+    <div class="doc">
+      <span class="eyebrow">Get started</span>
+      <h2 id="install">Install and pair</h2>
+      <ol class="steps">
+        <li>Open this page on your Android phone and tap <strong>Download APK</strong>.</li>
+        <li>Open the downloaded file. Android may ask you to allow installs from unknown sources for your browser or file manager. Allow it, then tap <strong>Install</strong>.</li>
+        <li>On your PC, open Triton's Quick Panel and choose <strong>Remote</strong>. Triton shows a QR code.</li>
+        <li>In Troy Remote, scan that QR code. You can also paste the link, or open it from your camera app.</li>
+      </ol>
+      <p class="note">Your phone and PC need to be on the same Wi-Fi, or both on <a href="https://tailscale.com/">Tailscale</a> when you're away from home. Troy Remote talks straight to your PC. There's no cloud service in between and no port forwarding. A plain <code>http</code> link only pairs with an address on your own network or Tailscale. Anything else needs an <code>https</code> link.</p>
+      <p class="note"><strong>Encryption:</strong> on a plain same-Wi-Fi link, traffic between your phone and PC, including voice, isn't encrypted. Over Tailscale's <code>https://…ts.net</code> address it is. Use Tailscale for anything sensitive.</p>
+      <p class="note"><strong>Had an earlier test build?</strong> Any version installed before 1.0.476948 was signed with a different key. Uninstall it once, install this one, and pair again.</p>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="what">
+    <div class="doc">
+      <span class="eyebrow">What it does</span>
+      <h2 id="what">Your PC, on your phone</h2>
+      <p>Troy Remote shows your PC's own remote pages, so updating Triton updates the remote too.</p>
+      <ul>
+        <li><strong>Converse with Troy:</strong> chat with Troy, or talk to him by voice. Speech uses Android's own recognizer and voice, so it works on your home network without HTTPS.</li>
+        <li><strong>Control the PC:</strong> Keyboard, Mouse and Power (lock, restart, power down). Power actions need a press-and-hold to confirm.</li>
+        <li><strong>Open apps</strong> on the PC from your phone, and send Troy a photo from your camera or gallery in Converse.</li>
+        <li><strong>Troy's replies</strong> arrive as notifications while the app isn't open.</li>
+        <li><strong>Talk Hub notifications:</strong> while a bubble is still on the PC's screen, its options appear as buttons in the notification.</li>
+        <li><strong>Emergency alerts</strong> with <strong>Acknowledge</strong>. Acknowledging closes the alert on the PC and on every other device. They need Triton's emergency alert feeds set up on your PC. When your phone is locked or its screen is off, the alert fills the screen. While you're using the phone, it shows as a banner. On Android 14 and later, allow full-screen notifications for Troy Remote.</li>
+        <li><strong>PC not responding:</strong> an alarm when Triton stops answering without having said it was shutting down. A planned shutdown doesn't set it off.</li>
+        <li><strong>Updates:</strong> when the Triton on your PC includes a newer build of Troy Remote, the app offers it and hands it to Android's installer.</li>
+      </ul>
+
+      <h3>Coming with the next Triton update</h3>
+      <p>The app is ready for this, but the PC side isn't in the public Triton yet:</p>
+      <ul>
+        <li><strong>Answer calls on your phone</strong>, if you've set up Triton's phone line with your own Twilio or SignalWire number. Calls will have mute, speaker, keypad and hang up, or can be declined, forwarded or handed to Troy.</li>
+      </ul>
+
+      <h3>Locked phone</h3>
+      <p>Buttons that act on the PC, such as Talk Hub options, only work with the phone unlocked. <strong>Acknowledge</strong> on an emergency alert works while it's locked.</p>
+
+      <h3>Staying linked</h3>
+      <p>To deliver alerts and replies while the app is closed, Troy Remote keeps a small "Linked to …" notification. You can turn the link off from that notification, or from the app's "Pairing &amp; alerts" shortcut (long-press its icon).</p>
+
+      <h3>Permissions</h3>
+      <ul>
+        <li><strong>Microphone</strong>, to talk to Troy.</li>
+        <li><strong>Notifications</strong> and <strong>full-screen alerts</strong>, for replies and emergency alerts.</li>
+        <li><strong>Run in the background</strong> and <strong>start at boot</strong>, to stay linked to your PC.</li>
+        <li><strong>Unrestricted battery use</strong>, so alerts and "PC not responding" still ring while the phone sleeps.</li>
+        <li><strong>Install apps</strong>, only to install Troy Remote updates from your PC.</li>
+      </ul>
+      <p>The in-app QR scanner uses Google Play services. Without them, paste the link instead.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>Triton is a project by Strombos</span>
+  <span>© 2026 Strombos</span>
+</footer>
+</body>
+</html>
