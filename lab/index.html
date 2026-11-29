@@ -140,6 +140,19 @@
   .jump a svg { margin-left: 6px; opacity: 0.7; }
 
   /* Troy Remote: a card that takes you to its own page (/troy-remote/) */
+  /* Lens mode: layout previews of the glasses HUD (black = clear on see-through glasses) */
+  .lens-shots { margin: 24px 0 8px; }
+  .lens-shots figure { margin: 0; }
+  .lens-shots a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .lens-shots a:hover { border-color: var(--accent); }
+  .lens-shots img { display: block; width: 100%; height: auto; }
+  .lens-shots figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--fg-dim); }
+  .lens-shots figcaption b { font-weight: 600; color: var(--fg-strong); }
+  .lens-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .lens-row .zoom { font-size: 12px; color: var(--fg-muted); }
+  .lens-shots .credit { margin: 12px 0 0 !important; font-size: 13px; color: var(--fg-muted); }
+  @media (max-width: 640px) { .lens-row { grid-template-columns: 1fr; } }
+
   .tr-title a { color: inherit; text-decoration: none; }
   .tr-title a:hover { color: var(--accent); }
   .nt { margin-top: 16px !important; padding-left: 12px; border-left: 3px solid #F2B533; font-size: 15px !important; color: var(--fg-dim); }
@@ -174,6 +187,7 @@
       <li class="t" aria-hidden="true">Jump to</li>
       <li><a href="#feed-analytic">Feed Analytic Framework</a></li>
       <li><a href="#watch-companion">Watch companion</a></li>
+      <li><a href="#lens-mode">Lens mode</a></li>
       <li><a href="../troy-remote/">Troy Remote<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></li>
     </ul>
   </nav>
@@ -265,6 +279,42 @@
         <div class="skill-dl-head"><h3>Download the skill</h3><span class="pill beta">Beta</span></div>
         <button type="button" class="dl-btn" disabled aria-disabled="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>No release available</button>
         <p class="dl-note"><strong>Notice:</strong> Watch companion uses your default LLM. On an online LLM it can be costly, because Troy keeps sending it a look every few seconds for as long as he watches.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="lens-mode" aria-labelledby="lens-mode-title" data-jump="lens-mode">
+    <div class="doc">
+      <span class="eyebrow">Troy Remote · Experimental</span>
+      <h2 id="lens-mode-title">Lens mode</h2>
+      <p>Lens puts Troy on your AR glasses. Plug XREAL glasses into your Android phone, and Troy Remote shows a small, quiet heads-up display on them: the time, what you said, and Troy's reply. Meanwhile the phone screen stays dark. Tap the dark phone to talk to Troy, and his answer appears on the glasses.</p>
+      <div class="lens-shots">
+        <figure><a href="lens-mode-speaking.png"><img src="lens-mode-speaking.png" width="1920" height="1080" loading="lazy" alt="Lens preview: on a black field, low and right of centre, the time 14:37, the question what's the weather like this afternoon, and Troy's reply in three lines with a 1 of 2 page marker"></a><figcaption><b>A reply:</b> what you said in blue, Troy's answer below. Long replies turn page by page.</figcaption></figure>
+        <div class="lens-row">
+          <figure><a href="lens-mode-listening.png"><img src="lens-mode-listening.png" width="720" height="480" loading="lazy" alt="Lens preview: the time and the question being heard, ending in an ellipsis, while Troy listens"></a><figcaption><b>Listening:</b> your words as you say them.</figcaption></figure>
+          <figure><a href="lens-mode-alert.png"><img src="lens-mode-alert.png" width="720" height="480" loading="lazy" alt="Lens preview: a red bar with a sample severe thunderstorm warning below the time"></a><figcaption><b>Emergency alert:</b> a steady coloured bar.</figcaption></figure>
+          <figure><a href="lens-mode-offline.png"><img src="lens-mode-offline.png" width="720" height="480" loading="lazy" alt="Lens preview: the time with PC OFFLINE beside it in red"></a><figcaption><b>PC offline:</b> shown next to the time.</figcaption></figure>
+        </div>
+        <p class="credit">Layout previews drawn in a browser from the app's own sizes, colours and positions, with sample text. They're not photos through the glasses, and the three small ones are zoomed in on the display. On see-through glasses, black is clear, so only the text and thin lines float in view.</p>
+      </div>
+      <ul>
+        <li><strong>The phone stays dark</strong> at minimum brightness while the glasses show the display.</li>
+        <li><strong>A calm, motion-free design:</strong> nothing slides, pulses, flashes or scrolls, and nothing shows when idle. At most three lines of large, dim text sit low and right of centre, and a long reply turns page by page with a fade.</li>
+        <li><strong>Emergency alerts</strong> from Triton show on the glasses as a steady coloured bar, and the phone vibrates.</li>
+        <li><strong>Double-tap the phone</strong> to clear the glasses completely. Tap once to bring them back.</li>
+        <li><strong>No glasses connected?</strong> The display previews on the phone screen.</li>
+      </ul>
+      <h3>What it needs</h3>
+      <ul>
+        <li>XREAL AR glasses. These are the only glasses it has been built for so far.</li>
+        <li>An Android phone (8.0 or newer) whose USB-C port outputs video (DisplayPort over USB-C). Phones without it won't see the glasses.</li>
+        <li>Troy Remote, paired with Triton on your PC.</li>
+        <li>On Samsung phones, turn off DeX for the glasses so they work as a plain second screen.</li>
+      </ul>
+      <div class="skill-dl">
+        <div class="skill-dl-head"><h3>Get Lens mode</h3><span class="pill beta">Experimental</span></div>
+        <button type="button" class="dl-btn" disabled aria-disabled="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>No release available</button>
+        <p class="dl-note"><strong>Not in a release yet.</strong> Lens mode isn't in the Troy Remote you can download today, and it hasn't been tested on real glasses yet. It may change before it ships.</p>
       </div>
     </div>
   </section>
