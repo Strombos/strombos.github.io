@@ -54,6 +54,26 @@
   .sha { margin: 16px 0 0; font-size: 13px; color: var(--fg-muted); }
   .sha code { display: block; margin-top: 4px; font-family: var(--mono); font-size: 12px; color: var(--fg-dim); overflow-wrap: anywhere; }
 
+  /* Screenshots: phone-shaped frames in a row (scrolls sideways on narrow screens), the keyboard below */
+  .shots { margin: 0 0 72px; }
+  .shots h2 { margin: 10px 0 8px; font-size: 36px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg-strong); }
+  .shots .sub { margin: 0 0 24px; max-width: 640px; font-size: 15px; color: var(--fg-dim); }
+  .shot-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .shot { margin: 0; }
+  .shot a { display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0B0F14; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); }
+  .shot a:hover { border-color: var(--accent); }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 412 / 915; object-fit: cover; object-position: top; }
+  .shot figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--fg-dim); }
+  .shot figcaption b { font-weight: 600; color: var(--fg-strong); }
+  .shot.wide { max-width: 760px; margin-top: 32px; }
+  .shot.wide a { border-radius: 16px; }
+  .shot.wide img { aspect-ratio: 915 / 412; }
+  .shots .credit { margin: 20px 0 0; font-size: 13px; color: var(--fg-muted); }
+  @media (max-width: 900px) {
+    .shot-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 8px; scrollbar-width: thin; }
+    .shot-row > li { flex: 0 0 200px; scroll-snap-align: start; }
+  }
+
   .steps { margin: 0; padding-left: 22px; }
   .steps li { margin: 0 0 10px; line-height: 1.6; }
   .note { margin: 20px 0 0 !important; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); font-size: 15px; line-height: 1.6; }
@@ -110,6 +130,20 @@
     <p class="sha">SHA-256<code>5443bddb5ddeefeccc44d2f12ec49f96e48a6a2fa5385c1e529fe50035eabf4e</code></p>
   </section>
 
+  <section class="shots" aria-labelledby="screens">
+    <span class="eyebrow">Screenshots</span>
+    <h2 id="screens">On your phone</h2>
+    <p class="sub">These are the pages your PC serves to Troy Remote, shown here with demo data. Tap a screenshot to see it full size.</p>
+    <ul class="shot-row">
+      <li><figure class="shot"><a href="shots/home.png"><img src="shots/home.png" width="824" height="1830" loading="lazy" alt="Troy Remote home screen for a PC called DEMO-PC: a large clock, Remote tiles for Converse, Talk, Power, Keyboard, Mouse, Phone, Talk Hub, Troy page and Calibrate, the PC's Triton apps below, and an Ask Troy bar at the bottom"></a><figcaption><b>Home:</b> remote controls, Talk Hub and your PC's apps.</figcaption></figure></li>
+      <li><figure class="shot"><a href="shots/converse.png"><img src="shots/converse.png" width="824" height="1830" loading="lazy" alt="Converse: a chat with Troy asking what's on the calendar today and setting a reminder, with camera, microphone and Send buttons at the bottom"></a><figcaption><b>Converse:</b> talk to Troy by text or voice.</figcaption></figure></li>
+      <li><figure class="shot"><a href="shots/mouse.png"><img src="shots/mouse.png" width="824" height="1830" loading="lazy" alt="Mouse: a large touchpad with a scroll strip on the right, a speed slider, and Left, Mid and Right buttons at the bottom"></a><figcaption><b>Mouse:</b> a touchpad with scrolling and left, middle and right buttons.</figcaption></figure></li>
+      <li><figure class="shot"><a href="shots/power.png"><img src="shots/power.png" width="824" height="1830" loading="lazy" alt="Power control: Lock, Restart and Power down cards, with Restart highlighted while it is being held, and a Crash JVM card below"></a><figcaption><b>Power:</b> press and hold to confirm. Restart is shown mid-hold.</figcaption></figure></li>
+      <li><figure class="shot"><a href="shots/alert.png"><img src="shots/alert.png" width="387" height="895" loading="lazy" alt="A full-screen test emergency alert framed in red, with a large Acknowledge button and an Open Troy Remote button"></a><figcaption><b>Emergency alert:</b> full screen, with Acknowledge. This one is a test.</figcaption></figure></li>
+    </ul>
+    <figure class="shot wide"><a href="shots/keyboard.png"><img src="shots/keyboard.png" width="1830" height="824" loading="lazy" alt="Keyboard in landscape: a full PC keyboard with function keys, arrows, Home, End, PgUp and PgDn, and options for a touchpad beside or above it"></a><figcaption><b>Keyboard:</b> a full PC keyboard. Turn your phone sideways.</figcaption></figure>
+  </section>
+
   <section class="feature" aria-labelledby="install">
     <div class="doc">
       <span class="eyebrow">Get started</span>
@@ -134,7 +168,7 @@
       <ul>
         <li><strong>Converse with Troy:</strong> chat with Troy, or talk to him by voice. Speech uses Android's own recognizer and voice, so it works on your home network without HTTPS.</li>
         <li><strong>Control the PC:</strong> Keyboard, Mouse and Power (lock, restart, power down). Power actions need a press-and-hold to confirm.</li>
-        <li><strong>Open apps</strong> on the PC from your phone, and send Troy a photo from your camera or gallery in Converse.</li>
+        <li><strong>Open apps</strong> on the PC from your phone, and send Troy a photo from your camera in Converse.</li>
         <li><strong>Troy's replies</strong> arrive as notifications while the app isn't open.</li>
         <li><strong>Talk Hub notifications:</strong> while a bubble is still on the PC's screen, its options appear as buttons in the notification.</li>
         <li><strong>Emergency alerts</strong> with <strong>Acknowledge</strong>. Acknowledging closes the alert on the PC and on every other device. They need Triton's emergency alert feeds set up on your PC. When your phone is locked or its screen is off, the alert fills the screen. While you're using the phone, it shows as a banner. On Android 14 and later, allow full-screen notifications for Troy Remote.</li>
