@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../docs/docs.css?v=17">
 <style>
-  /* Troy Remote page only (same layout as /lab/). Shared tokens and the top bar come from docs.css. */
+  /* Troy Remote page only. Shared tokens and the top bar come from docs.css. */
   body {
     background-color: var(--bg);
     background-image:
@@ -20,15 +20,34 @@
     background-attachment: fixed;
   }
   .up { max-width: 1040px; margin: 0 auto; padding: 72px 32px 112px; }
-  .up-hero { margin-bottom: 56px; }
-  .up-hero h1 { margin: 18px 0 20px; font-size: clamp(40px, 11vw, 104px); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--fg-strong); }
-  .up-hero h1 .dot { color: var(--accent); }
-  .up-hero .lead { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--fg-body); }
-  .up-hero .page-meta { margin-top: 24px; }
+  /* Small labels in sentence case on this page (docs.css sets them uppercase and tracked) */
+  .eyebrow { font-size: 13px; letter-spacing: 0.02em; text-transform: none; }
 
-  /* "This is not Triton": shown near the top and again next to the download button */
-  .not-triton { max-width: 760px; margin: 0 0 56px; padding: 18px 20px; border-radius: 14px; border: 1px solid #5A3A1E; border-left: 4px solid #F2B533; background: #18140D; }
-  .not-triton h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-strong); }
+  /* Hero: text on the left, the app's home screen on the right */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 56px; align-items: center; margin-bottom: 56px; }
+  .hero h1 { margin: 16px 0 20px; font-size: clamp(44px, 9vw, 88px); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--fg-strong); }
+  .hero h1 .dot { color: var(--accent); }
+  .hero .lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--fg-body); }
+  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 20px 0 0; font-family: var(--mono); font-size: 13px; color: var(--fg-muted); }
+  .hero-meta .live { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-dim); }
+  .hero-meta span + span::before { content: "·"; margin-right: 12px; color: var(--fg-muted); }
+  .shot-row .m-only { display: none; }
+  /* Troy's "linked" dot, as in the app's own header */
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4FD8C4; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 16px var(--sans); text-decoration: none; transition: background-color 0.15s ease; }
+  .btn:hover { background: #8CC4D8; color: var(--bg); }
+  .btn small { font-family: var(--mono); font-size: 12px; font-weight: 400; opacity: 0.8; }
+  .link { font-size: 15px; font-weight: 600; }
+  .hero-phone { margin: 0; }
+  .hero-phone a { display: block; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: #0B0F14; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45); transition: border-color 0.15s ease; }
+  .hero-phone a:hover { border-color: var(--accent); }
+  .hero-phone img { display: block; width: 100%; height: auto; }
+  .hero-phone figcaption { margin-top: 12px; font-size: 13px; color: var(--fg-muted); }
+
+  /* "This is not Triton": near the top and again next to the download button */
+  .not-triton { max-width: 760px; margin: 0 0 56px; padding: 20px; border-radius: 16px; border: 1px solid #5A3A1E; border-left: 4px solid #F2B533; background: #18140D; }
+  .not-triton h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-strong); }
   .not-triton h2 svg { flex: none; color: #F2B533; }
   .not-triton p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--fg-body); }
   .not-triton p + p { margin-top: 8px; }
@@ -36,31 +55,26 @@
 
   .feature { max-width: 760px; padding-top: 40px; border-top: 1px solid var(--line-soft); }
   .feature + .feature { margin-top: 64px; }
-  .feature h2 { margin: 10px 0 14px; font-size: 36px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg-strong); }
+  .feature h2, .shots h2 { margin: 8px 0 16px; font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--fg-strong); }
   .feature .doc > p:first-of-type { font-size: 17px; }
   .feature .doc h3 { margin-top: 32px; }
 
   /* Download block */
-  .dl { max-width: 760px; margin: 0 0 72px; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); }
-  .dl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
-  .dl-head h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg-strong); }
-  .dl-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 16px var(--sans); text-decoration: none; }
-  .dl-btn:hover { background: #8CC4D8; color: var(--bg); }
-  .dl-btn small { font-family: var(--mono); font-size: 12px; font-weight: 400; opacity: 0.8; }
-  .dl-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--fg-dim); }
+  .dl { max-width: 760px; margin: 0 0 72px; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); scroll-margin-top: calc(var(--top) + 24px); }
+  .dl h2 { margin: 0 0 16px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg-strong); }
+  .dl-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--fg-dim); }
   .dl-facts b { font-weight: 600; color: var(--fg-body); }
-  .dl .not-triton { margin: 20px 0 0; padding: 14px 16px; }
+  .dl .not-triton { margin: 20px 0 0; padding: 16px; border-radius: 12px; }
   .dl .not-triton p { font-size: 15px; }
   .sha { margin: 16px 0 0; font-size: 13px; color: var(--fg-muted); }
   .sha code { display: block; margin-top: 4px; font-family: var(--mono); font-size: 12px; color: var(--fg-dim); overflow-wrap: anywhere; }
 
-  /* Screenshots: phone-shaped frames in a row (scrolls sideways on narrow screens), the keyboard below */
+  /* Screenshots: phone frames in a row (scrolls sideways on narrow screens), the keyboard below */
   .shots { margin: 0 0 72px; }
-  .shots h2 { margin: 10px 0 8px; font-size: 36px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg-strong); }
   .shots .sub { margin: 0 0 24px; max-width: 640px; font-size: 15px; color: var(--fg-dim); }
-  .shot-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .shot-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
   .shot { margin: 0; }
-  .shot a { display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0B0F14; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); }
+  .shot a { display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0B0F14; transition: border-color 0.15s ease; }
   .shot a:hover { border-color: var(--accent); }
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: 412 / 915; object-fit: cover; object-position: top; }
   .shot figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--fg-dim); }
@@ -68,29 +82,36 @@
   .shot.wide { max-width: 760px; margin-top: 32px; }
   .shot.wide a { border-radius: 16px; }
   .shot.wide img { aspect-ratio: 915 / 412; }
-  .shots .credit { margin: 20px 0 0; font-size: 13px; color: var(--fg-muted); }
   @media (max-width: 900px) {
     .shot-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 8px; scrollbar-width: thin; }
     .shot-row > li { flex: 0 0 200px; scroll-snap-align: start; }
   }
 
-  .steps { margin: 0; padding-left: 22px; }
-  .steps li { margin: 0 0 10px; line-height: 1.6; }
-  .note { margin: 20px 0 0 !important; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); font-size: 15px; line-height: 1.6; }
+  .steps { margin: 0; padding-left: 24px; }
+  .steps li { margin: 0 0 8px; line-height: 1.6; }
+  .note { margin: 0 0 24px !important; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); font-size: 15px; line-height: 1.6; }
 
   .site-footer { max-width: 1040px; margin: 0 auto; }
   @media (max-width: 1024px) { .topbar .brand a + a { display: none; } }
+  @media (max-width: 840px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .hero-phone { display: none; }
+    .shot-row .m-only { display: block; }
+  }
   @media (max-width: 640px) {
     .up { padding: 40px 16px 80px; }
-    .up-hero { margin-bottom: 40px; }
+    .hero { margin-bottom: 40px; }
+    .hero .lead { font-size: 16px; }
+    .hero-meta { flex-direction: column; align-items: flex-start; }
+    .hero-meta span + span::before { content: none; }
     .not-triton { margin-bottom: 40px; }
-    .dl { padding: 18px; margin-bottom: 48px; }
-    .dl-btn { width: 100%; justify-content: center; }
+    .dl { padding: 20px 16px; margin-bottom: 48px; }
+    .dl .btn { width: 100%; justify-content: center; }
     .topbar .brand a + a { display: none; }
     .topbar .links > a:first-of-type { display: inline-flex; }
-    .up-hero .lead { font-size: 16px; }
-    .feature h2 { font-size: 28px; }
+    .feature h2, .shots h2 { font-size: 28px; }
   }
+  @media (prefers-reduced-motion: reduce) { .btn, .shot a, .hero-phone a { transition: none; } }
 </style>
 </head>
 <body>
@@ -103,11 +124,21 @@
 
 <main class="up" id="main">
 
-  <div class="up-hero">
-    <span class="eyebrow">Triton · Android companion app</span>
-    <h1>Troy Remote<span class="dot">.</span></h1>
-    <p class="lead">An Android app for your phone that links to Triton on your PC. Talk to Troy, control the PC, and get Troy's replies and emergency alerts on your phone.</p>
-    <div class="page-meta"><span class="pill accent">Android 8.0+</span><span class="pill">APK</span><span class="pill">Version 1.0.476948</span><span class="pill">Triton Prototype 156+</span></div>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Triton · Android companion app</span>
+      <h1>Troy Remote<span class="dot">.</span></h1>
+      <p class="lead">An Android app for your phone that links to Triton on your PC. Talk to Troy, control the PC, and get Troy's replies and emergency alerts on your phone.</p>
+      <p class="hero-meta"><span class="live">Version 1.0.476948</span><span>Android 8.0+</span><span>Triton Prototype 156+</span></p>
+      <div class="hero-actions">
+        <a class="btn" href="#download">Get the app</a>
+        <a class="link" href="#what">What it does</a>
+      </div>
+    </div>
+    <figure class="hero-phone">
+      <a href="shots/home.png"><img src="shots/home.png" width="824" height="1830" alt="Troy Remote home screen for a PC called DEMO-PC: a large clock, Remote tiles for Converse, Talk, Power, Keyboard, Mouse, Phone, Talk Hub, Troy page and Calibrate, the PC's Triton apps below, and an Ask Troy bar at the bottom"></a>
+      <figcaption>Home, with demo data</figcaption>
+    </figure>
   </div>
 
   <section class="not-triton" aria-labelledby="not-triton">
@@ -117,8 +148,8 @@
   </section>
 
   <section class="dl" aria-labelledby="download">
-    <div class="dl-head"><h2 id="download">Download Troy Remote</h2><span class="pill">Android</span></div>
-    <a class="dl-btn" href="TroyRemote-1.0.476948.apk" download type="application/vnd.android.package-archive"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download APK <small>2.9 MB</small></a>
+    <h2 id="download">Download Troy Remote</h2>
+    <a class="btn" href="TroyRemote-1.0.476948.apk" download type="application/vnd.android.package-archive"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download APK <small>2.9 MB</small></a>
     <ul class="dl-facts">
       <li><b>Version</b> 1.0.476948</li>
       <li><b>Needs</b> Android 8.0 or later</li>
@@ -133,11 +164,11 @@
   <section class="shots" aria-labelledby="screens">
     <span class="eyebrow">Screenshots</span>
     <h2 id="screens">On your phone</h2>
-    <p class="sub">These are the pages your PC serves to Troy Remote, shown here with demo data. Tap a screenshot to see it full size.</p>
+    <p class="sub">The pages your PC serves to Troy Remote, shown with demo data. Tap one to see it full size.</p>
     <ul class="shot-row">
-      <li><figure class="shot"><a href="shots/home.png"><img src="shots/home.png" width="824" height="1830" loading="lazy" alt="Troy Remote home screen for a PC called DEMO-PC: a large clock, Remote tiles for Converse, Talk, Power, Keyboard, Mouse, Phone, Talk Hub, Troy page and Calibrate, the PC's Triton apps below, and an Ask Troy bar at the bottom"></a><figcaption><b>Home:</b> remote controls, Talk Hub and your PC's apps.</figcaption></figure></li>
-      <li><figure class="shot"><a href="shots/converse.png"><img src="shots/converse.png" width="824" height="1830" loading="lazy" alt="Converse: a chat with Troy asking what's on the calendar today and setting a reminder, with camera, microphone and Send buttons at the bottom"></a><figcaption><b>Converse:</b> talk to Troy by text or voice.</figcaption></figure></li>
-      <li><figure class="shot"><a href="shots/mouse.png"><img src="shots/mouse.png" width="824" height="1830" loading="lazy" alt="Mouse: a large touchpad with a scroll strip on the right, a speed slider, and Left, Mid and Right buttons at the bottom"></a><figcaption><b>Mouse:</b> a touchpad with scrolling and left, middle and right buttons.</figcaption></figure></li>
+      <li class="m-only"><figure class="shot"><a href="shots/home.png"><img src="shots/home.png" width="824" height="1830" loading="lazy" alt="Troy Remote home screen for a PC called DEMO-PC: a large clock, Remote tiles for Converse, Talk, Power, Keyboard, Mouse, Phone, Talk Hub, Troy page and Calibrate, the PC's Triton apps below, and an Ask Troy bar at the bottom"></a><figcaption><b>Home:</b> remote controls, Talk Hub and your PC's apps</figcaption></figure></li>
+      <li><figure class="shot"><a href="shots/converse.png"><img src="shots/converse.png" width="824" height="1830" loading="lazy" alt="Converse: a chat with Troy asking what's on the calendar today and setting a reminder, with camera, microphone and Send buttons at the bottom"></a><figcaption><b>Converse:</b> talk to Troy by text or voice</figcaption></figure></li>
+      <li><figure class="shot"><a href="shots/mouse.png"><img src="shots/mouse.png" width="824" height="1830" loading="lazy" alt="Mouse: a large touchpad with a scroll strip on the right, a speed slider, and Left, Mid and Right buttons at the bottom"></a><figcaption><b>Mouse:</b> a touchpad with scrolling and left, middle and right buttons</figcaption></figure></li>
       <li><figure class="shot"><a href="shots/power.png"><img src="shots/power.png" width="824" height="1830" loading="lazy" alt="Power control: Lock, Restart and Power down cards, with Restart highlighted while it is being held, and a Crash JVM card below"></a><figcaption><b>Power:</b> press and hold to confirm. Restart is shown mid-hold.</figcaption></figure></li>
       <li><figure class="shot"><a href="shots/alert.png"><img src="shots/alert.png" width="387" height="895" loading="lazy" alt="A full-screen test emergency alert framed in red, with a large Acknowledge button and an Open Troy Remote button"></a><figcaption><b>Emergency alert:</b> full screen, with Acknowledge. This one is a test.</figcaption></figure></li>
     </ul>
@@ -155,9 +186,12 @@
         <li>On your PC, open Triton's Quick Panel and choose <strong>Remote</strong>. Triton shows a QR code.</li>
         <li>In Troy Remote, scan that QR code. You can also paste the link, or open it from your camera app.</li>
       </ol>
-      <p class="note">Your phone and PC need to be on the same Wi-Fi, or both on <a href="https://tailscale.com/">Tailscale</a> when you're away from home. Troy Remote talks straight to your PC. There's no cloud service in between and no port forwarding. A plain <code>http</code> link only pairs with an address on your own network or Tailscale. Anything else needs an <code>https</code> link.</p>
-      <p class="note"><strong>Encryption:</strong> on a plain same-Wi-Fi link, traffic between your phone and PC, including voice, isn't encrypted. Over Tailscale's <code>https://…ts.net</code> address it is. Use Tailscale for anything sensitive.</p>
-      <p class="note"><strong>Had an earlier test build?</strong> Any version installed before 1.0.476948 was signed with a different key. Uninstall it once, install this one, and pair again.</p>
+      <h3>Good to know</h3>
+      <ul>
+        <li><strong>Same network:</strong> your phone and PC need to be on the same Wi-Fi, or both on <a href="https://tailscale.com/">Tailscale</a> when you're away from home. Troy Remote talks straight to your PC. There's no cloud service in between and no port forwarding. A plain <code>http</code> link only pairs with an address on your own network or Tailscale. Anything else needs an <code>https</code> link.</li>
+        <li><strong>Encryption:</strong> on a plain same-Wi-Fi link, traffic between your phone and PC, including voice, isn't encrypted. Over Tailscale's <code>https://…ts.net</code> address it is. Use Tailscale for anything sensitive.</li>
+        <li><strong>Had an earlier test build?</strong> Any version installed before 1.0.476948 was signed with a different key. Uninstall it once, install this one, and pair again.</li>
+      </ul>
     </div>
   </section>
 
