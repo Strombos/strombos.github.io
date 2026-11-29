@@ -153,6 +153,7 @@
   .lens-shots .credit { margin: 12px 0 0 !important; font-size: 13px; color: var(--fg-muted); }
   @media (max-width: 640px) { .lens-row { grid-template-columns: 1fr; } }
 
+  .feature .doc h4 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: var(--fg-strong); }
   .tr-title a { color: inherit; text-decoration: none; }
   .tr-title a:hover { color: var(--accent); }
   .nt { margin-top: 16px !important; padding-left: 12px; border-left: 3px solid #F2B533; font-size: 15px !important; color: var(--fg-dim); }
@@ -285,9 +286,24 @@
 
   <section class="feature" id="lens-mode" aria-labelledby="lens-mode-title" data-jump="lens-mode">
     <div class="doc">
-      <span class="eyebrow">Troy Remote · Experimental</span>
+      <span class="eyebrow">Troy · AR glasses</span>
       <h2 id="lens-mode-title">Lens mode</h2>
-      <p>Lens puts Troy on your AR glasses. Plug XREAL glasses into your Android phone, and Troy Remote shows a small, quiet heads-up display on them: the time, what you said, and Troy's reply. Meanwhile the phone screen stays dark. Tap the dark phone to talk to Troy, and his answer appears on the glasses.</p>
+      <p>Lens mode puts Troy on your AR glasses. It's in Triton today, for glasses plugged into your PC. A version for glasses plugged into your phone is being built into Troy Remote.</p>
+
+      <h3>In Triton, on your PC</h3>
+      <p>Plug your AR glasses into the PC as a monitor and say "Troy, switch to Lens mode". That screen turns black and the desktop disappears, so on see-through glasses only a heads-up display floats in view. Press Esc, or say "Troy, change display mode to desktop", to go back.</p>
+      <ul>
+        <li><strong>Troy's dock:</strong> his orb slides in from the right edge while he listens, thinks or speaks, and flashes for alerts.</li>
+        <li><strong>Floating frames</strong> for Troy's replies, with the sentence he's speaking highlighted, plus subtitles and notifications. Frames tilt slightly toward the edges.</li>
+        <li><strong>A clock and date</strong> in the bottom-right corner, with a note while Troy is listening.</li>
+        <li><strong>A map</strong> you control by voice, such as asking Troy to navigate to a place. It uses OpenStreetMap data.</li>
+        <li><strong>Photos from your phone:</strong> pictures you send Troy from Troy Remote show on the glasses, with Troy's description underneath.</li>
+        <li><strong>Per monitor:</strong> each monitor keeps its own mode, so your other screens stay on the desktop.</li>
+      </ul>
+      <p>You need AR glasses that work as a monitor on your PC over USB-C or DisplayPort, Triton on Windows, and Troy's voice, since you switch Lens mode on by voice.</p>
+
+      <h3>Coming to Troy Remote, on your phone</h3>
+      <p>Plug XREAL glasses into your Android phone, and Troy Remote shows a small, quiet heads-up display on them: the time, what you said, and Troy's reply. Meanwhile the phone screen stays dark. Tap the dark phone to talk to Troy, and his answer appears on the glasses. It has its own calm design, separate from the desktop's.</p>
       <div class="lens-shots">
         <figure><a href="lens-mode-speaking.png"><img src="lens-mode-speaking.png" width="1920" height="1080" loading="lazy" alt="Lens preview: on a black field, low and right of centre, the time 14:37, the question what's the weather like this afternoon, and Troy's reply in three lines with a 1 of 2 page marker"></a><figcaption><b>A reply:</b> what you said in blue, Troy's answer below. Long replies turn page by page.</figcaption></figure>
         <div class="lens-row">
@@ -304,7 +320,7 @@
         <li><strong>Double-tap the phone</strong> to clear the glasses completely. Tap once to bring them back.</li>
         <li><strong>No glasses connected?</strong> The display previews on the phone screen.</li>
       </ul>
-      <h3>What it needs</h3>
+      <h4>What the phone version needs</h4>
       <ul>
         <li>XREAL AR glasses. These are the only glasses it has been built for so far.</li>
         <li>An Android phone (8.0 or newer) whose USB-C port outputs video (DisplayPort over USB-C). Phones without it won't see the glasses.</li>
@@ -312,9 +328,9 @@
         <li>On Samsung phones, turn off DeX for the glasses so they work as a plain second screen.</li>
       </ul>
       <div class="skill-dl">
-        <div class="skill-dl-head"><h3>Get Lens mode</h3><span class="pill beta">Experimental</span></div>
+        <div class="skill-dl-head"><h3>Lens mode in Troy Remote</h3><span class="pill beta">In progress</span></div>
         <button type="button" class="dl-btn" disabled aria-disabled="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>No release available</button>
-        <p class="dl-note"><strong>Not in a release yet.</strong> Lens mode isn't in the Troy Remote you can download today, and it hasn't been tested on real glasses yet. It may change before it ships.</p>
+        <p class="dl-note"><strong>Not in a release yet.</strong> Phone Lens mode isn't in the Troy Remote you can download today, and it hasn't been tested on real glasses yet. It may change before it ships. Lens mode in Triton on your PC is available now.</p>
       </div>
     </div>
   </section>
