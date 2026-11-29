@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps for Triton</title>
+<meta name="description" content="Apps for Triton, from its package index. Press Install and Triton's Package Manager opens the app and asks before it downloads anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../docs/docs.css?v=17">
+<style>
+  /* Apps page only. Shared tokens and the top bar come from docs.css. */
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle, rgba(163, 177, 186, 0.22) 1.4px, transparent 1.8px),
+      radial-gradient(circle, rgba(163, 177, 186, 0.10) 1px, transparent 1.4px);
+    background-size: 150px 150px, 30px 30px;
+    background-attachment: fixed;
+  }
+  .up { max-width: 1120px; margin: 0 auto; padding: 72px 32px 112px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.02em; text-transform: none; }
+
+  .hero { max-width: 760px; margin-bottom: 48px; }
+  .hero h1 { margin: 16px 0 20px; font-size: clamp(44px, 9vw, 88px); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--fg-strong); }
+  .hero h1 .dot { color: var(--accent); }
+  .hero .lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--fg-body); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 20px 0 0; font-family: var(--mono); font-size: 13px; color: var(--fg-muted); }
+  .hero-meta span + span::before { content: "·"; margin-right: 12px; }
+
+  /* How Install works */
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; padding: 0; list-style: none; counter-reset: how; }
+  .how li { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); font-size: 15px; line-height: 1.55; color: var(--fg-dim); counter-increment: how; }
+  .how li::before { content: counter(how); display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px; border-radius: 50%; border: 1px solid var(--line); font: 600 13px var(--mono); color: var(--accent); }
+  .how b { display: block; margin-bottom: 4px; font-weight: 600; color: var(--fg-strong); }
+  .note { max-width: 760px; margin: 0 0 56px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); font-size: 15px; line-height: 1.6; color: var(--fg-body); }
+  .note a { font-weight: 600; }
+
+  /* Search and categories */
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 24px; }
+  .app-search { flex: 1 1 260px; max-width: 360px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--inset); color: var(--fg); font: 15px var(--sans); }
+  .app-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg-dim); font: 14px var(--sans); cursor: pointer; }
+  .chip:hover { color: var(--fg-strong); border-color: #3A4A56; }
+  .chip[aria-pressed="true"] { background: var(--fg-strong); border-color: var(--fg-strong); color: var(--bg); font-weight: 600; }
+  .count { margin: 0 0 16px; font-family: var(--mono); font-size: 13px; color: var(--fg-muted); }
+
+  /* App cards */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); scroll-margin-top: calc(var(--top) + 24px); }
+  .card:target { border-color: var(--accent); }
+  .card-head { display: flex; align-items: center; gap: 14px; }
+  .logo { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line-soft); object-fit: contain; }
+  .logo.letter { display: grid; place-items: center; font: 600 20px var(--sans); color: var(--fg-dim); }
+  .card h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-strong); }
+  .card .meta { margin: 2px 0 0; font-family: var(--mono); font-size: 12px; color: var(--fg-muted); }
+  .card .tag { margin: 0; flex: 1; font-size: 15px; line-height: 1.5; color: var(--fg-dim); }
+  .card .needs { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-muted); }
+  .card .needs a { font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 15px var(--sans); text-decoration: none; transition: background-color 0.15s ease; }
+  .btn:hover { background: #8CC4D8; color: var(--bg); }
+  .btn.ghost { background: transparent; border: 1px solid #3A4A56; color: var(--fg-strong); }
+  .btn.ghost:hover { border-color: var(--accent); background: transparent; color: var(--fg-strong); }
+  .manual-toggle { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: 600 14px var(--sans); cursor: pointer; }
+  .manual-toggle:hover { color: var(--fg-strong); }
+  .manual { margin: 0; padding: 14px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line-soft); font-size: 14px; line-height: 1.55; color: var(--fg-dim); }
+  .manual[hidden] { display: none; }
+  .manual p { margin: 0; }
+  .manual p + p { margin-top: 8px; }
+  .manual code { font-family: var(--mono); font-size: 12px; color: var(--fg-body); overflow-wrap: anywhere; }
+  .manual .sha { font-size: 12px; color: var(--fg-muted); }
+
+  .state { padding: 24px; border-radius: 16px; border: 1px dashed var(--line); color: var(--fg-dim); font-size: 15px; line-height: 1.6; }
+
+  .feature { max-width: 760px; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line-soft); scroll-margin-top: calc(var(--top) + 24px); }
+  .feature h2 { margin: 8px 0 16px; font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--fg-strong); }
+  .steps { margin: 0; padding-left: 24px; }
+  .steps li { margin: 0 0 8px; line-height: 1.6; }
+
+  /* "Didn't Triton open?" */
+  dialog { width: min(520px, calc(100vw - 32px)); padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--fg-body); }
+  dialog::backdrop { background: rgba(4, 7, 9, 0.7); }
+  dialog h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg-strong); }
+  dialog p, dialog li { font-size: 15px; line-height: 1.6; }
+  dialog ul { margin: 0 0 20px; padding-left: 20px; }
+  dialog .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .site-footer { max-width: 1120px; margin: 0 auto; }
+  @media (max-width: 1024px) { .topbar .brand a + a { display: none; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .how { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .up { padding: 40px 16px 80px; }
+    .hero .lead { font-size: 16px; }
+    .hero-meta { flex-direction: column; }
+    .hero-meta span + span::before { content: none; }
+    .grid { grid-template-columns: 1fr; }
+    .app-search { max-width: none; }
+    .feature h2 { font-size: 28px; }
+    .topbar .links > a:first-of-type { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand" style="display:flex"><a href="../" style="text-decoration:none"><b>Strombos</b></a><a href="./" style="text-decoration:none"><span>Apps</span></a></div>
+  <nav class="links" aria-label="Site"><details class="proj"><summary aria-label="Project: Triton. Switch project">Triton<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="proj-menu"><span class="t">Projects</span><a href="../">Triton<small>Current</small></a><a href="../anasynthe/">Anasynthe</a></div></details><a href="../docs/">Docs</a><a href="../upcoming/">Upcoming</a><a href="../lab/">Lab</a><a href="../#download">Download</a></nav>
+</header>
+
+<main class="up" id="main">
+
+  <div class="hero">
+    <span class="eyebrow">Triton · Package Manager</span>
+    <h1>Apps<span class="dot">.</span></h1>
+    <p class="lead">Apps from Triton's package index. Press <strong>Install</strong> and Triton's Package Manager opens on that app and asks you before it downloads anything.</p>
+    <p class="hero-meta"><span id="meta-count">Loading the index…</span><span>Triton Prototype 156+</span><span>Windows and Linux</span></p>
+  </div>
+
+  <ol class="how" aria-label="How Install works">
+    <li><b>Press Install</b>Your browser asks whether to open Triton. Allow it.</li>
+    <li><b>Package Manager opens</b>It finds the app in Triton's own package index and shows it. If Triton wasn't running, it starts first.</li>
+    <li><b>You confirm</b>Nothing downloads until you say yes. The file is checked against the index's SHA-256 before it's installed.</li>
+  </ol>
+  <p class="note">Install links need Triton Prototype 156 or newer, started at least once on this PC. That first start is when Triton sets itself up to open <code>triton://</code> links. No Triton yet? <a href="../#download">Download Triton</a>. On macOS, or if nothing opens, use <a href="#manual">manual install</a>.</p>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h" class="eyebrow" style="display:block;margin:0 0 16px">All apps</h2>
+    <div class="tools">
+      <input class="app-search" id="q" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+    <div class="state" id="state">Loading Triton's package index…</div>
+    <noscript><div class="state">This list needs JavaScript. The same index is on GitHub: <a href="https://github.com/ZeroC0deT1me/triton-package">ZeroC0deT1me/triton-package</a>. In Triton, open Package Manager to browse and install apps.</div></noscript>
+  </section>
+
+  <section class="feature" id="manual" aria-labelledby="manual-h">
+    <div class="doc">
+      <span class="eyebrow">No install links?</span>
+      <h2 id="manual-h">Manual install</h2>
+      <p>Each app is one zip file. Open <strong>Manual install</strong> on an app's card for its link, folder and checksum.</p>
+      <ol class="steps">
+        <li>Download the zip from the card.</li>
+        <li>Close the app in Triton if it's open.</li>
+        <li>Unzip it into the folder the card names, inside your Triton home folder. If the zip holds a single folder, its contents go into that folder.</li>
+        <li>Install anything listed under <strong>Needs</strong> the same way, first.</li>
+        <li>Open the app from Triton's start menu.</li>
+      </ol>
+      <p>Or skip the zip: open <strong>Package Manager</strong> in Triton and search for the app's name. It installs the same file and handles what the app needs.</p>
+      <p>The Terminal's <code>package</code> command is for tool packages from GitHub repositories, not for these apps. See <a href="../docs/terminal/#package">Terminal › package</a>.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="noopen" aria-labelledby="noopen-h">
+  <h2 id="noopen-h">Didn't Triton open?</h2>
+  <p>If your browser asked to open Triton, allow it. If nothing happened at all:</p>
+  <ul>
+    <li>Install links need <strong>Triton Prototype 156 or newer</strong>, started at least once on this PC.</li>
+    <li>They work on Windows and Linux. On macOS, use manual install.</li>
+    <li>They can be turned off in Triton's Settings.</li>
+  </ul>
+  <div class="row">
+    <a class="btn" href="../#download">Download Triton</a>
+    <a class="btn ghost" href="#manual" id="noopen-manual">Manual install</a>
+    <button class="manual-toggle" id="noopen-close" type="button">It opened</button>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <span>Triton is a project by Strombos</span>
+  <span>© 2026 Strombos</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var RAW = 'https://raw.githubusercontent.com/ZeroC0deT1me/triton-package/main/';
+  var RELEASES = 'https://github.com/ZeroC0deT1me/triton-package/releases/download/';
+  var ID_OK = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
+  var grid = document.getElementById('grid');
+  var state = document.getElementById('state');
+  var count = document.getElementById('count');
+  var chips = document.getElementById('chips');
+  var q = document.getElementById('q');
+  var dlg = document.getElementById('noopen');
+  var all = [], byId = {}, category = '', loaded = false;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function bytes(n) {
+    if (!(n > 0)) return '';
+    if (n < 1024 * 1024) return Math.max(1, Math.round(n / 1024)) + ' KB';
+    return (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB';
+  }
+  // Only the index's own hosts: a bad entry can't point the page anywhere else.
+  function safeUrl(u, base) {
+    if (!u || typeof u !== 'string') return null;
+    var abs = /^https:\/\//.test(u) ? u : base + u.replace(/^\//, '');
+    try {
+      var h = new URL(abs).hostname;
+      return (h === 'github.com' || h === 'raw.githubusercontent.com') ? abs : null;
+    } catch (e) { return null; }
+  }
+  function blurb(p) {
+    if (p.tagline) return p.tagline;
+    var d = String(p.description || '').replace(/[#*_`>\[\]]/g, '').trim();
+    var m = d.match(/^[^\n]*?[.!?](\s|$)/);
+    return m ? m[0].trim() : d.split('\n')[0];
+  }
+
+  // ── "Didn't Triton open?" ─────────────────────────────────────
+  var pending = null;
+  function left() { if (pending) { clearTimeout(pending); pending = null; } }
+  window.addEventListener('blur', left);
+  window.addEventListener('pagehide', left);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) left(); });
+  function watchLaunch() {
+    left();
+    pending = setTimeout(function () {
+      pending = null;
+      if (document.hasFocus() && !document.hidden && dlg.showModal && !dlg.open) dlg.showModal();
+    }, 2500);
+  }
+  document.getElementById('noopen-close').addEventListener('click', function () { dlg.close(); });
+  document.getElementById('noopen-manual').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  // ── Cards ─────────────────────────────────────────────────────
+  function card(p) {
+    var li = el('li', 'card');
+    li.id = 'app-' + p.id;
+
+    var head = el('div', 'card-head');
+    var logo = safeUrl(p.art && p.art.logo, RAW);
+    if (logo) {
+      var img = el('img', 'logo');
+      img.src = logo; img.alt = ''; img.width = 48; img.height = 48; img.loading = 'lazy';
+      img.addEventListener('error', function () {
+        var l = el('span', 'logo letter', p.name.charAt(0)); l.setAttribute('aria-hidden', 'true');
+        img.replaceWith(l);
+      });
+      head.appendChild(img);
+    } else {
+      var l = el('span', 'logo letter', p.name.charAt(0)); l.setAttribute('aria-hidden', 'true');
+      head.appendChild(l);
+    }
+    var t = el('div');
+    t.appendChild(el('h3', null, p.name));
+    t.appendChild(el('p', 'meta', [p.category, 'v' + p.version, bytes(p.size)].filter(Boolean).join(' · ')));
+    head.appendChild(t);
+    li.appendChild(head);
+
+    li.appendChild(el('p', 'tag', blurb(p)));
+
+    var reqs = (p.requires || []).filter(function (r) { return r && byId[r.id]; });
+    if (reqs.length) {
+      var needs = el('p', 'needs', 'Needs ');
+      reqs.forEach(function (r, i) {
+        if (i) needs.appendChild(document.createTextNode(', '));
+        var a = el('a', null, byId[r.id].name + (r.min ? ' ' + r.min + '+' : ''));
+        a.href = '#app-' + r.id;
+        needs.appendChild(a);
+      });
+      needs.appendChild(document.createTextNode('. Package Manager installs it too.'));
+      li.appendChild(needs);
+    }
+
+    var actions = el('div', 'actions');
+    var install = el('a', 'btn', 'Install');
+    install.href = 'triton://install/' + p.id;
+    install.setAttribute('aria-label', 'Install ' + p.name + ' with Triton');
+    install.addEventListener('click', watchLaunch);
+    actions.appendChild(install);
+
+    var toggle = el('button', 'manual-toggle', 'Manual install');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    actions.appendChild(toggle);
+    li.appendChild(actions);
+
+    var man = el('div', 'manual');
+    man.hidden = true;
+    man.id = 'man-' + p.id;
+    toggle.setAttribute('aria-controls', man.id);
+    var zip = safeUrl(p.url, RELEASES);
+    var p1 = el('p');
+    if (zip) {
+      var a = el('a', null, 'Download ' + zip.split('/').pop());
+      a.href = zip;
+      p1.appendChild(a);
+      if (p.size) p1.appendChild(document.createTextNode(' (' + bytes(p.size) + ')'));
+    } else {
+      p1.textContent = 'No direct link for this one. Use Package Manager.';
+    }
+    man.appendChild(p1);
+    if (p.path) {
+      var p2 = el('p', null, 'Unzip into ');
+      p2.appendChild(el('code', null, p.path));
+      p2.appendChild(document.createTextNode(' in your Triton home folder.'));
+      man.appendChild(p2);
+    }
+    if (p.sha256) {
+      var p3 = el('p', 'sha', 'SHA-256 ');
+      p3.appendChild(el('code', null, p.sha256));
+      man.appendChild(p3);
+    }
+    li.appendChild(man);
+    toggle.addEventListener('click', function () {
+      man.hidden = !man.hidden;
+      toggle.setAttribute('aria-expanded', String(!man.hidden));
+    });
+    return li;
+  }
+
+  function render() {
+    if (!loaded) return;
+    var text = q.value.trim().toLowerCase();
+    var shown = all.filter(function (p) {
+      if (category && p.category !== category) return false;
+      if (!text) return true;
+      return (p.name + ' ' + p.id + ' ' + (p.category || '') + ' ' + (p.tagline || '') + ' ' + (p.description || ''))
+        .toLowerCase().indexOf(text) >= 0;
+    });
+    grid.textContent = '';
+    shown.forEach(function (p) { grid.appendChild(card(p)); });
+    count.textContent = shown.length === all.length ? all.length + ' apps' : shown.length + ' of ' + all.length + ' apps';
+    state.hidden = shown.length > 0;
+    if (!shown.length) state.textContent = 'No apps match. Try another word or category.';
+  }
+
+  function buildChips() {
+    var cats = {};
+    all.forEach(function (p) { if (p.category) cats[p.category] = (cats[p.category] || 0) + 1; });
+    var names = Object.keys(cats).sort();
+    [''].concat(names).forEach(function (c) {
+      var b = el('button', 'chip', c || 'All');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(c === category));
+      b.addEventListener('click', function () {
+        category = c;
+        Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        render();
+      });
+      chips.appendChild(b);
+    });
+  }
+
+  q.addEventListener('input', render);
+
+  fetch(RAW + 'packages.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (idx) {
+      all = (idx.packages || []).filter(function (p) {
+        return p && typeof p.id === 'string' && ID_OK.test(p.id) && typeof p.name === 'string';
+      });
+      all.forEach(function (p) { byId[p.id] = p; });
+      all.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      document.getElementById('meta-count').textContent = all.length + ' apps';
+      loaded = true;
+      buildChips();
+      render();
+      if (location.hash) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+    })
+    .catch(function () {
+      document.getElementById('meta-count').textContent = 'Index unavailable';
+      state.textContent = '';
+      state.appendChild(document.createTextNode("Couldn't load Triton's package index right now. In Triton, open Package Manager to browse and install apps, or see the index on GitHub: "));
+      var a = el('a', null, 'ZeroC0deT1me/triton-package');
+      a.href = 'https://github.com/ZeroC0deT1me/triton-package';
+      state.appendChild(a);
+      state.appendChild(document.createTextNode('.'));
+    });
+})();
+</script>
+</body>
+</html>
