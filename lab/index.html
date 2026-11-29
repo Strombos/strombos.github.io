@@ -125,6 +125,27 @@
   @keyframes demo-pulse { 50% { opacity: 0.3; } }
   @media (max-width: 640px) { .watch-bubble { top: 44px; font-size: 12.5px; max-width: 80%; } .watch-pill { font-size: 11.5px; } }
   @media (prefers-reduced-motion: reduce) { .watch-halo.wobble { animation: none; } .watch-pill::before { animation: none; } }
+
+  /* Jump bar: sticks under the top bar; the link for the section in view is highlighted */
+  html { scroll-padding-top: calc(var(--top) + 76px); }
+  /* Full-width background and bottom line from shadows (no sideways scroll), clipped to the bar's height */
+  .jump { position: sticky; top: var(--top); z-index: 30; margin: -32px 0 56px; padding: 10px 0; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg), 0 1px 0 100vmax var(--line-faint); clip-path: inset(0 -100vmax -1px); }
+  .jump ul { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .jump ul::-webkit-scrollbar { display: none; }
+  .jump .t { flex: none; margin-right: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
+  .jump a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; color: var(--fg-dim); text-decoration: none; white-space: nowrap; }
+  .jump a:hover { border-color: var(--accent); color: var(--fg-strong); }
+  .jump a[aria-current="true"] { border-color: transparent; background: #A9CFDB; color: var(--bg); font-weight: 600; }
+
+  /* Troy Remote */
+  .dl-btn.live { border-color: transparent; background: var(--accent); color: var(--bg); text-decoration: none; cursor: pointer; }
+  .dl-btn.live:hover { background: #8CC4D8; }
+  .dl-btn.live small { font-family: var(--mono); font-size: 12px; font-weight: 400; opacity: 0.8; }
+  .dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .dl-row .more { font-size: 15px; font-weight: 600; }
+  .not-triton { margin: 24px 0 0 !important; padding: 14px 16px; border-radius: 12px; border: 1px solid #5A3A1E; border-left: 4px solid #F2B533; background: #18140D; font-size: 15px; line-height: 1.6; }
+  .not-triton a { color: #F2B533; font-weight: 600; }
+  @media (max-width: 640px) { .jump { margin: -16px -16px 40px; padding: 8px 16px; } .jump .t { display: none; } .dl-btn.live { width: 100%; justify-content: center; } }
 </style>
 </head>
 <body>
@@ -144,7 +165,16 @@
     <div class="page-meta"><span class="pill accent">Experimental</span><span class="pill">Side projects</span></div>
   </div>
 
-  <figure class="peek slider" aria-roledescription="carousel" aria-label="Feed Analytic Framework, 6 slides">
+  <nav class="jump" aria-label="Jump to a project">
+    <ul>
+      <li class="t" aria-hidden="true">Jump to</li>
+      <li><a href="#feed-analytic">Feed Analytic Framework</a></li>
+      <li><a href="#watch-companion">Watch companion</a></li>
+      <li><a href="#troy-remote">Troy Remote</a></li>
+    </ul>
+  </nav>
+
+  <figure class="peek slider" id="feed-analytic" data-jump="feed-analytic" aria-roledescription="carousel" aria-label="Feed Analytic Framework, 6 slides">
     <div class="peek-head"><span class="eyebrow">Media Player · Feed Analytic Framework</span><span class="pill">Experimental</span></div>
     <p class="peek-note">Not part of a release yet. It may merge into Triton later, or it may not.</p>
     <!-- One .slide per picture. data-caption is shown under the slider. An <img data-src> loads only when its slide is shown. -->
@@ -177,7 +207,7 @@
     <figcaption aria-live="polite"><b>Remember faces:</b> Triton remembers each face it sees and counts how often it has seen it, so the same person keeps the same label for the whole video, here Visitor 1, seen 27 times. <span class="credit">Tears of Steel &copy; Blender Foundation | mango.blender.org, CC BY 3.0</span></figcaption>
   </figure>
 
-  <section class="feature" aria-labelledby="feed-analytic-framework">
+  <section class="feature" aria-labelledby="feed-analytic-framework" data-jump="feed-analytic">
     <div class="doc">
       <span class="eyebrow">Media Player</span>
       <h2 id="feed-analytic-framework">Feed Analytic Framework</h2>
@@ -205,10 +235,10 @@
 
   </section>
 
-  <section class="feature" aria-labelledby="watch-companion">
+  <section class="feature" id="watch-companion" aria-labelledby="watch-companion-title" data-jump="watch-companion">
     <div class="doc">
       <span class="eyebrow">Troy · Experimental skill</span>
-      <h2 id="watch-companion">Watch companion</h2>
+      <h2 id="watch-companion-title">Watch companion</h2>
       <p>Troy watches along with you. Say “watch this with me” and he hooks to whatever you're looking at and makes short remarks about it by himself, like “I see people gathering on a bridge”, until you say “stop watching”. It's the “Troy is watching this” bubble in the slides above.</p>
       <div class="watch-demo" id="watch-demo">
         <div class="watch-win">
@@ -235,6 +265,28 @@
     </div>
   </section>
 
+  <section class="feature" id="troy-remote" aria-labelledby="troy-remote-title" data-jump="troy-remote">
+    <div class="doc">
+      <span class="eyebrow">Android · Companion app</span>
+      <h2 id="troy-remote-title">Troy Remote</h2>
+      <p>An Android app that links your phone to Triton on your PC. Chat with Troy or talk to him, use your phone as the PC's keyboard and mouse, and get Troy's replies, emergency alerts and a "PC not responding" alarm on your phone.</p>
+      <p class="not-triton"><strong>Troy Remote is not Triton.</strong> Triton is the desktop shell that runs on your PC. Troy Remote only connects to a Triton that's already running there. <a href="../#download">Download Triton for your PC</a>.</p>
+      <ul>
+        <li><strong>Pair with a QR code:</strong> on the PC, open the Quick Panel and choose Remote, then scan the code in the app.</li>
+        <li><strong>No cloud in between:</strong> your phone talks straight to your PC, on the same Wi-Fi or over Tailscale.</li>
+        <li><strong>Coming with the next Triton update:</strong> answering calls to Triton's phone line on your phone.</li>
+      </ul>
+      <div class="skill-dl">
+        <div class="skill-dl-head"><h3>Download the app</h3><span class="pill">Android 8.0+</span></div>
+        <div class="dl-row">
+          <a class="dl-btn live" href="../troy-remote/TroyRemote-1.0.476948.apk" download type="application/vnd.android.package-archive"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download APK <small>2.9 MB</small></a>
+          <a class="more" href="../troy-remote/">Install steps and full details</a>
+        </div>
+        <p class="not-triton"><strong>This is not Triton.</strong> This APK is the phone app only and does nothing without Triton on a PC. To get Triton, <a href="../#download">download it from the homepage</a>.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -242,6 +294,27 @@
   <span>© 2026 Strombos</span>
 </footer>
 <script>
+// Jump bar: highlight the link for the project in view (the last one whose top has passed the bar).
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.jump a'));
+  var parts = Array.prototype.slice.call(document.querySelectorAll('[data-jump]'));
+  var bar = document.querySelector('.jump'), ul = bar.querySelector('ul');
+  var update = function () {
+    var line = bar.getBoundingClientRect().bottom + 40, cur = null;
+    parts.forEach(function (p) { if (p.getBoundingClientRect().top <= line) cur = p.getAttribute('data-jump'); });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = parts[parts.length - 1].getAttribute('data-jump');
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && a.getAttribute('aria-current') !== 'true') {
+        a.setAttribute('aria-current', 'true');
+        if (ul.scrollWidth > ul.clientWidth) ul.scrollLeft = a.parentNode.offsetLeft - ul.offsetLeft - 16;   // keep it visible on narrow screens
+      } else if (!on) a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
 // Slider: prev/next, dots, swipe and arrow keys. A slide's <img data-src> loads when that slide is shown.
 document.querySelectorAll('.slider').forEach(function (f) {
   var track = f.querySelector('.slides'), slides = Array.prototype.slice.call(track.children);
