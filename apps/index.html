@@ -184,6 +184,8 @@
   var RAW = 'https://raw.githubusercontent.com/ZeroC0deT1me/triton-package/main/';
   var RELEASES = 'https://github.com/ZeroC0deT1me/triton-package/releases/download/';
   var ID_OK = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  // Not released yet: never listed here, even if the index still carries it.
+  var HIDDEN = { anasynthe: true };
 
   var grid = document.getElementById('grid');
   var state = document.getElementById('state');
@@ -363,7 +365,7 @@
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (idx) {
       all = (idx.packages || []).filter(function (p) {
-        return p && typeof p.id === 'string' && ID_OK.test(p.id) && typeof p.name === 'string';
+        return p && typeof p.id === 'string' && ID_OK.test(p.id) && !HIDDEN[p.id] && typeof p.name === 'string';
       });
       all.forEach(function (p) { byId[p.id] = p; });
       all.sort(function (a, b) { return a.name.localeCompare(b.name); });
