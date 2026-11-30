@@ -142,25 +142,33 @@
   .ph-msg { font-size: 11px; line-height: 1.5; color: #9AA3AA; }
   .ph-nav { display: flex; justify-content: center; gap: 44px; padding: 8px 0; background: #121518; font-size: 12px; color: #C9D6DD; }
   @media (prefers-reduced-motion: reduce) { .phone { transition: none; } }
-  /* Slider: a scroll-snap strip with prev/next and dots */
-  .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; margin-top: 14px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); background: var(--card-2); }
-  .slides::-webkit-scrollbar { display: none; }
-  .slides:focus-visible { outline-offset: 4px; border-radius: 16px; }
-  .slide { position: relative; flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; }
-  .slider .slide a { position: relative; z-index: 1; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; }
-  .slide.fit img { object-fit: contain; }
-  .slide-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
-  .slider-bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
-  .slider-bar .nav { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg-strong); cursor: pointer; }
-  .slider-bar .nav:hover:not(:disabled) { border-color: var(--accent); }
-  .slider-bar .nav:disabled { opacity: 0.35; cursor: default; }
-  .dots { display: flex; gap: 2px; }
-  .dots button { width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 999px; background: var(--line); transition: width 0.2s ease, background 0.2s ease; }
-  .dots button[aria-current="true"]::before { width: 22px; background: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { .slides { scroll-behavior: auto; } .dots button::before { transition: none; } }
-  @media (max-width: 640px) { .slides { border-radius: 12px; } }
+/* A screenshot belongs to the section below it: the divider goes above the picture */
+  .peek { padding-top: 40px; border-top: 1px solid var(--line-soft); }
+  .peek + .feature { margin-top: -32px; padding-top: 0; border-top: 0; }
+  .feature + .peek { margin-top: 64px; }
+
+  /* Skin picker: try each skin, stickers on or off, light or dark */
+  .skin-try { margin: 24px 0 28px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); }
+  .skin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
+  .skin-field { display: flex; align-items: center; gap: 10px; }
+  .skin-field > span { font-size: 14px; color: var(--fg-muted); }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--inset); }
+  .seg button { min-height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--fg-body); font: 500 14px var(--sans); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  .seg button:hover { color: var(--fg-strong); }
+  .seg button small { margin-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--fg-muted); }
+  [data-skins] { flex-wrap: wrap; }
+  .skin-bar [hidden] { display: none; }
+  .seg button[aria-pressed="true"] { border-color: var(--line); background: var(--card); color: var(--fg-strong); }
+  .skin-check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--fg-body); cursor: pointer; }
+  .skin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .skin-shot { display: block; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--inset); aspect-ratio: 16 / 9; }
+  .skin-shot:hover { border-color: var(--accent); }
+  .skin-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s ease; }
+  .skin-shot img.loading { opacity: 0.35; }
+  .skin-cap { margin: 12px 0 0 !important; font-size: 15px !important; line-height: 1.6; color: var(--fg-dim); }
+  .skin-cap b { color: var(--fg-strong); font-weight: 600; }
+  @media (max-width: 640px) { .skin-try { padding: 12px; } .skin-bar { gap: 8px 16px; } .peek { padding-top: 32px; } .peek + .feature { margin-top: -24px; } .feature + .peek { margin-top: 48px; } }
+  @media (prefers-reduced-motion: reduce) { .skin-shot img, .seg button { transition: none; } }
 </style>
 </head>
 <body>
@@ -185,7 +193,7 @@
     <ol>
       <li><a href="#space-map">Space Map side panel</a></li>
       <li><a href="#dramatic-action">Troy: Dramatic Action</a></li>
-      <li><a href="#postcard-skin">Postcard skin</a></li>
+      <li><a href="#skins">New skins: Postcard and Liquid Glass</a></li>
       <li><a href="#crash-guard">Crash guard and phone alerts</a></li>
       <li><a href="#emergency-alerts">Emergency alerts</a></li>
       <li><a href="#troy-remedies">Troy: Remedy</a></li>
@@ -240,36 +248,25 @@
     </div>
   </section>
 
-  <figure class="peek slider" id="postcard-shots" aria-roledescription="carousel" aria-label="Postcard skin, 3 slides">
-    <div class="peek-head"><span class="eyebrow">Echelon Center · Appearance · Skin</span><span class="pill accent">New</span></div>
-    <div class="slides" tabindex="0" aria-label="Slides: use the arrow keys or swipe">
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-caption="&lt;b&gt;Light, with stickers:&lt;/b&gt; IntelliJ Light with the Postcard skin. Stickers is ticked, so pixel hearts, sparkles and starbursts sit on the desktop.">
-        <a href="postcard-skin-stickers.jpg"><img src="postcard-skin-stickers.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in light mode and stickers on: a blue hand-drawn grid with pixel hearts, yellow sparkles and dark blue starbursts, and Echelon Center open on Appearance with a bold black outline and a hard shadow"></a>
-      </div>
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-caption="&lt;b&gt;Light, no stickers:&lt;/b&gt; the same desktop with Stickers unticked. Just the grid, the outlines and the hard shadows.">
-        <a href="postcard-skin.jpg"><img data-src="postcard-skin.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in light mode and stickers off: a blue hand-drawn grid, and Echelon Center open on Appearance with Skin set to Postcard and Stickers unticked"></a>
-      </div>
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-caption="&lt;b&gt;Dark:&lt;/b&gt; the Nord theme in dark mode with the same skin and stickers. The grid turns a deeper blue to match.">
-        <a href="postcard-skin-dark.jpg"><img data-src="postcard-skin-dark.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in dark mode with the Nord theme and stickers on: a deeper blue grid with hearts, sparkles and starbursts, and a dark Echelon Center window on Appearance"></a>
-      </div>
-    </div>
-    <div class="slider-bar">
-      <button type="button" class="nav prev" aria-label="Previous slide"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
-      <div class="dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
-      <button type="button" class="nav next" aria-label="Next slide"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
-    </div>
-    <figcaption aria-live="polite"><b>Light, with stickers:</b> IntelliJ Light with the Postcard skin. Stickers is ticked, so pixel hearts, sparkles and starbursts sit on the desktop.</figcaption>
-  </figure>
-
-  <section class="feature" aria-labelledby="postcard-skin">
+  <section class="feature" aria-labelledby="skins">
     <div class="doc">
       <span class="eyebrow">New in Pre-Release 0.1</span>
-      <h2 id="postcard-skin">Postcard skin</h2>
-      <p>A new skin for the whole desktop. Windows get a bold black outline and a hard shadow, and the desktop sits on a hand-drawn blue grid, like a postcard.</p>
+      <h2 id="skins">New skins: Postcard and Liquid Glass</h2>
+      <p>A skin changes the shape of the whole desktop: windows, buttons, tabs and the backdrop. Pre-Release 0.1 adds two, Postcard and Liquid Glass. Modern and Windows 95 are already in Prototype 155. Pick one below to see it.</p>
+      <div class="skin-try" id="skin-try">
+        <div class="skin-bar" role="group" aria-label="Try the skins">
+          <div class="skin-field"><span id="skin-lbl">Skin</span><div class="seg" data-skins role="group" aria-labelledby="skin-lbl"></div></div>
+          <label class="skin-check"><input type="checkbox" data-stickers checked autocomplete="off">Stickers</label>
+          <div class="seg" data-modes role="group" aria-label="Appearance"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
+        </div>
+        <a class="skin-shot" href="postcard-skin-stickers.jpg"><img src="postcard-skin-stickers.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in light mode and stickers on: a blue hand-drawn grid with pixel hearts, yellow sparkles and dark blue starbursts, and Echelon Center open on Appearance with a bold black outline and a hard shadow"></a>
+        <p class="skin-cap" aria-live="polite"><b>Postcard, light, with stickers.</b> Bold black outlines, hard shadows and a hand-drawn blue grid, with pixel hearts, sparkles and starbursts on the desktop. Theme: IntelliJ Light.</p>
+      </div>
       <ul>
-        <li><strong>Turn it on:</strong> in Echelon Center, open <strong>Appearance</strong>, then the <strong>Theme</strong> tab, and set <strong>Skin</strong> to <strong>Postcard</strong>.</li>
-        <li><strong>Stickers:</strong> tick <strong>Stickers</strong> next to the skin to scatter pixel hearts, sparkles and starbursts across the desktop. Untick it for just the grid.</li>
-        <li><strong>Works with your theme:</strong> Skin is its own setting, next to Theme, so Postcard goes with whichever theme and accent colour you use, in light or dark mode.</li>
+        <li><strong>Change skin:</strong> in Echelon Center, open <strong>Appearance</strong>, then the <strong>Theme</strong> tab, and pick one under <strong>Skin</strong>.</li>
+        <li><strong>Postcard:</strong> bold black outlines, hard shadows and a hand-drawn blue grid. Tick <strong>Stickers</strong> next to it to scatter pixel hearts, sparkles and starbursts across the desktop.</li>
+        <li><strong>Liquid Glass:</strong> soft and rounded, with round window buttons and pill-shaped tabs, buttons and lists.</li>
+        <li><strong>Works with your theme:</strong> Skin is its own setting, next to Theme, so a skin goes with whichever theme and accent colour you use, in light or dark mode. Windows 95 is the exception: it has one look, with no light or dark mode.</li>
       </ul>
     </div>
   </section>
@@ -565,33 +562,85 @@
 })();
 </script>
 <script>
-// Slider: prev/next, dots, swipe and arrow keys. A slide's <img data-src> loads when that slide is shown.
-document.querySelectorAll('.slider').forEach(function (f) {
-  var track = f.querySelector('.slides'), slides = Array.prototype.slice.call(track.children);
-  var dots = Array.prototype.slice.call(f.querySelectorAll('.dots button'));
-  var prev = f.querySelector('.prev'), next = f.querySelector('.next'), cap = f.querySelector('figcaption'), i = 0, t;
-  var show = function (n, scroll) {
-    i = Math.max(0, Math.min(slides.length - 1, n));
-    var img = slides[i].querySelector('img[data-src]');
-    if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
-    if (scroll) track.scrollTo({ left: i * track.clientWidth });
-    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-    cap.innerHTML = slides[i].getAttribute('data-caption');
+// Skin picker: shows a screenshot for the chosen skin, stickers on or off, light or dark.
+// To add a skin, add an entry to SKINS with its screenshots; the buttons are built from this list.
+// Keys: 'light stickers', 'light plain', 'dark stickers', 'dark plain'; with stickers: false, just 'light' and 'dark';
+// with modes: false as well (no light or dark mode), just 'only'.
+// Optional tag, like 'In Prototype 155' for skins that already shipped: shown small on the button and in the caption.
+(function () {
+  var box = document.getElementById('skin-try'); if (!box) return;
+  var SKINS = [
+    { id: 'postcard', name: 'Postcard', shots: {
+      'light stickers': { src: 'postcard-skin-stickers.jpg', cap: 'Bold black outlines, hard shadows and a hand-drawn blue grid, with pixel hearts, sparkles and starbursts on the desktop. Theme: IntelliJ Light.',
+        alt: 'The Triton desktop with the Postcard skin in light mode and stickers on: a blue hand-drawn grid with pixel hearts, yellow sparkles and dark blue starbursts, and Echelon Center open on Appearance with a bold black outline and a hard shadow' },
+      'light plain': { src: 'postcard-skin.jpg', cap: 'The same skin with Stickers unticked: just the grid, the outlines and the hard shadows. Theme: IntelliJ Light.',
+        alt: 'The Triton desktop with the Postcard skin in light mode and stickers off: a blue hand-drawn grid, and Echelon Center open on Appearance with a bold black outline and a hard shadow' },
+      'dark stickers': { src: 'postcard-skin-dark.jpg', cap: 'In dark mode the grid turns a deeper blue, and the stickers stay. Theme: Nord.',
+        alt: 'The Triton desktop with the Postcard skin in dark mode with the Nord theme and stickers on: a deeper blue grid with hearts, sparkles and starbursts, and a dark Echelon Center window on Appearance' },
+      'dark plain': { src: 'postcard-skin-dark-plain.jpg', cap: 'Dark mode with Stickers unticked: the deeper blue grid on its own. Theme: One Dark.',
+        alt: 'The Triton desktop with the Postcard skin in dark mode with the One Dark theme and stickers off: a deeper blue hand-drawn grid, and a dark Echelon Center window with a light outline and a hard shadow' }
+    } },
+    { id: 'liquid-glass', name: 'Liquid Glass', stickers: false, shots: {
+      'light': { src: 'liquid-glass-skin-light.jpg', cap: 'Soft, rounded and glassy: round window buttons, pill-shaped tabs, buttons and lists, and a light frosted window. Theme: IntelliJ Light +.',
+        alt: 'The Triton desktop with the Liquid Glass skin in light mode: Echelon Center with round window buttons, pill-shaped tabs and buttons and a light frosted window, on a pale blueprint backdrop' },
+      'dark': { src: 'liquid-glass-skin-dark.jpg', cap: 'The same rounded glass in dark mode, here with a warm red accent. Theme: GitHub Dark.',
+        alt: 'The Triton desktop with the Liquid Glass skin in dark mode with the GitHub Dark theme: a dark rounded Echelon Center window with pill-shaped controls and red highlights, on a dark red blueprint backdrop' }
+    } },
+    { id: 'modern', name: 'Modern', tag: 'In Prototype 155', stickers: false, shots: {
+      'light': { src: 'modern-skin-light.jpg', cap: 'Flat and square: square window buttons, thin borders and plain controls. Theme: IntelliJ Light.',
+        alt: 'The Triton desktop with the Modern skin in light mode: Echelon Center with square window buttons and thin borders, on a pale blue blueprint backdrop' },
+      'dark': { src: 'modern-skin-dark.jpg', cap: 'The flat Modern look in dark mode. Theme: Nord.',
+        alt: 'The Triton desktop with the Modern skin in dark mode with the Nord theme: a dark flat Echelon Center window with square window buttons, on a dark blueprint backdrop' }
+    } },
+    { id: 'win95', name: 'Windows 95', tag: 'In Prototype 155', stickers: false, modes: false, shots: {
+      'only': { src: 'win95-skin.jpg', cap: 'Grey bevelled windows, a classic title bar, a teal desktop and a Start taskbar. It has one look, with no light or dark mode. Theme: Material Oceanic.',
+        alt: 'The Triton desktop with the Windows 95 skin: a teal desktop, a grey bevelled Echelon Center window with a teal title bar, a Cassette Player window, and a classic taskbar with a Start button' }
+    } }
+  ];
+  var skinSeg = box.querySelector('[data-skins]'), sticker = box.querySelector('[data-stickers]');
+  var modeBtns = Array.prototype.slice.call(box.querySelectorAll('[data-mode]'));
+  var link = box.querySelector('.skin-shot'), img = link.querySelector('img'), cap = box.querySelector('.skin-cap');
+  var state = { skin: SKINS[0], mode: 'light', stickers: true };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  var stickerLabel = sticker.closest('label'), modeSeg = box.querySelector('[data-modes]');
+  var render = function () {
+    // A skin without stickers (stickers: false) uses the keys 'light' and 'dark', and the Stickers box is hidden.
+    var hasStickers = state.skin.stickers !== false, hasModes = state.skin.modes !== false;
+    stickerLabel.hidden = !hasStickers; modeSeg.hidden = !hasModes;
+    var want = !hasModes ? 'only' : hasStickers ? state.mode + (state.stickers ? ' stickers' : ' plain') : state.mode;
+    var other = hasStickers ? state.mode + (state.stickers ? ' plain' : ' stickers') : '';
+    var shot = state.skin.shots[want], note = '';
+    if (!shot && other && state.skin.shots[other]) {
+      shot = state.skin.shots[other];
+      note = ' No screenshot ' + (state.stickers ? 'with' : 'without') + ' stickers in ' + state.mode + ' mode yet, so this one is ' + (state.stickers ? 'without' : 'with') + ' them.';
+    }
+    if (!shot) { shot = state.skin.shots[Object.keys(state.skin.shots)[0]]; note = ' No ' + state.mode + ' mode screenshot yet.'; }
+    var label = state.skin.name + (hasModes ? ', ' + state.mode : '') + (hasStickers ? ', ' + (state.stickers ? 'with' : 'without') + ' stickers.' : '.');
+    if (state.skin.tag) label += ' ' + state.skin.tag + '.';
+    cap.innerHTML = '<b>' + esc(label) + '</b> ' + esc(shot.cap + note);
+    if (img.getAttribute('src') !== shot.src) {
+      img.classList.add('loading');
+      img.onload = function () { img.classList.remove('loading'); };
+      img.src = shot.src; img.alt = shot.alt; link.href = shot.src;
+    }
+    Array.prototype.forEach.call(skinSeg.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-skin') === state.skin.id ? 'true' : 'false'); });
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.mode ? 'true' : 'false'); });
+    sticker.checked = state.stickers;
   };
-  prev.addEventListener('click', function () { show(i - 1, true); });
-  next.addEventListener('click', function () { show(i + 1, true); });
-  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k, true); }); });
-  track.addEventListener('scroll', function () {
-    clearTimeout(t);
-    t = setTimeout(function () { var n = Math.round(track.scrollLeft / track.clientWidth); if (n !== i) show(n, false); }, 80);
+  SKINS.forEach(function (sk) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = sk.name; b.setAttribute('data-skin', sk.id);
+    if (sk.tag) { var t = document.createElement('small'); t.textContent = sk.tag; b.appendChild(t); }
+    b.addEventListener('click', function () { state.skin = sk; render(); });
+    skinSeg.appendChild(b);
   });
-  track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { show(i + 1, true); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { show(i - 1, true); e.preventDefault(); }
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); render(); }); });
+  sticker.addEventListener('change', function () { state.stickers = sticker.checked; render(); });
+  render();
+  // warm the other screenshots once the page is idle, so switching is instant
+  window.addEventListener('load', function () {
+    setTimeout(function () { SKINS.forEach(function (sk) { Object.keys(sk.shots).forEach(function (k) { new Image().src = sk.shots[k].src; }); }); }, 1500);
   });
-  show(0, false);
-});
+})();
 </script>
 <script src="../lightbox.js?v=1" defer></script>
 </body>
