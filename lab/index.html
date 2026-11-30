@@ -154,6 +154,12 @@
   @media (max-width: 640px) { .lens-row { grid-template-columns: 1fr; } }
 
   .feature .doc h4 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: var(--fg-strong); }
+  /* Luca: a card that takes you to his own page (/luca/), in his lantern orange */
+  .luca-card .doc { position: relative; }
+  .luca-orb { float: right; width: 112px; height: 112px; margin: 0 0 12px 24px; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+  .luca-card .eyebrow { color: #F0904F; }
+  .luca-card .tr-title a:hover, .go.luca-go, .go.luca-go:hover { color: #F0904F; }
+  @media (max-width: 640px) { .luca-orb { width: 80px; height: 80px; margin-left: 16px; } }
   .tr-title a { color: inherit; text-decoration: none; }
   .tr-title a:hover { color: var(--accent); }
   .nt { margin-top: 16px !important; padding-left: 12px; border-left: 3px solid #F2B533; font-size: 15px !important; color: var(--fg-dim); }
@@ -189,6 +195,7 @@
       <li><a href="#feed-analytic">Feed Analytic Framework</a></li>
       <li><a href="#watch-companion">Watch companion</a></li>
       <li><a href="#lens-mode">Lens mode</a></li>
+      <li><a href="../luca/">Luca<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></li>
       <li><a href="../troy-remote/">Troy Remote<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></li>
     </ul>
   </nav>
@@ -332,6 +339,16 @@
         <button type="button" class="dl-btn" disabled aria-disabled="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>No release available</button>
         <p class="dl-note"><strong>Not in a release yet.</strong> Phone Lens mode isn't in the Troy Remote you can download today, and it hasn't been tested on real glasses yet. It may change before it ships. Lens mode in Triton on your PC is available now.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="feature luca-card" id="luca" aria-labelledby="luca-title">
+    <div class="doc">
+      <img class="luca-orb" src="../luca/luca-orb.webp" width="320" height="320" alt="">
+      <span class="eyebrow">Troy · Second assistant</span>
+      <h2 id="luca-title" class="tr-title"><a href="../luca/">Luca</a></h2>
+      <p>Triton&rsquo;s second assistant. He works alongside Troy, not instead of him, with his own name, voice, orb, memory and brain. Troy hands him tasks, both keep working, and Luca reports back when he&rsquo;s done.</p>
+      <a class="go luca-go" href="../luca/">Meet Luca<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 

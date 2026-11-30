@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Luca</title>
+<meta name="description" content="Luca is Triton's second assistant. He works alongside Troy, with his own name, voice, orb, memory and brain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../docs/docs.css?v=17">
+<style>
+  /* Luca page only. Shared tokens and the top bar come from docs.css.
+     The page content takes Luca's lantern orange as its accent; Troy keeps his aqua in the demo. */
+  .up {
+    --accent: #F0904F;
+    --link: #F5B286;
+    --luca: #F0904F;
+    --luca-deep: #B8572A;
+    --troy: #2FD5E0;
+    max-width: 1040px; margin: 0 auto; padding: 72px 32px 112px;
+  }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle, rgba(163, 177, 186, 0.22) 1.4px, transparent 1.8px),
+      radial-gradient(circle, rgba(163, 177, 186, 0.10) 1px, transparent 1.4px);
+    background-size: 150px 150px, 30px 30px;
+    background-attachment: fixed;
+  }
+  .eyebrow { font-size: 13px; letter-spacing: 0.02em; text-transform: none; color: var(--luca); }
+
+  /* Hero: text on the left, the Lantern on the right */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: center; margin-bottom: 64px; }
+  .hero h1 { margin: 16px 0 20px; font-size: clamp(44px, 9vw, 88px); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--fg-strong); }
+  .hero h1 .dot { color: var(--luca); }
+  .hero .lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--fg-body); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--fg-dim); }
+  .tag.luca { border-color: rgba(240, 144, 79, 0.5); color: var(--luca); }
+  .tag.luca::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--luca); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--luca); color: #1A0E06; font: 600 16px var(--sans); text-decoration: none; transition: background-color 0.15s ease; }
+  .btn:hover { background: #F5A56E; color: #1A0E06; }
+  .link { font-size: 15px; font-weight: 600; }
+  .hero-orb { position: relative; margin: 0; display: grid; place-items: center; }
+  .hero-orb::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(240, 144, 79, 0.28), transparent 68%); }
+  .hero-orb img { position: relative; display: block; width: 100%; max-width: 300px; height: auto; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+  .hero-orb figcaption { position: relative; margin-top: 8px; font-size: 13px; color: var(--fg-muted); }
+
+  .feature { max-width: 760px; padding-top: 40px; border-top: 1px solid var(--line-soft); }
+  .feature + .feature { margin-top: 64px; }
+  .feature h2 { margin: 8px 0 16px; font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--fg-strong); }
+  .feature .doc > p:first-of-type { font-size: 17px; }
+  .feature .doc h3 { margin-top: 32px; }
+  .doc li::marker { color: var(--luca); }
+  .nt { margin-top: 16px !important; padding-left: 12px; border-left: 3px solid var(--luca); font-size: 15px !important; color: var(--fg-dim); }
+  .nt b { font-weight: 600; color: var(--fg-strong); }
+
+  /* Hand-off demo: a mini dock with the orbs on the left, the conversation on the right */
+  .handoff { margin: 24px 0 28px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); }
+  .ho-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .ho-bar button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg-strong); font: 500 14px var(--sans); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+  .ho-bar button:hover { border-color: var(--luca); }
+  .ho-bar button.primary { border-color: transparent; background: var(--luca); color: #1A0E06; font-weight: 600; }
+  .ho-bar button.primary:hover { background: #F5A56E; }
+  .ho-bar button:disabled { opacity: 0.45; cursor: default; }
+  .ho-stage { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  .ho-dock { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 8px; border-radius: 12px; border: 1px solid var(--line-soft); background: var(--inset); min-height: 260px; }
+  .ho-dock .dock-t { font-family: var(--mono); font-size: 11px; color: var(--fg-muted); }
+  .orb { position: relative; display: grid; place-items: center; border-radius: 50%; transition: opacity 0.35s ease, transform 0.35s ease; }
+  .orb-troy { width: 56px; height: 56px; background: radial-gradient(circle at 35% 32%, #C9FBFD 0, #2FD5E0 32%, #0E6670 72%, #08363C 100%); box-shadow: 0 0 18px rgba(47, 213, 224, 0.45); }
+  /* the orb picture has a dark backdrop and orbit lines: zoom in on the glass sphere for the small dock orb */
+  .orb-luca { width: 48px; height: 48px; overflow: hidden; background: #2A1408; box-shadow: 0 0 20px rgba(240, 144, 79, 0.5); }
+  .orb-luca img { width: 100%; height: 100%; transform: scale(2.5); }
+  .orb-name { font-size: 12px; color: var(--fg-dim); text-align: center; transition: opacity 0.35s ease; }
+  .orb-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity 0.35s ease, transform 0.35s ease; }
+  .orb-wrap.away { opacity: 0; transform: translateY(-8px) scale(0.85); pointer-events: none; }
+  .orb-wrap.gone { display: none; }
+  .ho-dock.luca-front .orb-luca { width: 56px; height: 56px; }
+  .working { font-family: var(--mono); font-size: 11px; color: var(--luca); }
+  .ho-chat { display: flex; flex-direction: column; gap: 10px; min-height: 260px; margin: 0; padding: 0; list-style: none; }
+  .ho-chat li { max-width: 92%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.5; color: var(--fg-body); }
+  .ho-chat .who { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13px; font-weight: 600; color: var(--fg-strong); }
+  .ho-chat .who i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
+  .ho-chat .troy .who i { background: radial-gradient(circle at 35% 32%, #C9FBFD 0, #2FD5E0 35%, #0E6670 100%); }
+  .ho-chat .luca .who i { background: url(luca-orb.webp) center / 250% no-repeat; }
+  .ho-chat .troy { border-color: rgba(47, 213, 224, 0.35); }
+  .ho-chat .luca { border-color: rgba(240, 144, 79, 0.45); background: #1A140F; }
+  .ho-chat .you { align-self: flex-end; border-radius: 12px 12px 4px 12px; background: #24292E; color: var(--fg-strong); }
+  .ho-chat .sys { align-self: center; max-width: 100%; padding: 2px 0; border: 0; background: none; font-family: var(--mono); font-size: 12px; color: var(--fg-muted); text-align: center; }
+  .ho-chat .empty { align-self: center; margin: auto 0; border: 0; background: none; font-size: 14px; color: var(--fg-muted); }
+  .handoff .credit { margin: 12px 0 0 !important; font-size: 13px; color: var(--fg-muted); }
+
+  /* Settings table */
+  .set { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 15px; line-height: 1.5; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .set th, .set td { padding: 12px 16px; text-align: left; vertical-align: top; }
+  .set thead th { font-size: 13px; font-weight: 600; color: var(--fg-dim); background: var(--card-2); border-bottom: 1px solid var(--line); }
+  .set tbody tr + tr { border-top: 1px solid var(--line-soft); }
+  .set tbody th { width: 34%; font-weight: 600; color: var(--fg-strong); }
+
+  .summary { max-width: 760px; margin-top: 64px; padding: 24px; border-radius: 16px; border: 1px solid rgba(240, 144, 79, 0.35); background: linear-gradient(#17110D, #17110D) padding-box; }
+  .summary h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; color: var(--fg-strong); }
+  .summary p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--fg-body); }
+  .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 40px; font-weight: 600; text-decoration: none; }
+
+  .site-footer { max-width: 1040px; margin: 0 auto; }
+  @media (max-width: 1024px) { .topbar .brand a + a { display: none; } }
+  @media (max-width: 840px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    .hero-orb { order: -1; }
+    .hero-orb img { max-width: 200px; }
+  }
+  @media (max-width: 640px) {
+    .up { padding: 40px 16px 80px; }
+    .hero { margin-bottom: 40px; }
+    .hero .lead { font-size: 16px; }
+    .topbar .links > a:first-of-type { display: inline-flex; }
+    .feature h2 { font-size: 28px; }
+    .handoff { padding: 12px; }
+    .ho-stage { grid-template-columns: 1fr; }
+    .ho-dock { flex-direction: row; justify-content: center; min-height: 0; padding: 12px; }
+    .ho-dock .dock-t { display: none; }
+    .ho-chat { min-height: 200px; }
+    .set tbody th { width: 40%; }
+    .summary { padding: 20px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .orb, .orb-wrap, .orb-name, .btn, .ho-bar button { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand" style="display:flex"><a href="../" style="text-decoration:none"><b>Strombos</b></a><a href="./" style="text-decoration:none"><span>Luca</span></a></div>
+  <nav class="links" aria-label="Site"><details class="proj"><summary aria-label="Project: Triton. Switch project">Triton<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="proj-menu"><span class="t">Projects</span><a href="../">Triton<small>Current</small></a><a href="../anasynthe/">Anasynthe</a></div></details><a href="../docs/">Docs</a><a href="../upcoming/">Upcoming</a><a href="../lab/">Lab</a><a href="../apps/">Apps</a><a href="../#download">Download</a></nav>
+</header>
+
+<main class="up" id="main">
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Triton Lab · Second assistant</span>
+      <h1>Meet Luca<span class="dot">.</span></h1>
+      <p class="lead">Luca is Triton&rsquo;s second assistant. He works alongside Troy, not instead of him. He has his own name, voice, orb, memory and brain, and he&rsquo;s kind and friendly by nature.</p>
+      <div class="hero-meta"><span class="tag luca">Luca</span><span class="tag">Works with Troy</span><span class="tag">Triton Lab</span></div>
+      <div class="hero-actions">
+        <a class="btn" href="#handoff">See a hand-off</a>
+        <a class="link" href="#settings">Settings</a>
+      </div>
+    </div>
+    <figure class="hero-orb">
+      <img src="luca-orb.webp" width="320" height="320" alt="Luca's orb, the Lantern: a glowing orange glass sphere with faint constellation lines inside, thin orbit lines around it and a small light on one of them">
+      <figcaption>The Lantern, Luca&rsquo;s orb</figcaption>
+    </figure>
+  </div>
+
+  <section class="feature" aria-labelledby="why">
+    <div class="doc">
+      <span class="eyebrow">Why Luca exists</span>
+      <h2 id="why">Two assistants, not one</h2>
+      <p>One assistant can only do one thing at a time, and it has to be one kind of assistant. Luca changes that:</p>
+      <ul>
+        <li><strong>Troy becomes the orchestrator.</strong> Troy stays with you, keeps the conversation going and decides who does what. When a task is better handled separately, such as looking into a problem, drafting something or running a longer job, Troy hands it to Luca. Both keep working, and Luca reports back when he&rsquo;s done.</li>
+        <li><strong>Each assistant can use a different AI model.</strong> Troy and Luca each have their own brain setting. Run Troy on Claude for hard reasoning and Luca on a local model for privacy and speed, or the other way round. You choose per assistant, not for the whole system. If both are set to local, they share the same local model.</li>
+        <li><strong>Each assistant has his own memory.</strong> Luca remembers his own conversations, and Troy&rsquo;s history stays Troy&rsquo;s.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" id="handoff" aria-labelledby="handoff-title">
+    <div class="doc">
+      <span class="eyebrow">Hand-off</span>
+      <h2 id="handoff-title">What a hand-off looks like</h2>
+      <p>Each line shows in a bubble with the speaker&rsquo;s name and icon, so you always know who&rsquo;s talking. Try it:</p>
+
+      <div class="handoff" id="ho-demo">
+        <div class="ho-bar">
+          <button type="button" class="primary" data-play="handoff">Play the hand-off</button>
+          <button type="button" data-play="direct">Say &ldquo;Hey Luca&rdquo;</button>
+        </div>
+        <div class="ho-stage">
+          <div class="ho-dock" aria-label="Dock">
+            <span class="dock-t">Dock</span>
+            <div class="orb-wrap" data-orb="troy"><span class="orb orb-troy" aria-hidden="true"></span><span class="orb-name">Troy</span></div>
+            <div class="orb-wrap away" data-orb="luca"><span class="orb orb-luca" aria-hidden="true"><img src="luca-orb.webp" width="320" height="320" alt=""></span><span class="orb-name">Luca</span><span class="working" hidden>working&hellip;</span></div>
+          </div>
+          <ul class="ho-chat" aria-live="polite"><li class="empty">Press a button above to start.</li></ul>
+        </div>
+        <p class="credit">A demo on this page. The lines are examples, and nothing is sent anywhere.</p>
+      </div>
+
+      <ol>
+        <li>Troy says, &ldquo;Hey Luca, handing this one to you.&rdquo;</li>
+        <li>Luca&rsquo;s orb appears just under Troy&rsquo;s in the dock, and he answers in his own voice: &ldquo;Got it, I&rsquo;ll find out why the notes app crashes.&rdquo;</li>
+        <li>Luca works on it while Troy stays free for you.</li>
+        <li>Luca reports back (&ldquo;Done, Troy. &hellip;&rdquo;), Troy picks up from there, and Luca&rsquo;s orb steps away.</li>
+      </ol>
+
+      <h3>Rules that keep it calm and safe</h3>
+      <ul>
+        <li><strong>No endless back-and-forth:</strong> Luca can ask Troy one or two questions about a task, but a task can&rsquo;t be passed around in circles.</li>
+        <li><strong>Time limits:</strong> each task has a time limit, and any task can be cancelled.</li>
+        <li><strong>Works on speakerphone:</strong> the microphone ignores the names &ldquo;Troy&rdquo; and &ldquo;Luca&rdquo; while the assistants are talking to each other, so neither one wakes the other.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="direct">
+    <div class="doc">
+      <span class="eyebrow">Talking to Luca</span>
+      <h2 id="direct">Talking to Luca directly</h2>
+      <p>Say &ldquo;Luca&rdquo; or &ldquo;Hey Luca, &hellip;&rdquo;, and he comes to the front:</p>
+      <ul>
+        <li>His orb replaces Troy&rsquo;s.</li>
+        <li>He answers with his own brain, memory and voice.</li>
+        <li>He has his own always-listen setting, so the conversation can flow without saying his name each time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="voice">
+    <div class="doc">
+      <span class="eyebrow">Voice and orb</span>
+      <h2 id="voice">His voice and his Lantern</h2>
+      <p>Luca has a voice of his own. He speaks as <strong>Aiden</strong> on Qwen TTS, and on Piper he uses his own trained voice model, made just for him. Every line he says is spoken in his voice, even when Troy is the one in front.</p>
+      <h3>The Lantern</h3>
+      <p>Luca&rsquo;s orb is a glass lantern that pulses with each syllable he speaks and settles calmly between words. It&rsquo;s designed to be easy on the eyes: it doesn&rsquo;t spin, and there are no expanding rings. You can see it pulse in the hand-off demo above.</p>
+      <h3>In other features</h3>
+      <p>Other parts of Triton can speak as Luca too. Light announcements, for example, are spoken by Luca, and his orb appears while he speaks. In the TTS Speaker app you can pick who reads a line, Troy or Luca.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="settings" aria-labelledby="settings-title">
+    <div class="doc">
+      <span class="eyebrow">Settings</span>
+      <h2 id="settings-title">Luca&rsquo;s settings</h2>
+      <p>Luca has his own section in the Troy Subsystem settings:</p>
+      <table class="set">
+        <thead><tr><th scope="col">Page</th><th scope="col">What it sets</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Voice</th><td>His Qwen speaker and his Piper voice</td></tr>
+          <tr><th scope="row">Listening</th><td>His always-listen option</td></tr>
+          <tr><th scope="row">Luca&rsquo;s brain</th><td>Which AI runs him (for example Claude or local), separate from Troy&rsquo;s</td></tr>
+          <tr><th scope="row">Local model</th><td>Shared with Troy, so both use the same local model setup</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="summary" aria-labelledby="short">
+    <h2 id="short">In short</h2>
+    <p>Troy runs things and Luca helps. Two assistants, each with his own voice, model and memory, can pass work between them, so you get more done without switching tools.</p>
+  </section>
+
+  <a class="back" href="../lab/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back to Triton Lab</a>
+
+</main>
+
+<footer class="site-footer">
+  <span>Triton is a project by Strombos</span>
+  <span>&copy; 2026 Strombos</span>
+</footer>
+<script>
+// Hand-off demo: plays a short scripted exchange between Troy and Luca. The orb of whoever speaks pulses
+// once per word, and settles between words. Nothing is sent anywhere.
+(function () {
+  var box = document.getElementById('ho-demo'); if (!box) return;
+  var chat = box.querySelector('.ho-chat'), dock = box.querySelector('.ho-dock');
+  var troyWrap = box.querySelector('[data-orb="troy"]'), lucaWrap = box.querySelector('[data-orb="luca"]');
+  var orbs = { troy: box.querySelector('.orb-troy'), luca: box.querySelector('.orb-luca') };
+  var working = box.querySelector('.working'), buttons = Array.prototype.slice.call(box.querySelectorAll('[data-play]'));
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var run = 0;
+  var NAMES = { troy: 'Troy', luca: 'Luca', you: 'You' };
+  var SCRIPTS = {
+    handoff: [
+      ['troy', 'Hey Luca, handing this one to you.'],
+      ['show-luca'],
+      ['luca', 'Got it, I’ll find out why the notes app crashes.'],
+      ['sys', 'Luca works on it. Troy stays free for you.'],
+      ['work', 2600],
+      ['luca', 'Done, Troy. …'],
+      ['sys', 'Troy picks up from there, and Luca’s orb steps away.'],
+      ['hide-luca']
+    ],
+    direct: [
+      ['you', 'Hey Luca, …'],
+      ['luca-front'],
+      ['luca', 'I’m here. What can I do for you?'],
+      ['sys', 'Luca’s orb replaces Troy’s. He answers with his own brain, memory and voice.']
+    ]
+  };
+  var wait = function (ms, id) { return new Promise(function (res, rej) { setTimeout(function () { id === run ? res() : rej(); }, ms); }); };
+  var pulse = function (who) {
+    if (still || !orbs[who].animate) return;
+    orbs[who].animate([{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.07)', filter: 'brightness(1.3)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 240, easing: 'ease-out' });
+  };
+  var add = function (cls, html) { var li = document.createElement('li'); li.className = cls; li.innerHTML = html; chat.appendChild(li); return li; };
+  var say = function (who, text, id) {
+    var li = add(who, (who === 'you' ? '' : '<span class="who"><i aria-hidden="true"></i>' + NAMES[who] + '</span>') + '<span class="t"></span>');
+    var t = li.querySelector('.t');
+    if (still || who === 'you') { t.textContent = text; return wait(who === 'you' ? 700 : 900, id); }
+    var words = text.split(' '), i = 0;
+    var step = function () {
+      if (id !== run) return Promise.reject();
+      if (i >= words.length) return wait(700, id);
+      t.textContent = words.slice(0, ++i).join(' ');
+      pulse(who);
+      return wait(170 + Math.random() * 140, id).then(step);
+    };
+    return step();
+  };
+  var reset = function () {
+    chat.innerHTML = '';
+    dock.classList.remove('luca-front');
+    troyWrap.classList.remove('away', 'gone');
+    lucaWrap.classList.add('away');
+    working.hidden = true;
+  };
+  var play = function (name) {
+    var id = ++run; reset();
+    buttons.forEach(function (b) { b.disabled = true; });
+    var steps = SCRIPTS[name], p = Promise.resolve();
+    steps.forEach(function (s) {
+      p = p.then(function () {
+        if (id !== run) throw 0;
+        if (s[0] === 'show-luca') { lucaWrap.classList.remove('away'); return wait(500, id); }
+        if (s[0] === 'hide-luca') { lucaWrap.classList.add('away'); return wait(400, id); }
+        if (s[0] === 'luca-front') { troyWrap.classList.add('gone'); dock.classList.add('luca-front'); lucaWrap.classList.remove('away'); return wait(500, id); }
+        if (s[0] === 'work') { working.hidden = false; return wait(s[1], id).then(function () { working.hidden = true; }); }
+        if (s[0] === 'sys') { add('sys', s[1]); return wait(600, id); }
+        return say(s[0], s[1], id);
+      });
+    });
+    p.catch(function () {}).then(function () { if (id === run) buttons.forEach(function (b) { b.disabled = false; }); });
+  };
+  buttons.forEach(function (b) { b.addEventListener('click', function () { play(b.getAttribute('data-play')); }); });
+})();
+</script>
+<script src="../lightbox.js?v=1" defer></script>
+</body>
+</html>
