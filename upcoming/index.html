@@ -142,6 +142,25 @@
   .ph-msg { font-size: 11px; line-height: 1.5; color: #9AA3AA; }
   .ph-nav { display: flex; justify-content: center; gap: 44px; padding: 8px 0; background: #121518; font-size: 12px; color: #C9D6DD; }
   @media (prefers-reduced-motion: reduce) { .phone { transition: none; } }
+  /* Slider: a scroll-snap strip with prev/next and dots */
+  .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; margin-top: 14px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); background: var(--card-2); }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides:focus-visible { outline-offset: 4px; border-radius: 16px; }
+  .slide { position: relative; flex: 0 0 100%; aspect-ratio: 16 / 9; scroll-snap-align: start; }
+  .slider .slide a { position: relative; z-index: 1; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide.fit img { object-fit: contain; }
+  .slide-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
+  .slider-bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+  .slider-bar .nav { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg-strong); cursor: pointer; }
+  .slider-bar .nav:hover:not(:disabled) { border-color: var(--accent); }
+  .slider-bar .nav:disabled { opacity: 0.35; cursor: default; }
+  .dots { display: flex; gap: 2px; }
+  .dots button { width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 999px; background: var(--line); transition: width 0.2s ease, background 0.2s ease; }
+  .dots button[aria-current="true"]::before { width: 22px; background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .slides { scroll-behavior: auto; } .dots button::before { transition: none; } }
+  @media (max-width: 640px) { .slides { border-radius: 12px; } }
 </style>
 </head>
 <body>
@@ -166,6 +185,7 @@
     <ol>
       <li><a href="#space-map">Space Map side panel</a></li>
       <li><a href="#dramatic-action">Troy: Dramatic Action</a></li>
+      <li><a href="#postcard-skin">Postcard skin</a></li>
       <li><a href="#crash-guard">Crash guard and phone alerts</a></li>
       <li><a href="#emergency-alerts">Emergency alerts</a></li>
       <li><a href="#troy-remedies">Troy: Remedy</a></li>
@@ -217,6 +237,40 @@
         <li><strong>Limit to app window:</strong> keeps them inside the app, tiled, so your other screens stay clear. The radius doesn&rsquo;t apply then.</li>
       </ul>
       <p>Changes apply from Troy&rsquo;s next tool call.</p>
+    </div>
+  </section>
+
+  <figure class="peek slider" id="postcard-shots" aria-roledescription="carousel" aria-label="Postcard skin, 3 slides">
+    <div class="peek-head"><span class="eyebrow">Echelon Center · Appearance · Skin</span><span class="pill accent">New</span></div>
+    <div class="slides" tabindex="0" aria-label="Slides: use the arrow keys or swipe">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-caption="&lt;b&gt;Light, with stickers:&lt;/b&gt; IntelliJ Light with the Postcard skin. Stickers is ticked, so pixel hearts, sparkles and starbursts sit on the desktop.">
+        <a href="postcard-skin-stickers.jpg"><img src="postcard-skin-stickers.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in light mode and stickers on: a blue hand-drawn grid with pixel hearts, yellow sparkles and dark blue starbursts, and Echelon Center open on Appearance with a bold black outline and a hard shadow"></a>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-caption="&lt;b&gt;Light, no stickers:&lt;/b&gt; the same desktop with Stickers unticked. Just the grid, the outlines and the hard shadows.">
+        <a href="postcard-skin.jpg"><img data-src="postcard-skin.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in light mode and stickers off: a blue hand-drawn grid, and Echelon Center open on Appearance with Skin set to Postcard and Stickers unticked"></a>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-caption="&lt;b&gt;Dark:&lt;/b&gt; the Nord theme in dark mode with the same skin and stickers. The grid turns a deeper blue to match.">
+        <a href="postcard-skin-dark.jpg"><img data-src="postcard-skin-dark.jpg" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in dark mode with the Nord theme and stickers on: a deeper blue grid with hearts, sparkles and starbursts, and a dark Echelon Center window on Appearance"></a>
+      </div>
+    </div>
+    <div class="slider-bar">
+      <button type="button" class="nav prev" aria-label="Previous slide"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div class="dots"><button type="button" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+      <button type="button" class="nav next" aria-label="Next slide"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+    <figcaption aria-live="polite"><b>Light, with stickers:</b> IntelliJ Light with the Postcard skin. Stickers is ticked, so pixel hearts, sparkles and starbursts sit on the desktop.</figcaption>
+  </figure>
+
+  <section class="feature" aria-labelledby="postcard-skin">
+    <div class="doc">
+      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <h2 id="postcard-skin">Postcard skin</h2>
+      <p>A new skin for the whole desktop. Windows get a bold black outline and a hard shadow, and the desktop sits on a hand-drawn blue grid, like a postcard.</p>
+      <ul>
+        <li><strong>Turn it on:</strong> in Echelon Center, open <strong>Appearance</strong>, then the <strong>Theme</strong> tab, and set <strong>Skin</strong> to <strong>Postcard</strong>.</li>
+        <li><strong>Stickers:</strong> tick <strong>Stickers</strong> next to the skin to scatter pixel hearts, sparkles and starbursts across the desktop. Untick it for just the grid.</li>
+        <li><strong>Works with your theme:</strong> Skin is its own setting, next to Theme, so Postcard goes with whichever theme and accent colour you use, in light or dark mode.</li>
+      </ul>
     </div>
   </section>
 
@@ -509,6 +563,35 @@
   ph.querySelector('.ph-open').addEventListener('click', function () { hint.hidden = false; });
   done.querySelector('button').addEventListener('click', function () { set(false); plate.querySelector('button').focus(); });
 })();
+</script>
+<script>
+// Slider: prev/next, dots, swipe and arrow keys. A slide's <img data-src> loads when that slide is shown.
+document.querySelectorAll('.slider').forEach(function (f) {
+  var track = f.querySelector('.slides'), slides = Array.prototype.slice.call(track.children);
+  var dots = Array.prototype.slice.call(f.querySelectorAll('.dots button'));
+  var prev = f.querySelector('.prev'), next = f.querySelector('.next'), cap = f.querySelector('figcaption'), i = 0, t;
+  var show = function (n, scroll) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    var img = slides[i].querySelector('img[data-src]');
+    if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+    if (scroll) track.scrollTo({ left: i * track.clientWidth });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    cap.innerHTML = slides[i].getAttribute('data-caption');
+  };
+  prev.addEventListener('click', function () { show(i - 1, true); });
+  next.addEventListener('click', function () { show(i + 1, true); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k, true); }); });
+  track.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { var n = Math.round(track.scrollLeft / track.clientWidth); if (n !== i) show(n, false); }, 80);
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { show(i + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { show(i - 1, true); e.preventDefault(); }
+  });
+  show(0, false);
+});
 </script>
 <script src="../lightbox.js?v=1" defer></script>
 </body>
