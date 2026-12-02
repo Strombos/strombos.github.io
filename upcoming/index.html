@@ -169,6 +169,16 @@
   .skin-cap b { color: var(--fg-strong); font-weight: 600; }
   @media (max-width: 640px) { .skin-try { padding: 12px; } .skin-bar { gap: 8px 16px; } .peek { padding-top: 32px; } .peek + .feature { margin-top: -24px; } .feature + .peek { margin-top: 48px; } }
   @media (prefers-reduced-motion: reduce) { .skin-shot img, .seg button { transition: none; } }
+  /* Luca: his orb and a link to his own page, in his lantern orange */
+  .luca-card .doc { position: relative; }
+  .luca-orb { float: right; width: 112px; height: 112px; margin: 0 0 12px 24px; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+  .luca-card .eyebrow { color: #F0904F; }
+  .go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .go svg { transition: transform 0.15s ease; }
+  .go:hover svg { transform: translateX(3px); }
+  .go.luca-go, .go.luca-go:hover { color: #F0904F; }
+  @media (max-width: 640px) { .luca-orb { width: 80px; height: 80px; margin-left: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .go svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -191,10 +201,15 @@
   <nav class="toc" aria-label="On this page">
     <span class="eyebrow">On this page</span>
     <ol>
+      <li><a href="#luca">Luca, a second assistant</a></li>
       <li><a href="#space-map">Space Map side panel</a></li>
       <li><a href="#dramatic-action">Troy: Dramatic Action</a></li>
+      <li><a href="#troy-new">Troy: names, self-diagnosis and speech</a></li>
       <li><a href="#skins">New skins: Postcard and Liquid Glass</a></li>
       <li><a href="#terminal-home">Terminal home screen</a></li>
+      <li><a href="#smart-lights">Smart lights and presence</a></li>
+      <li><a href="#new-apps">Weather, Retro Viewer and 2048 Too</a></li>
+      <li><a href="#discord">Discord Rich Presence</a></li>
       <li><a href="#crash-guard">Crash guard and phone alerts</a></li>
       <li><a href="#emergency-alerts">Emergency alerts</a></li>
       <li><a href="#troy-remedies">Troy: Remedy</a></li>
@@ -205,6 +220,24 @@
       <li><a href="#lab">Triton Lab</a></li>
     </ol>
   </nav>
+
+  <section class="feature luca-card" aria-labelledby="luca">
+    <div class="doc">
+      <img class="luca-orb" src="../luca/luca-orb.webp" width="320" height="320" alt="">
+      <span class="eyebrow">New in Pre-Release 0.1 · Second assistant</span>
+      <h2 id="luca">Luca, a second assistant</h2>
+      <p>Luca works alongside Troy, with his own name, orb, memory and personality. Troy can hand him a task, and both keep working.</p>
+      <ul>
+        <li><strong>His own AI model:</strong> set Luca to Claude, Hybrid, Local or Claude Code, separately from Troy, so the two can run on different models. If both are set to Local, they share the same local model.</li>
+        <li><strong>His own voice:</strong> Luca speaks in his own trained Piper voice, which ships with Triton.</li>
+        <li><strong>Lantern orb:</strong> a warm glass orb with two rings and a small copy of Cortex inside, which lights up when he&rsquo;s active. Nothing rotates: the orb breathes, pulses and swells with each word.</li>
+        <li><strong>Hand-off from Troy:</strong> Troy passes a task to Luca. Luca says &ldquo;Got it&hellip;&rdquo;, works on it in the background while Troy stays free, then reports back &ldquo;Done, Troy&hellip;&rdquo;. Each line is spoken in its speaker&rsquo;s own voice.</li>
+        <li><strong>Luca on a Mac:</strong> pair a Mac with the PC using a 6-digit code. Luca thinks on the Mac, his actions run on the PC, and permission prompts show on the PC screen.</li>
+        <li><strong>Luca Link</strong> now comes with Triton and installs itself the first time Triton runs.</li>
+      </ul>
+      <a class="go luca-go" href="../luca/">Meet Luca and try the hand-off<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
 
   <figure class="peek">
     <div class="peek-head"><span class="eyebrow">Folder Explorer · Space Map</span><span class="pill accent">New</span></div>
@@ -249,6 +282,20 @@
     </div>
   </section>
 
+  <section class="feature" aria-labelledby="troy-new">
+    <div class="doc">
+      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <h2 id="troy-new">Troy: names, self-diagnosis and speech</h2>
+      <ul>
+        <li><strong>Preferred name:</strong> add nicknames, for example &ldquo;Jarvis&rdquo;, that Troy wakes on and answers to.</li>
+        <li><strong>Self-diagnosis:</strong> say &ldquo;Hey Troy, run self diagnosis&rdquo; and he checks CPU, memory, stuck threads, lag, errors, crashes, the local model and speech. If the problem is in Triton&rsquo;s own code, Troy asks Forge to look it up.</li>
+        <li><strong>Forge steps up to Opus:</strong> on hard tasks, Forge switches from Sonnet 5.5 to Opus 5.5 and says why.</li>
+        <li><strong>Qwen speech settings:</strong> an on/off switch, the 0.6B or 1.7B model, speaker, language and speaking style. The status line shows which model is loaded.</li>
+        <li><strong>TTS Speaker app:</strong> a <strong>Speak as</strong> dropdown to pick Troy or Luca.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="feature" aria-labelledby="skins">
     <div class="doc">
       <span class="eyebrow">New in Pre-Release 0.1</span>
@@ -290,6 +337,54 @@
         <li><strong>Tools:</strong> Codex Browser for guides, libraries and scripts, System Console for system attributes, and Hollywood, which fills the tab with busy-looking hacker panes.</li>
         <li><strong>Keys:</strong> the arrow keys move, Enter or a number from 1 to 9 opens, and Esc closes the menu.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="smart-lights">
+    <div class="doc">
+      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <h2 id="smart-lights">Smart lights and presence</h2>
+      <p>Triton now controls Tuya (Smart Life) bulbs over your home network, with the cloud as a fallback, and changes them depending on who&rsquo;s around.</p>
+      <h3>Lights</h3>
+      <ul>
+        <li><strong>By voice:</strong> switch lights on or off and set their brightness. Thai phrasing works too.</li>
+        <li><strong>Groups and profiles:</strong> group your lights and save profiles for them.</li>
+        <li><strong>Workstation Mode</strong> (<span class="keys"><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></span>): the work lights turn cool white and the others switch off.</li>
+        <li><strong>Midnight Mode:</strong> all lights go off for a cozy evening, with optional dimmed night lights.</li>
+      </ul>
+      <h3>Presence</h3>
+      <ul>
+        <li><strong>Presence rules:</strong> a different profile applies when you&rsquo;re at the PC, when someone else is here, and when nobody is here. After 10 minutes away, all lights go off.</li>
+        <li><strong>Welcome home:</strong> when your phone or a camera sees you come back after time away, the lights come on with a short greeting.</li>
+        <li><strong>Sleep:</strong> say &ldquo;I&rsquo;m taking a nap&rdquo; or &ldquo;good night&rdquo; and the lights go off, the screensaver starts and the light rules pause. Touch the mouse or keyboard, or say &ldquo;I&rsquo;m awake&rdquo;, to bring everything back.</li>
+      </ul>
+      <h3>Away from the PC</h3>
+      <ul>
+        <li>When you leave, CodeRewrite opens. After 3 minutes Triton locks itself, and both close when you come back.</li>
+        <li>A new screensaver: a glowing dotted grid across all monitors.</li>
+        <li>Shortcuts: <span class="keys"><kbd>Alt</kbd> + <kbd>L</kbd></span> locks, <span class="keys"><kbd>Alt</kbd> + <kbd>S</kbd></span> starts the screensaver and <span class="keys"><kbd>Alt</kbd> + <kbd>C</kbd></span> opens CodeRewrite.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="new-apps">
+    <div class="doc">
+      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <h2 id="new-apps">Weather, Retro Viewer and 2048 Too</h2>
+      <h3>Weather</h3>
+      <p>Troy and Luca answer weather questions: now, today, tomorrow, the week ahead, when it will rain, and air quality. The new Weather app shows hourly and 7-day forecasts, UV, wind and an alerts banner, and refreshes every 30 minutes. It uses Open-Meteo, which needs no API key.</p>
+      <h3>Retro Viewer</h3>
+      <p>A PS1-style image viewer, with low-res modes, the console&rsquo;s dither pattern, palette modes, CRT scanlines and a 4:3 TV frame.</p>
+      <h3>2048 Too</h3>
+      <p>An original Game Boy Advance game, MIT-licensed, played with tiles 1 to 11. It has undo, autosave and a best score.</p>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="discord">
+    <div class="doc">
+      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <h2 id="discord">Discord Rich Presence</h2>
+      <p>Your Discord status shows &ldquo;Playing Triton&rdquo; or &ldquo;Using &lt;app&gt;&rdquo;, with the elapsed time. Only app names are shared, never window titles. It works without any setup, and you can turn it off in <strong>Connectivity &rarr; Discord</strong>.</p>
     </div>
   </section>
 
@@ -416,6 +511,13 @@
         <li>Missed-call notifications.</li>
       </ul>
 
+      <h3>Lens on AR glasses</h3>
+      <ul>
+        <li>With XREAL glasses plugged into the phone, phone notifications appear on the glasses as quiet cards. The notification text never leaves the phone.</li>
+        <li>A new Lens settings screen in Troy Remote.</li>
+        <li>More about Lens mode in <a href="../lab/#lens-mode">Triton Lab</a>.</li>
+      </ul>
+
       <h3>Updates</h3>
       <ul>
         <li>The app updates itself: a prompt when it opens, plus an “Update ready” notification.</li>
@@ -478,6 +580,21 @@
         <li>Checking whether Settings was open no longer opens Settings.</li>
         <li>Troy Remote for Android: no crash when the “PC not responding” alarm vibrates, and none on Android versions before 13.</li>
         <li>Troy Remote for Android: notifications no longer fail silently when a permission is off.</li>
+        <li>Unplugging a camera no longer crashes Triton.</li>
+        <li>Audio output: the mixer&rsquo;s master <strong>Output</strong> switch now really changes the system output device, and each channel (sound effects, speech, Book Reader) can be sent to its own device.</li>
+        <li>Speech asked for during boot no longer shows a false &ldquo;Speech is off&rdquo; notice. It plays once speech is ready.</li>
+        <li>Sentinel: approving a permission now takes one popup instead of two (forge.find, screen look, calls, power, watch).</li>
+        <li>The intro animation now follows the motion-sickness setting.</li>
+        <li>CodeRewrite: the cap of 10 code frames is gone, and each screen&rsquo;s limit can be set to unlimited.</li>
+        <li>A smaller jar: about 9.6 MB of unused resources removed.</li>
+        <li>Store: 14 apps republished, 7 with updates and 7 with the classic95 icons.</li>
+        <li>Light rules: fixed a settings page that froze during a light scan, lights that didn&rsquo;t come back when you left, and announcements that said the wrong thing.</li>
+      </ul>
+      <h3>Triton OS (Linux build)</h3>
+      <ul>
+        <li>Folder Explorer opens files.</li>
+        <li>Fixes in the setup wizard.</li>
+        <li>Sound works again in a VM.</li>
       </ul>
       <h3>Bottom bar</h3>
       <ul>
