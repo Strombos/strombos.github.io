@@ -4,124 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upcoming — Triton</title>
-<meta name="description" content="What's coming to Triton in Pre-Release 0.1.">
+<meta name="description" content="What's coming to Triton in Pre-Release 0.1 (Prototype 156).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../docs/docs.css?v=17">
 <style>
-  /* Upcoming page only. Shared tokens and the top bar come from docs.css. */
-  .up { max-width: 1040px; margin: 0 auto; padding: 72px 32px 112px; }
-  .up-hero { margin-bottom: 72px; }
-  .up-hero h1 { margin: 18px 0 20px; font-size: clamp(40px, 11vw, 104px); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--fg-strong); }
-  .up-hero h1 .dot { color: var(--accent); }
-  .up-hero .lead { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--fg-body); }
-  .up-hero .page-meta { margin-top: 24px; }
+  /* Upcoming page only. docs.css gives the site base (top bar, .doc type, kbd, code); this page refines it.
+     The accent is kept for actions (Download, demo buttons) and focus rings. Everything else is neutral. */
 
-  .feature { max-width: 760px; padding-top: 40px; border-top: 1px solid var(--line-soft); }
-  .feature + .feature { margin-top: 64px; }
-  .feature h2 { margin: 10px 0 14px; font-size: 36px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg-strong); }
-  .feature .doc > p:first-of-type { font-size: 17px; }
-  .feature .doc h3 { margin-top: 36px; }
-
-  .layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .layers li { margin: 0; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); }
-  .layers li b { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--fg-strong); }
-  .layers li span { display: block; margin-top: 4px; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--fg-body); }
-  .layers .sub { margin-left: 28px; }
-
-  .dotc { flex: none; width: 8px; height: 8px; border-radius: 50%; }
-  .c-person { background: #3E8EE6; } .c-presence { background: #35C46A; } .c-face { background: #2FC6B0; } .c-action { background: #A77BEA; } .c-violence { background: #E5484D; }
-
-  .peek { margin: 0 0 72px; }
-  .feature + .peek { margin-top: 72px; }
-  .peek a { display: block; margin-top: 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
-  .peek a:hover { border-color: var(--accent); }
-  .peek img { display: block; width: 100%; height: auto; }
-  .peek figcaption { margin-top: 14px; max-width: 720px; font-size: 15px; line-height: 1.6; color: var(--fg-dim); }
-  .peek-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .peek-note { margin: 8px 0 0; font-size: 15px; color: var(--fg-dim); }
-
-  .site-footer { max-width: 1040px; margin: 0 auto; }
-  /* Smaller screens: the highlighted nav link (or the project switcher) already names the page */
-  @media (max-width: 1024px) { .topbar .brand a + a { display: none; } }
-  @media (max-width: 640px) {
-    .up { padding: 40px 16px 80px; }
-    .up-hero { margin-bottom: 48px; }
-    .peek { margin-bottom: 48px; }
-    .feature + .peek { margin-top: 48px; }
-    .peek a { border-radius: 12px; }
-    .topbar .brand a + a { display: none; }
-    .topbar .links > a:first-of-type { display: inline-flex; }
-    .topbar .links > a[aria-current] { display: none; }
-    .up-hero .lead { font-size: 16px; }
-    .feature h2 { font-size: 28px; }
-    .layers .sub { margin-left: 16px; }
+  /* ---- Tokens ---- */
+  :root {
+    /* Colour: neutrals first. Contrast on --u-bg: ink 18:1, ink-2 13:1, ink-3 8:1, accent 8.6:1. */
+    --u-bg: #0A0E11;
+    --u-surface: #0E1419;
+    --u-surface-2: #131B21;
+    --u-rule: #1C2830;
+    --u-rule-strong: #2A3843;
+    --u-ink: #F2F6F8;
+    --u-ink-2: #C9D6DD;
+    --u-ink-3: #9BAAB3;
+    --u-accent: #6FB3CC;
+    --u-accent-hover: #8CC6DB;
+    --u-on-accent: #061014;
+    --u-luca: #F0904F;
+    /* Type scale (Sora for text, JetBrains Mono for numbers and labels) */
+    --t-xs: 12px;
+    --t-sm: 14px;
+    --t-base: 16px;
+    --t-md: 18px;
+    --t-lg: 22px;
+    --t-xl: clamp(28px, 3.4vw, 40px);
+    --t-hero: clamp(44px, 10.5vw, 112px);
+    --lh-tight: 1.05;
+    --lh-head: 1.15;
+    --lh-body: 1.65;
+    /* Spacing: 4px steps up to 32, then 48 / 64 / 96 / 128 */
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+    --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+    /* Radius */
+    --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+    /* Measure: the width of a line of body text */
+    --measure: 680px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  /* Interactive demo of Troy's Remedy (a fake chat: nothing is sent and nothing runs; script at the end) */
-  .demo { margin: 24px 0 8px; border-radius: 16px; border: 1px solid var(--line); background: #15181B; overflow: hidden; }
-  .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .demo-head span + span { color: var(--fg-muted); letter-spacing: 0; text-transform: none; font-family: var(--sans); font-size: 13px; }
+
+  /* ---- Page frame ---- */
+  .up { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-6) var(--s-10); color: var(--u-ink-2); }
+  .up .doc a:not(.go) { color: var(--u-ink); text-decoration: underline; text-decoration-color: var(--u-rule-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.15s ease; }
+  .up .doc a:not(.go):hover { color: #FFFFFF; text-decoration-color: var(--u-ink-3); }
+
+  /* ---- Hero ---- */
+  .up-hero { padding: var(--s-9) 0 var(--s-8); border-bottom: 1px solid var(--u-rule); }
+  .kicker { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--u-ink-3); }
+  .kicker b { font-weight: 600; color: var(--u-ink); }
+  .up-hero h1 { margin: var(--s-5) 0 0; font-size: var(--t-hero); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--u-ink); }
+  .up-hero h1 .dot { color: var(--u-ink-3); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-8); align-items: start; margin-top: var(--s-7); }
+  .hero-grid .lead { margin: 0; max-width: 560px; font-size: var(--t-md); line-height: 1.6; color: var(--u-ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .hero-note { margin: var(--s-4) 0 0; font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r-md); border: 1px solid transparent; font: 600 15px/1 var(--sans); text-decoration: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .btn svg { flex: none; transition: transform 0.2s var(--ease); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary { background: var(--u-accent); color: var(--u-on-accent); }
+  .btn-primary:hover { background: var(--u-accent-hover); color: var(--u-on-accent); }
+  .btn-ghost { border-color: var(--u-rule-strong); color: var(--u-ink); }
+  .btn-ghost:hover { border-color: var(--u-ink-3); color: #FFFFFF; }
+
+  .spec { margin: 0; border-top: 1px solid var(--u-rule-strong); }
+  .spec div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--u-rule); }
+  .spec dt { font-family: var(--mono); font-size: var(--t-xs); line-height: 1.9; color: var(--u-ink-3); }
+  .spec dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--u-ink); }
+
+  /* ---- Body: section rail on the left (wide screens), sections on the right ---- */
+  .up-body { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: var(--s-8); padding-top: var(--s-8); }
+  .rail { position: sticky; top: calc(var(--top) + var(--s-6)); align-self: start; max-height: calc(100vh - var(--top) - var(--s-8)); overflow-y: auto; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .up .toc { counter-reset: toc; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+  .toc-group { display: block; margin: 0 0 var(--s-2); font-family: var(--mono); font-size: var(--t-xs); color: var(--u-ink-3); }
+  .up .toc ol { display: block; margin: 0 0 var(--s-5); padding: 0; list-style: none; border-left: 1px solid var(--u-rule); }
+  .up .toc ol:last-child { margin-bottom: 0; }
+  .up .toc li { counter-increment: toc; }
+  .up .toc a { display: flex; gap: var(--s-3); margin-left: -1px; padding: 4px 0 4px 14px; border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--u-ink-3); text-decoration: none; transition: color 0.15s ease, border-color 0.2s ease; }
+  .up .toc a::before { content: counter(toc, decimal-leading-zero); flex: none; width: 2ch; padding-top: 1px; font-family: var(--mono); font-size: 11.5px; color: var(--u-ink-3); }
+  .up .toc a:hover { color: var(--u-ink); }
+  .up .toc a.is-active { border-left-color: var(--u-ink); color: var(--u-ink); }
+  .up .toc a.is-active::before { color: var(--u-ink); }
+
+  .sections { min-width: 0; counter-reset: sec; }
+  .group-label { display: flex; align-items: center; gap: var(--s-4); margin: 0 0 var(--s-2); font-family: var(--mono); font-size: var(--t-xs); color: var(--u-ink-3); }
+  .group-label::after { content: ""; flex: 1; height: 1px; background: var(--u-rule); }
+  .group-label + .feature { margin-top: 0; padding-top: var(--s-5); border-top: 0; }
+  .feature + .group-label { margin-top: var(--s-9); }
+
+  /* ---- A section: number and area, heading, then the text ---- */
+  .feature { counter-increment: sec; padding-top: var(--s-7); border-top: 1px solid var(--u-rule); }
+  .feature + .feature { margin-top: var(--s-8); }
+  .f-meta { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); font-family: var(--mono); font-size: 13px; color: var(--u-ink-3); }
+  .f-meta::before { content: counter(sec, decimal-leading-zero); padding-right: var(--s-3); border-right: 1px solid var(--u-rule-strong); font-weight: 600; color: var(--u-ink); }
+  .feature .doc { font-size: var(--t-base); line-height: var(--lh-body); color: var(--u-ink-2); }
+  .feature .doc > p, .feature .doc > ul, .feature .doc > h3, .feature .doc > .demo, .feature .doc > .alert-demo { max-width: var(--measure); }
+  .feature h2 { max-width: 22ch; margin: 0 0 var(--s-4); font-size: var(--t-xl); font-weight: 700; line-height: var(--lh-head); letter-spacing: -0.03em; color: var(--u-ink); text-wrap: balance; }
+  .feature h2 + p { font-size: 17px; color: var(--u-ink-2); }
+  .feature h2[id] { scroll-margin-top: calc(var(--top) + 64px); }  /* keep the section number in view when jumping here */
+  .feature .doc h3 { margin: var(--s-7) 0 var(--s-3); font-size: var(--t-md); font-weight: 600; letter-spacing: -0.01em; color: var(--u-ink); }
+  .feature .doc p { margin: 0 0 var(--s-4); }
+  .feature .doc strong { color: var(--u-ink); }
+  /* Lists: a short rule instead of a bullet */
+  .feature .doc ul { margin: 0 0 var(--s-4); padding: 0; list-style: none; }
+  .feature .doc li { position: relative; margin: 0; padding: 6px 0 6px 22px; }
+  .feature .doc li::before { content: ""; position: absolute; left: 0; top: calc(6px + 0.82em); width: 10px; height: 1px; background: var(--u-ink-3); }
+  .feature .doc :not(pre) > code { background: var(--u-surface-2); border-color: var(--u-rule); }
+
+  /* ---- Screenshots: inside their own section, wider than the text ---- */
+  .shot { margin: var(--s-6) 0 var(--s-6); }
+  .shot a { display: block; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--u-rule-strong); background: var(--u-surface); transition: border-color 0.2s ease; }
+  .shot a:hover { border-color: var(--u-ink-3); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { margin-top: var(--s-3); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
+
+  /* ---- Luca: his orb and a link to his own page, in his lantern orange ---- */
+  .luca-card .doc { position: relative; }
+  .luca-orb { float: right; width: 128px; height: 128px; margin: -8px 0 var(--s-3) var(--s-5); mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+  .luca-card .f-meta, .luca-card .f-meta::before { color: var(--u-luca); }
+  .go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: var(--s-2); font-weight: 600; color: var(--u-ink); text-decoration: none; }
+  .go svg { transition: transform 0.2s var(--ease); }
+  .go:hover svg { transform: translateX(3px); }
+  .go.luca-go, .go.luca-go:hover { color: var(--u-luca); }
+
+  /* ---- Closing: the two actions again ---- */
+  .up-end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6); align-items: end; margin-top: var(--s-9); padding: var(--s-7) 0 0; border-top: 1px solid var(--u-rule-strong); }
+  .up-end h2 { margin: 0 0 var(--s-2); font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.02em; color: var(--u-ink); }
+  .up-end p { margin: 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--u-ink-3); }
+  .up-end .actions { margin-top: 0; }
+
+  .site-footer { max-width: 1200px; margin: 0 auto; }
+
+  /* ---- Interactive demo of Troy's Remedy (a fake chat: nothing is sent and nothing runs; script at the end) ---- */
+  .demo { margin: var(--s-5) 0 var(--s-5); border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: var(--u-surface); overflow: hidden; }
+  .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--u-rule); font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--u-ink); }
+  .demo-head span + span { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--u-ink-3); }
   .demo-chat { display: flex; flex-direction: column; gap: 14px; min-height: 120px; padding: 20px 16px; }
-  .demo-empty { margin: auto !important; font-size: 14px; color: var(--fg-muted); }
-  .msg-user { align-self: flex-end; max-width: 80%; padding: 9px 16px; border-radius: 18px; background: #24292E; color: var(--fg-strong); font-size: 15px; overflow-wrap: anywhere; }
-  .msg-troy { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--fg-body); }
-  .msg-troy p { margin: 0; }
-  .msg-troy strong { color: var(--fg-strong); }
-  .thinking { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-muted); }
-  .thinking::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: demo-pulse 1s ease-in-out infinite; }
+  .demo-empty { margin: auto !important; font-size: 14px; color: var(--u-ink-3); }
+  .msg-user { align-self: flex-end; max-width: 80%; padding: 9px 16px; border-radius: 18px; background: #222A31; color: var(--u-ink); font-size: 15px; overflow-wrap: anywhere; }
+  .msg-troy { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--u-ink-2); }
+  .msg-troy p { margin: 0 !important; }
+  .msg-troy strong { color: var(--u-ink); }
+  .thinking { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--u-ink-3); }
+  .thinking::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--u-ink-3); animation: demo-pulse 1s ease-in-out infinite; }
   @keyframes demo-pulse { 50% { opacity: 0.3; } }
-  .remedy-code { border-radius: 12px; border: 1px solid #2A2F35; background: #1C1F23; }
-  .remedy-code .lang { display: block; padding: 10px 14px 0; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--fg-strong); }
-  .remedy-code pre { margin: 0; padding: 8px 14px 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5; color: #8DCEFF; }
+  .remedy-code { border-radius: var(--r-md); border: 1px solid #2A2F35; background: #1C1F23; }
+  .remedy-code .lang { display: block; padding: 10px 14px 0; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--u-ink); }
+  .remedy-code pre { margin: 0; padding: 8px 14px 14px; overflow-x: auto; border: 0; background: none; font-family: var(--mono); font-size: 13px; line-height: 1.5; color: #8DCEFF; }
   .remedy-code .kw { color: #F0915A; }
   .remedy-code .op { color: #A9B4BD; }
-  .remedy-run { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #2E6F86; color: #F2F6F8; font: 600 14px var(--sans); cursor: pointer; }
-  .remedy-run:hover:not(:disabled) { background: #378199; }
+  .remedy-run { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-md); border: 0; background: var(--u-accent); color: var(--u-on-accent); font: 600 14px var(--sans); cursor: pointer; transition: background-color 0.15s ease; }
+  .remedy-run:hover:not(:disabled) { background: var(--u-accent-hover); }
   .remedy-run:disabled { opacity: 0.5; cursor: default; }
-  .remedy-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
-  .remedy-ask p { flex: 1 1 100%; font-size: 14px; color: var(--fg-strong); }
-  .remedy-ask button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg-strong); font: 14px var(--sans); cursor: pointer; }
-  .remedy-ask button:hover { border-color: var(--accent); }
-  .remedy-ask button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
-  .remedy-result { padding: 10px 14px; border-radius: 12px; border-left: 3px solid #35C46A; background: var(--inset); font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--fg-body); }
-  .remedy-result.no { border-left-color: var(--fg-muted); }
-  .demo-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line-soft); }
-  .demo-input input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #1C1F23; color: var(--fg-strong); font: 15px var(--sans); }
-  .demo-input input:focus { outline: none; border-color: var(--accent); }
-  .demo-input button { flex: none; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--accent); color: var(--bg); font: 600 14px var(--sans); cursor: pointer; }
+  .remedy-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--u-rule-strong); background: var(--u-surface-2); }
+  .remedy-ask p { flex: 1 1 100%; font-size: 14px; color: var(--u-ink); }
+  .remedy-ask button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--u-rule-strong); background: transparent; color: var(--u-ink); font: 14px var(--sans); cursor: pointer; }
+  .remedy-ask button:hover { border-color: var(--u-ink-3); }
+  .remedy-ask button.primary { background: var(--u-accent); border-color: var(--u-accent); color: var(--u-on-accent); font-weight: 600; }
+  .remedy-result { padding: 10px 14px; border-radius: var(--r-md); border-left: 3px solid #35C46A; background: var(--inset); font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--u-ink-2); }
+  .remedy-result.no { border-left-color: var(--u-ink-3); }
+  .demo-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--u-rule); }
+  .demo-input input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--u-rule-strong); background: var(--u-bg); color: var(--u-ink); font: 15px var(--sans); }
+  .demo-input input:focus { outline: none; border-color: var(--u-accent); }
+  .demo-input button { flex: none; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--u-accent); color: var(--u-on-accent); font: 600 14px var(--sans); cursor: pointer; }
   .demo-input button:disabled { opacity: 0.5; cursor: default; }
-  .demo-input button.ghost { background: transparent; border: 1px solid var(--line); color: var(--fg-strong); font-weight: 400; }
-  @media (prefers-reduced-motion: reduce) { .thinking::before { animation: none; } }
-  /* Interactive copy of the PC emergency alert (script at the end) */
-  .alert-demo { margin: 24px 0 8px; padding: 28px 16px; border-radius: 16px; border: 1px solid var(--line); background: #2A323A; }
-  .alert-demo .note { margin: 0 0 14px; font-size: 13px; color: #A3B1BA; text-align: center; }
-  .ea { max-width: 560px; margin: 0 auto; padding: 16px 12px 12px; border-radius: 10px; border: 2px solid #E5484D; background: #22272C; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); color: #E8EEF1; }
+  .demo-input button.ghost { background: transparent; border: 1px solid var(--u-rule-strong); color: var(--u-ink); font-weight: 400; }
+
+  /* ---- Interactive copy of the PC emergency alert (script at the end) ---- */
+  .alert-demo { margin: var(--s-5) 0 var(--s-2); padding: 28px 16px; border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: #2A323A; }
+  .alert-demo .note { margin: 0 0 14px; font-size: 13px; color: #C2CDD3; text-align: center; }
+  .ea { max-width: 560px; margin: 0 auto; padding: 16px 12px 12px; border-radius: var(--r-md); border: 2px solid #E5484D; background: #22272C; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); color: #E8EEF1; }
   .ea-top { display: flex; align-items: baseline; gap: 10px; padding: 0 4px 10px; }
   .ea-top b { font-size: 21px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F2F6F8; }
-  .ea-top span { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A9AA4; }
+  .ea-top span { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA8B1; }
   .ea-dots { margin-left: auto; display: flex; gap: 6px; align-self: center; }
   .ea-dots i { width: 8px; height: 8px; border-radius: 50%; background: #E5484D; }
   .ea-dots i + i { background: #5A2A2E; }
   .ea-bar { padding: 6px 10px; background: #C8202A; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; }
-  .ea p { margin: 12px 4px; font-size: 15px; line-height: 1.55; }
+  .ea p { margin: 12px 4px !important; font-size: 15px; line-height: 1.55; }
   .ea-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
-  .ea-foot span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: #8A9AA4; }
+  .ea-foot span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: #9AA8B1; }
   .ea-foot button { min-height: 36px; padding: 0 14px; border-radius: 3px; border: 1px solid #F07178; background: #C8202A; color: #FFFFFF; font: 700 13px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
   .ea-foot button:hover { background: #DC2B35; }
-  .ea-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; min-height: 120px; font-size: 15px; color: #C9D6DD; }
-  .ea-done button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg-strong); font: 14px var(--sans); cursor: pointer; }
-  .ea-done button:hover { border-color: var(--accent); }
-  @media (max-width: 640px) { .ea-top b { font-size: 18px; } .ea-bar { font-size: 13px; } }
-  /* Crash guard: phone screenshot on the left of the list */
-  .with-phone { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; }
-  .with-phone ul { margin: 0; }
+  .ea-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; min-height: 120px; font-size: 15px; color: #D5DFE4; }
+  .ea-done button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--u-rule-strong); background: var(--u-surface); color: var(--u-ink); font: 14px var(--sans); cursor: pointer; }
+  .ea-done button:hover { border-color: var(--u-ink-3); }
+
+  /* ---- Crash guard / alerts: phone on the left of the list ---- */
+  .with-phone { display: grid; grid-template-columns: 200px minmax(0, var(--measure)); gap: var(--s-6); align-items: start; margin: var(--s-5) 0 var(--s-2); }
+  .with-phone ul { margin: 0 !important; }
   .phone-shot { margin: 0; }
-  .phone-shot a { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
-  .phone-shot a:hover { border-color: var(--accent); }
-  .phone-shot img { display: block; width: 100%; height: auto; }
-  .phone-shot figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--fg-dim); }
-  @media (max-width: 640px) { .with-phone { grid-template-columns: minmax(0, 1fr); } .phone-shot { max-width: 220px; } }
+  .phone-shot figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--u-ink-3); }
   /* HTML phone for the emergency alert (linked to the PC alert demo) */
   .phone { position: relative; display: flex; flex-direction: column; aspect-ratio: 387 / 991; border-radius: 22px; border: 4px solid #E5373D; background: #0A0B0D; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); overflow: hidden; transition: border-color 0.3s ease; }
   .phone.calm { border-color: #2A3038; }
@@ -130,55 +210,83 @@
   .ph-bar { padding: 5px 8px; background: #C8202A; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: #FFFFFF; }
   .ph-alert b { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.15; color: #F2F2EE; }
   .ph-sev, .ph-time { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; color: #9AA3AA; }
-  .ph-alert p { margin: 2px 0; font-size: 10.5px; line-height: 1.6; color: #E8EEF1; }
+  .ph-alert p { margin: 2px 0 !important; font-size: 10.5px; line-height: 1.6; color: #E8EEF1; }
   .ph-alert button { width: 100%; min-height: 34px; margin-top: 4px; border-radius: 2px; font-family: var(--mono); letter-spacing: 0.1em; cursor: pointer; }
   .ph-ack { border: 1px solid #F06060; background: #C8202A; color: #FFFFFF; font-size: 11px; }
   .ph-ack:hover { background: #DC2B35; }
   .ph-open { border: 1px solid #2A3038; background: #161A1E; color: #E8EEF1; font-size: 9px; }
-  .ph-open:hover { border-color: var(--accent); }
+  .ph-open:hover { border-color: #5A6670; }
   .ph-hint { font-size: 9.5px; color: #9AA3AA; text-align: center; }
   .ph-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 0 12px; }
   .ph-clock { font-size: 40px; font-weight: 300; color: #E8EEF1; }
   .ph-msg { font-size: 11px; line-height: 1.5; color: #9AA3AA; }
   .ph-nav { display: flex; justify-content: center; gap: 44px; padding: 8px 0; background: #121518; font-size: 12px; color: #C9D6DD; }
-  @media (prefers-reduced-motion: reduce) { .phone { transition: none; } }
-/* A screenshot belongs to the section below it: the divider goes above the picture */
-  .peek { padding-top: 40px; border-top: 1px solid var(--line-soft); }
-  .peek + .feature { margin-top: -32px; padding-top: 0; border-top: 0; }
-  .feature + .peek { margin-top: 64px; }
 
-  /* Skin picker: try each skin, stickers on or off, light or dark */
-  .skin-try { margin: 24px 0 28px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-2); }
+  /* ---- Skin picker: try each skin, stickers on or off, light or dark ---- */
+  .skin-try { margin: var(--s-5) 0 var(--s-6); padding: var(--s-4); border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: var(--u-surface); }
   .skin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
   .skin-field { display: flex; align-items: center; gap: 10px; }
-  .skin-field > span { font-size: 14px; color: var(--fg-muted); }
-  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--inset); }
-  .seg button { min-height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--fg-body); font: 500 14px var(--sans); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
-  .seg button:hover { color: var(--fg-strong); }
-  .seg button small { margin-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--fg-muted); }
+  .skin-field > span { font-size: 14px; color: var(--u-ink-3); }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-md); border: 1px solid var(--u-rule); background: var(--u-bg); }
+  .seg button { min-height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--u-ink-2); font: 500 14px var(--sans); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  .seg button:hover { color: var(--u-ink); }
+  .seg button small { margin-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--u-ink-3); }
   [data-skins] { flex-wrap: wrap; }
   .skin-bar [hidden] { display: none; }
-  .seg button[aria-pressed="true"] { border-color: var(--line); background: var(--card); color: var(--fg-strong); }
-  .skin-check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--fg-body); cursor: pointer; }
-  .skin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .skin-shot { display: block; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--inset); aspect-ratio: 16 / 9; }
-  .skin-shot:hover { border-color: var(--accent); }
+  .seg button[aria-pressed="true"] { border-color: var(--u-rule-strong); background: var(--u-surface-2); color: var(--u-ink); }
+  .skin-check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--u-ink-2); cursor: pointer; }
+  .skin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--u-accent); cursor: pointer; }
+  .skin-shot { display: block; position: relative; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--u-rule); background: var(--u-bg); aspect-ratio: 16 / 9; }
+  .skin-shot:hover { border-color: var(--u-ink-3); }
   .skin-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s ease; }
   .skin-shot img.loading { opacity: 0.35; }
-  .skin-cap { margin: 12px 0 0 !important; font-size: 15px !important; line-height: 1.6; color: var(--fg-dim); }
-  .skin-cap b { color: var(--fg-strong); font-weight: 600; }
-  @media (max-width: 640px) { .skin-try { padding: 12px; } .skin-bar { gap: 8px 16px; } .peek { padding-top: 32px; } .peek + .feature { margin-top: -24px; } .feature + .peek { margin-top: 48px; } }
-  @media (prefers-reduced-motion: reduce) { .skin-shot img, .seg button { transition: none; } }
-  /* Luca: his orb and a link to his own page, in his lantern orange */
-  .luca-card .doc { position: relative; }
-  .luca-orb { float: right; width: 112px; height: 112px; margin: 0 0 12px 24px; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
-  .luca-card .eyebrow { color: #F0904F; }
-  .go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .go svg { transition: transform 0.15s ease; }
-  .go:hover svg { transform: translateX(3px); }
-  .go.luca-go, .go.luca-go:hover { color: #F0904F; }
-  @media (max-width: 640px) { .luca-orb { width: 80px; height: 80px; margin-left: 16px; } }
-  @media (prefers-reduced-motion: reduce) { .go svg { transition: none; } }
+  .skin-cap { margin: 12px 0 0 !important; max-width: var(--measure); font-size: 15px !important; line-height: 1.6; color: var(--u-ink-3); }
+  .skin-cap b { color: var(--u-ink); font-weight: 600; }
+
+  /* ---- Smaller screens ---- */
+  /* The highlighted nav link (or the project switcher) already names the page */
+  @media (max-width: 1024px) {
+    .topbar .brand a + a { display: none; }
+    .up-body { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+    .rail { position: static; max-height: none; overflow: visible; padding-bottom: var(--s-6); border-bottom: 1px solid var(--u-rule); }
+    .up .toc { columns: 2; column-gap: var(--s-6); }
+    .toc-group { break-after: avoid; }
+    .up .toc ol { break-inside: avoid-column; }
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+    .spec { max-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    .up { padding: 0 var(--s-4) var(--s-9); }
+    .up-hero { padding: var(--s-7) 0 var(--s-7); }
+    .hero-grid { margin-top: var(--s-5); }
+    .hero-grid .lead { font-size: var(--t-base); }
+    .actions .btn { flex: 1 1 auto; }
+    .topbar .brand a + a { display: none; }
+    .topbar .links > a:first-of-type { display: inline-flex; }
+    .topbar .links > a[aria-current] { display: none; }
+    .up .toc { columns: 1; }
+    .up .toc ol { margin-bottom: var(--s-5); }
+    .feature { padding-top: var(--s-6); }
+    .feature + .feature { margin-top: var(--s-7); }
+    .feature + .group-label { margin-top: var(--s-8); }
+    .shot { margin: var(--s-5) 0; }
+    .luca-orb { width: 80px; height: 80px; margin-left: var(--s-4); }
+    .with-phone { grid-template-columns: minmax(0, 1fr); }
+    .phone-shot { max-width: 220px; }
+    .skin-try { padding: 12px; }
+    .skin-bar { gap: 8px 16px; }
+    .ea-top b { font-size: 18px; }
+    .ea-bar { font-size: 13px; }
+    .up-end { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---- Motion: small and only where it explains something ---- */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    .up *, .up *::before, .up *::after { transition: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -191,16 +299,33 @@
 
 <main class="up" id="main">
 
-  <div class="up-hero">
-    <span class="eyebrow">Triton · Upcoming</span>
+  <header class="up-hero">
+    <p class="kicker"><b>Triton</b> · Upcoming</p>
     <h1>Pre-Release 0.1<span class="dot">.</span></h1>
-    <p class="lead">The next Triton release, Prototype 156, after Prototype 155 · Build 8. This is what's coming in it.</p>
-    <div class="page-meta"><span class="pill accent">Next release</span><span class="pill">Prototype 156</span><span class="pill">In development</span></div>
-  </div>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">The next Triton release is Prototype 156. It follows Prototype 155 · Build 8. Here is what&rsquo;s coming in it, section by section.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../#download">Download Prototype 155<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn-ghost" href="../docs/">Read the docs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="hero-note">Pre-Release 0.1 isn&rsquo;t out yet. The download is the current release, Prototype 155.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Release</dt><dd>Pre-Release 0.1</dd></div>
+        <div><dt>Build</dt><dd>Prototype 156</dd></div>
+        <div><dt>Follows</dt><dd>Prototype 155 · Build 8</dd></div>
+        <div><dt>Status</dt><dd>In development</dd></div>
+      </dl>
+    </div>
+  </header>
 
+  <div class="up-body">
+
+  <aside class="rail">
   <nav class="toc" aria-label="On this page">
-    <span class="eyebrow">On this page</span>
-    <ol>
+    <span class="toc-group" id="toc-new">New in Pre-Release 0.1</span>
+    <ol aria-labelledby="toc-new">
       <li><a href="#luca">Luca, a second assistant</a></li>
       <li><a href="#space-map">Space Map side panel</a></li>
       <li><a href="#dramatic-action">Troy: Dramatic Action</a></li>
@@ -215,16 +340,24 @@
       <li><a href="#troy-remedies">Troy: Remedy</a></li>
       <li><a href="#troy-remote-android">Troy Remote for Android</a></li>
       <li><a href="#troy-remote-pc">Troy Remote pages on the PC</a></li>
+    </ol>
+    <span class="toc-group" id="toc-more">Also on this page</span>
+    <ol aria-labelledby="toc-more">
       <li><a href="#developers">For app developers</a></li>
       <li><a href="#fixes">Fixes</a></li>
       <li><a href="#lab">Triton Lab</a></li>
     </ol>
   </nav>
+  </aside>
+
+  <div class="sections">
+
+  <p class="group-label">New in Pre-Release 0.1</p>
 
   <section class="feature luca-card" aria-labelledby="luca">
     <div class="doc">
       <img class="luca-orb" src="../luca/luca-orb.webp" width="320" height="320" alt="">
-      <span class="eyebrow">New in Pre-Release 0.1 · Second assistant</span>
+      <div class="f-meta">Second assistant</div>
       <h2 id="luca">Luca, a second assistant</h2>
       <p>Luca works alongside Troy, with his own name, orb, memory and personality. Troy can hand him a task, and both keep working.</p>
       <ul>
@@ -239,16 +372,14 @@
     </div>
   </section>
 
-  <figure class="peek">
-    <div class="peek-head"><span class="eyebrow">Folder Explorer · Space Map</span><span class="pill accent">New</span></div>
-    <a href="space-map-side-panel.jpg"><img src="space-map-side-panel.jpg" width="1462" height="604" alt="Folder Explorer showing drive D:\ on the left, with the Space Map open in a side panel on the right: a folder table with sizes and file counts, a list of file types, and a coloured map of what takes up the space"></a>
-    <figcaption>Folder Explorer with the Space Map open in a side panel.</figcaption>
-  </figure>
-
   <section class="feature" aria-labelledby="space-map">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Folder Explorer</div>
       <h2 id="space-map">Folder Explorer: Space Map side panel</h2>
+      <figure class="shot">
+        <a href="space-map-side-panel.jpg"><img src="space-map-side-panel.jpg" width="1462" height="604" alt="Folder Explorer showing drive D:\ on the left, with the Space Map open in a side panel on the right: a folder table with sizes and file counts, a list of file types, and a coloured map of what takes up the space"></a>
+        <figcaption>Folder Explorer with the Space Map open in a side panel.</figcaption>
+      </figure>
       <ul>
         <li>Right-click <strong>▦ Space Map</strong> (in the folder toolbar, and the Space Map buttons on the Core Code page) to open the map in a snap panel beside the window. The tab's own view doesn't change.</li>
         <li>The panel adds an aqua button to the title bar to hide or show it. Both stay until you press the panel's red close button, which also stops the map's scan.</li>
@@ -259,17 +390,15 @@
     </div>
   </section>
 
-  <figure class="peek">
-    <div class="peek-head"><span class="eyebrow">Troy · Dramatic Action</span><span class="pill accent">New</span><span class="pill">Optional</span></div>
-    <a href="dramatic-action.gif"><img src="dramatic-action.gif" width="800" height="450" loading="lazy" alt="Troy answering a question in Forge with Dramatic Action on: terminal windows open one after another, each showing a search Troy runs through the source code, its results, and Done when it finishes"></a>
-    <figcaption>Troy looking up code with Atlas, with Dramatic Action on: each search he runs opens in its own terminal.</figcaption>
-  </figure>
-
   <section class="feature" aria-labelledby="dramatic-action">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1 · Optional</span>
+      <div class="f-meta">Troy · Optional</div>
       <h2 id="dramatic-action">Troy: Dramatic Action</h2>
       <p>An optional feature for Troy. While Troy performs an action, such as an Atlas query, Dramatic Action shows his process in a terminal as it happens.</p>
+      <figure class="shot">
+        <a href="dramatic-action.gif"><img src="dramatic-action.gif" width="800" height="450" loading="lazy" alt="Troy answering a question in Forge with Dramatic Action on: terminal windows open one after another, each showing a search Troy runs through the source code, its results, and Done when it finishes"></a>
+        <figcaption>Troy looking up code with Atlas, with Dramatic Action on: each search he runs opens in its own terminal.</figcaption>
+      </figure>
       <h3>Turn it on</h3>
       <p>In Triton&rsquo;s Settings, set <strong>Subsystem</strong> to <strong>LLM</strong> and <strong>Function</strong> to <strong>Optional Features</strong>. Under <strong>Dramatic Action</strong>, tick <strong>Show Troy&rsquo;s tool calls in terminals</strong>.</p>
       <p>The same card has three options for where the terminals open:</p>
@@ -284,7 +413,7 @@
 
   <section class="feature" aria-labelledby="troy-new">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Troy</div>
       <h2 id="troy-new">Troy: names, self-diagnosis and speech</h2>
       <ul>
         <li><strong>Preferred name:</strong> add nicknames, for example &ldquo;Jarvis&rdquo;, that Troy wakes on and answers to.</li>
@@ -298,7 +427,7 @@
 
   <section class="feature" aria-labelledby="skins">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Appearance</div>
       <h2 id="skins">New skins: Postcard and Liquid Glass</h2>
       <p>A skin changes the shape of the whole desktop: windows, buttons, tabs and the backdrop. Pre-Release 0.1 adds two, Postcard and Liquid Glass. Modern and Windows 95 are already in Prototype 155. Pick one below to see it.</p>
       <div class="skin-try" id="skin-try">
@@ -319,17 +448,15 @@
     </div>
   </section>
 
-  <figure class="peek">
-    <div class="peek-head"><span class="eyebrow">Triton Terminal · Home</span><span class="pill accent">New</span></div>
-    <a href="terminal-home.png"><img src="terminal-home.png" width="980" height="620" loading="lazy" alt="Triton Terminal open on its home screen: a menu titled What do you want to open?, with numbered entries in four groups (Triton, Shells, Linux and Tools), each with a short description, and the keys to move, open and close along the bottom"></a>
-    <figcaption>Terminal opens on its home screen. Pick what you want in the tab.</figcaption>
-  </figure>
-
   <section class="feature" aria-labelledby="terminal-home">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Triton Terminal</div>
       <h2 id="terminal-home">Terminal: a home screen</h2>
       <p>Terminal used to drop you straight into a shell, even when you wanted a different one. Now it opens on a home screen that asks what you want to open.</p>
+      <figure class="shot">
+        <a href="terminal-home.png"><img src="terminal-home.png" width="980" height="620" loading="lazy" alt="Triton Terminal open on its home screen: a menu titled What do you want to open?, with numbered entries in four groups (Triton, Shells, Linux and Tools), each with a short description, and the keys to move, open and close along the bottom"></a>
+        <figcaption>Terminal opens on its home screen. Pick what you want in the tab.</figcaption>
+      </figure>
       <ul>
         <li><strong>Triton:</strong> Triton Shell for Triton commands, with Tab to complete, and Troy Terminal to talk to Troy.</li>
         <li><strong>Shells:</strong> Windows PowerShell, Command Prompt and WSL.</li>
@@ -342,7 +469,7 @@
 
   <section class="feature" aria-labelledby="smart-lights">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Home</div>
       <h2 id="smart-lights">Smart lights and presence</h2>
       <p>Triton now controls Tuya (Smart Life) bulbs over your home network, with the cloud as a fallback, and changes them depending on who&rsquo;s around.</p>
       <h3>Lights</h3>
@@ -369,7 +496,7 @@
 
   <section class="feature" aria-labelledby="new-apps">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">New apps</div>
       <h2 id="new-apps">Weather, Retro Viewer and 2048 Too</h2>
       <h3>Weather</h3>
       <p>Troy and Luca answer weather questions: now, today, tomorrow, the week ahead, when it will rain, and air quality. The new Weather app shows hourly and 7-day forecasts, UV, wind and an alerts banner, and refreshes every 30 minutes. It uses Open-Meteo, which needs no API key.</p>
@@ -382,7 +509,7 @@
 
   <section class="feature" aria-labelledby="discord">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Connectivity</div>
       <h2 id="discord">Discord Rich Presence</h2>
       <p>Your Discord status shows &ldquo;Playing Triton&rdquo; or &ldquo;Using &lt;app&gt;&rdquo;, with the elapsed time. Only app names are shared, never window titles. It works without any setup, and you can turn it off in <strong>Connectivity &rarr; Discord</strong>.</p>
     </div>
@@ -390,7 +517,7 @@
 
   <section class="feature" aria-labelledby="crash-guard">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Reliability</div>
       <h2 id="crash-guard">Crash guard and phone alerts</h2>
       <ul>
         <li><strong>Crash guard:</strong> a small watcher process restarts Triton when it ends without a Shutdown, Restart or boot screen close: a crash, End task or kill.</li>
@@ -404,7 +531,7 @@
 
   <section class="feature" aria-labelledby="emergency-alerts">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Safety</div>
       <h2 id="emergency-alerts">Emergency alerts</h2>
       <p>Triton works out where the PC actually is, from its network location rather than the operating system&rsquo;s region setting, and watches the official alert feeds for that country: WMO, the US National Weather Service, the Thai Meteorological Department, USGS earthquakes and GDACS. Alerts are checked for relevance, then announced with a plate, a sound, a bubble and Troy&rsquo;s voice.</p>
       <div class="with-phone">
@@ -451,7 +578,7 @@
 
   <section class="feature" aria-labelledby="troy-remedies">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Troy</div>
       <h2 id="troy-remedies">Troy: Remedy</h2>
       <p>When you ask Troy how to fix a known problem, he looks it up in Triton&rsquo;s list of remedies instead of writing a command himself. The command is built from your own install&rsquo;s paths.</p>
       <div class="demo" id="remedy-demo">
@@ -473,7 +600,7 @@
 
   <section class="feature" aria-labelledby="troy-remote-android">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1 · Android</span>
+      <div class="f-meta">Android</div>
       <h2 id="troy-remote-android">Troy Remote for Android</h2>
       <p>A native Android app for Troy Remote, now at version 1.0.475387. It shows your PC's Troy Remote pages, so updating Triton updates most of the app.</p>
 
@@ -528,7 +655,7 @@
 
   <section class="feature" aria-labelledby="troy-remote-pc">
     <div class="doc">
-      <span class="eyebrow">New in Pre-Release 0.1</span>
+      <div class="f-meta">Troy Remote</div>
       <h2 id="troy-remote-pc">Troy Remote pages on the PC</h2>
       <ul>
         <li><strong>Talk Hub</strong> (<code>/hub</code>): a channel dropdown and an “Allow actions on the PC” tick that starts off and turns itself off after 2 minutes.</li>
@@ -544,9 +671,11 @@
     </div>
   </section>
 
+  <p class="group-label">Also on this page</p>
+
   <section class="feature" aria-labelledby="developers">
     <div class="doc">
-      <span class="eyebrow">For app developers</span>
+      <div class="f-meta">For app developers</div>
       <h2 id="developers">API changes</h2>
       <h3>SnapPanel</h3>
       <ul>
@@ -572,7 +701,7 @@
 
   <section class="feature" aria-labelledby="fixes">
     <div class="doc">
-      <span class="eyebrow">In Pre-Release 0.1</span>
+      <div class="f-meta">In Pre-Release 0.1</div>
       <h2 id="fixes">Fixes</h2>
       <ul>
         <li>Twilio call fixes (receiving calls).</li>
@@ -615,11 +744,25 @@
 
   <section class="feature" aria-labelledby="lab">
     <div class="doc">
-      <span class="eyebrow">Side projects</span>
+      <div class="f-meta">Side projects</div>
       <h2 id="lab">Triton Lab</h2>
       <p>Experiments that aren't part of a release yet, like the Media Player's Feed Analytic Framework, are in <a href="../lab/">Triton Lab</a>. They may merge into Triton at some point, or they may not.</p>
     </div>
   </section>
+
+  <section class="up-end" aria-labelledby="up-end-h">
+    <div>
+      <h2 id="up-end-h">Pre-Release 0.1 is in development.</h2>
+      <p>Until it ships, the download is Prototype 155. The docs guide you through Triton&rsquo;s apps and how to use them.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="../#download">Download Prototype 155</a>
+      <a class="btn btn-ghost" href="../docs/">Read the docs</a>
+    </div>
+  </section>
+
+  </div>
+  </div>
 
 </main>
 
@@ -786,6 +929,28 @@
   window.addEventListener('load', function () {
     setTimeout(function () { SKINS.forEach(function (sk) { Object.keys(sk.shots).forEach(function (k) { new Image().src = sk.shots[k].src; }); }); }, 1500);
   });
+})();
+</script>
+<script>
+// Section rail: highlights the section you're reading. Purely visual; the links work without it.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail .toc a[href^="#"]')); if (!links.length) return;
+  var items = links.map(function (a) { var h = document.getElementById(a.getAttribute('href').slice(1)); return { a: a, s: h && h.closest('section') }; }).filter(function (i) { return i.s; });
+  var current = null, ticking = false;
+  var update = function () {
+    ticking = false;
+    var line = window.innerHeight * 0.3, on = null;
+    items.forEach(function (i) { if (i.s.getBoundingClientRect().top <= line) on = i; });
+    // at the very bottom the last short sections can't reach the line, so the last one wins
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = items[items.length - 1];
+    if (on === current) return;
+    if (current) { current.a.classList.remove('is-active'); current.a.removeAttribute('aria-current'); }
+    current = on;
+    if (on) { on.a.classList.add('is-active'); on.a.setAttribute('aria-current', 'location'); }
+  };
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 <script src="../lightbox.js?v=1" defer></script>
