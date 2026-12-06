@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Release 0.1 — Triton</title>
+<meta name="description" content="What's coming to Triton in Pre-Release 0.1 (Prototype 156).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="canonical" href="https://strombos.dev/pre-release-0.1/">
+<link rel="stylesheet" href="../docs/docs.css?v=17">
+<style>
+  /* Upcoming page only. docs.css gives the site base (top bar, .doc type, kbd, code); this page refines it.
+     The accent is kept for actions (Download, demo buttons) and focus rings. Everything else is neutral. */
+
+  /* ---- Tokens ---- */
+  :root {
+    /* Colour: neutrals first. Contrast on --u-bg: ink 18:1, ink-2 13:1, ink-3 8:1, accent 8.6:1. */
+    --u-bg: #0A0E11;
+    --u-surface: #0E1419;
+    --u-surface-2: #131B21;
+    --u-rule: #1C2830;
+    --u-rule-strong: #2A3843;
+    --u-ink: #F2F6F8;
+    --u-ink-2: #C9D6DD;
+    --u-ink-3: #9BAAB3;
+    --u-accent: #6FB3CC;
+    --u-accent-hover: #8CC6DB;
+    --u-on-accent: #061014;
+    --u-luca: #F0904F;
+    /* Type scale (Sora for text, JetBrains Mono for numbers and labels) */
+    --t-xs: 12px;
+    --t-sm: 14px;
+    --t-base: 16px;
+    --t-md: 18px;
+    --t-lg: 22px;
+    --t-xl: clamp(28px, 3.4vw, 40px);
+    --t-hero: clamp(44px, 10.5vw, 112px);
+    --lh-tight: 1.05;
+    --lh-head: 1.15;
+    --lh-body: 1.65;
+    /* Spacing: 4px steps up to 32, then 48 / 64 / 96 / 128 */
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+    --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+    /* Radius */
+    --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+    /* Measure: the width of a line of body text */
+    --measure: 680px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* ---- Page frame ---- */
+  .up { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-6) var(--s-10); color: var(--u-ink-2); }
+  .up .doc a:not(.go) { color: var(--u-ink); text-decoration: underline; text-decoration-color: var(--u-rule-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.15s ease; }
+  .up .doc a:not(.go):hover { color: #FFFFFF; text-decoration-color: var(--u-ink-3); }
+
+  /* ---- Hero ---- */
+  .up-hero { padding: var(--s-9) 0 var(--s-8); border-bottom: 1px solid var(--u-rule); }
+  .kicker { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--u-ink-3); }
+  .kicker b { font-weight: 600; color: var(--u-ink); }
+  .up-hero h1 { margin: var(--s-5) 0 0; font-size: var(--t-hero); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--u-ink); }
+  .up-hero h1 .dot { color: var(--u-ink-3); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-8); align-items: start; margin-top: var(--s-7); }
+  .hero-grid .lead { margin: 0; max-width: 560px; font-size: var(--t-md); line-height: 1.6; color: var(--u-ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .hero-note { margin: var(--s-4) 0 0; font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r-md); border: 1px solid transparent; font: 600 15px/1 var(--sans); text-decoration: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .btn svg { flex: none; transition: transform 0.2s var(--ease); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary { background: var(--u-accent); color: var(--u-on-accent); }
+  .btn-primary:hover { background: var(--u-accent-hover); color: var(--u-on-accent); }
+  .btn-ghost { border-color: var(--u-rule-strong); color: var(--u-ink); }
+  .btn-ghost:hover { border-color: var(--u-ink-3); color: #FFFFFF; }
+
+  .spec { margin: 0; border-top: 1px solid var(--u-rule-strong); }
+  .spec div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--u-rule); }
+  .spec dt { font-family: var(--mono); font-size: var(--t-xs); line-height: 1.9; color: var(--u-ink-3); }
+  .spec dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--u-ink); }
+
+  /* ---- Body: section rail on the left (wide screens), sections on the right ---- */
+  .up-body { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: var(--s-8); padding-top: var(--s-8); }
+  .rail { position: sticky; top: calc(var(--top) + var(--s-6)); align-self: start; max-height: calc(100vh - var(--top) - var(--s-8)); overflow-y: auto; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .up .toc { counter-reset: toc; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+  .toc-group { display: block; margin: 0 0 var(--s-2); font-family: var(--mono); font-size: var(--t-xs); color: var(--u-ink-3); }
+  .up .toc ol { display: block; margin: 0 0 var(--s-5); padding: 0; list-style: none; border-left: 1px solid var(--u-rule); }
+  .up .toc ol:last-child { margin-bottom: 0; }
+  .up .toc li { counter-increment: toc; }
+  .up .toc a { display: flex; gap: var(--s-3); margin-left: -1px; padding: 4px 0 4px 14px; border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--u-ink-3); text-decoration: none; transition: color 0.15s ease, border-color 0.2s ease; }
+  .up .toc a::before { content: counter(toc, decimal-leading-zero); flex: none; width: 2ch; padding-top: 1px; font-family: var(--mono); font-size: 11.5px; color: var(--u-ink-3); }
+  .up .toc a:hover { color: var(--u-ink); }
+  .up .toc a.is-active { border-left-color: var(--u-ink); color: var(--u-ink); }
+  .up .toc a.is-active::before { color: var(--u-ink); }
+
+  .sections { min-width: 0; counter-reset: sec; }
+  .group-label { display: flex; align-items: center; gap: var(--s-4); margin: 0 0 var(--s-2); font-family: var(--mono); font-size: var(--t-xs); color: var(--u-ink-3); }
+  .group-label::after { content: ""; flex: 1; height: 1px; background: var(--u-rule); }
+  .group-label + .feature { margin-top: 0; padding-top: var(--s-5); border-top: 0; }
+  .feature + .group-label { margin-top: var(--s-9); }
+
+  /* ---- A section: number and area, heading, then the text ---- */
+  .feature { counter-increment: sec; padding-top: var(--s-7); border-top: 1px solid var(--u-rule); }
+  .feature + .feature { margin-top: var(--s-8); }
+  .f-meta { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); font-family: var(--mono); font-size: 13px; color: var(--u-ink-3); }
+  .f-meta::before { content: counter(sec, decimal-leading-zero); padding-right: var(--s-3); border-right: 1px solid var(--u-rule-strong); font-weight: 600; color: var(--u-ink); }
+  .feature .doc { font-size: var(--t-base); line-height: var(--lh-body); color: var(--u-ink-2); }
+  .feature .doc > p, .feature .doc > ul, .feature .doc > h3, .feature .doc > .demo, .feature .doc > .alert-demo { max-width: var(--measure); }
+  .feature h2 { max-width: 22ch; margin: 0 0 var(--s-4); font-size: var(--t-xl); font-weight: 700; line-height: var(--lh-head); letter-spacing: -0.03em; color: var(--u-ink); text-wrap: balance; }
+  .feature h2 + p { font-size: 17px; color: var(--u-ink-2); }
+  .feature h2[id] { scroll-margin-top: calc(var(--top) + 64px); }  /* keep the section number in view when jumping here */
+  .feature .doc h3 { margin: var(--s-7) 0 var(--s-3); font-size: var(--t-md); font-weight: 600; letter-spacing: -0.01em; color: var(--u-ink); }
+  .feature .doc p { margin: 0 0 var(--s-4); }
+  .feature .doc strong { color: var(--u-ink); }
+  /* Lists: a short rule instead of a bullet */
+  .feature .doc ul { margin: 0 0 var(--s-4); padding: 0; list-style: none; }
+  .feature .doc li { position: relative; margin: 0; padding: 6px 0 6px 22px; }
+  .feature .doc li::before { content: ""; position: absolute; left: 0; top: calc(6px + 0.82em); width: 10px; height: 1px; background: var(--u-ink-3); }
+  .feature .doc :not(pre) > code { background: var(--u-surface-2); border-color: var(--u-rule); }
+
+  /* ---- Screenshots: inside their own section, wider than the text ---- */
+  .shot { margin: var(--s-6) 0 var(--s-6); }
+  .shot a { display: block; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--u-rule-strong); background: var(--u-surface); transition: border-color 0.2s ease; }
+  .shot a:hover { border-color: var(--u-ink-3); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { margin-top: var(--s-3); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
+
+  /* ---- Luca: his orb and a link to his own page, in his lantern orange ---- */
+  .luca-card .doc { position: relative; }
+  .luca-orb { float: right; width: 128px; height: 128px; margin: -8px 0 var(--s-3) var(--s-5); mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+  .luca-card .f-meta, .luca-card .f-meta::before { color: var(--u-luca); }
+  .go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: var(--s-2); font-weight: 600; color: var(--u-ink); text-decoration: none; }
+  .go svg { transition: transform 0.2s var(--ease); }
+  .go:hover svg { transform: translateX(3px); }
+  .go.luca-go, .go.luca-go:hover { color: var(--u-luca); }
+
+  /* ---- Closing: the two actions again ---- */
+  .up-end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6); align-items: end; margin-top: var(--s-9); padding: var(--s-7) 0 0; border-top: 1px solid var(--u-rule-strong); }
+  .up-end h2 { margin: 0 0 var(--s-2); font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.02em; color: var(--u-ink); }
+  .up-end p { margin: 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--u-ink-3); }
+  .up-end .actions { margin-top: 0; }
+
+  .site-footer { max-width: 1200px; margin: 0 auto; }
+
+  /* ---- Interactive demo of Troy's Remedy (a fake chat: nothing is sent and nothing runs; script at the end) ---- */
+  .demo { margin: var(--s-5) 0 var(--s-5); border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: var(--u-surface); overflow: hidden; }
+  .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--u-rule); font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--u-ink); }
+  .demo-head span + span { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--u-ink-3); }
+  .demo-chat { display: flex; flex-direction: column; gap: 14px; min-height: 120px; padding: 20px 16px; }
+  .demo-empty { margin: auto !important; font-size: 14px; color: var(--u-ink-3); }
+  .msg-user { align-self: flex-end; max-width: 80%; padding: 9px 16px; border-radius: 18px; background: #222A31; color: var(--u-ink); font-size: 15px; overflow-wrap: anywhere; }
+  .msg-troy { display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--u-ink-2); }
+  .msg-troy p { margin: 0 !important; }
+  .msg-troy strong { color: var(--u-ink); }
+  .thinking { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--u-ink-3); }
+  .thinking::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--u-ink-3); animation: demo-pulse 1s ease-in-out infinite; }
+  @keyframes demo-pulse { 50% { opacity: 0.3; } }
+  .remedy-code { border-radius: var(--r-md); border: 1px solid #2A2F35; background: #1C1F23; }
+  .remedy-code .lang { display: block; padding: 10px 14px 0; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--u-ink); }
+  .remedy-code pre { margin: 0; padding: 8px 14px 14px; overflow-x: auto; border: 0; background: none; font-family: var(--mono); font-size: 13px; line-height: 1.5; color: #8DCEFF; }
+  .remedy-code .kw { color: #F0915A; }
+  .remedy-code .op { color: #A9B4BD; }
+  .remedy-run { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-md); border: 0; background: var(--u-accent); color: var(--u-on-accent); font: 600 14px var(--sans); cursor: pointer; transition: background-color 0.15s ease; }
+  .remedy-run:hover:not(:disabled) { background: var(--u-accent-hover); }
+  .remedy-run:disabled { opacity: 0.5; cursor: default; }
+  .remedy-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--u-rule-strong); background: var(--u-surface-2); }
+  .remedy-ask p { flex: 1 1 100%; font-size: 14px; color: var(--u-ink); }
+  .remedy-ask button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--u-rule-strong); background: transparent; color: var(--u-ink); font: 14px var(--sans); cursor: pointer; }
+  .remedy-ask button:hover { border-color: var(--u-ink-3); }
+  .remedy-ask button.primary { background: var(--u-accent); border-color: var(--u-accent); color: var(--u-on-accent); font-weight: 600; }
+  .remedy-result { padding: 10px 14px; border-radius: var(--r-md); border-left: 3px solid #35C46A; background: var(--inset); font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--u-ink-2); }
+  .remedy-result.no { border-left-color: var(--u-ink-3); }
+  .demo-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--u-rule); }
+  .demo-input input { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--u-rule-strong); background: var(--u-bg); color: var(--u-ink); font: 15px var(--sans); }
+  .demo-input input:focus { outline: none; border-color: var(--u-accent); }
+  .demo-input button { flex: none; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--u-accent); color: var(--u-on-accent); font: 600 14px var(--sans); cursor: pointer; }
+  .demo-input button:disabled { opacity: 0.5; cursor: default; }
+  .demo-input button.ghost { background: transparent; border: 1px solid var(--u-rule-strong); color: var(--u-ink); font-weight: 400; }
+
+  /* ---- Interactive copy of the PC emergency alert (script at the end) ---- */
+  .alert-demo { margin: var(--s-5) 0 var(--s-2); padding: 28px 16px; border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: #2A323A; }
+  .alert-demo .note { margin: 0 0 14px; font-size: 13px; color: #C2CDD3; text-align: center; }
+  .ea { max-width: 560px; margin: 0 auto; padding: 16px 12px 12px; border-radius: var(--r-md); border: 2px solid #E5484D; background: #22272C; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); color: #E8EEF1; }
+  .ea-top { display: flex; align-items: baseline; gap: 10px; padding: 0 4px 10px; }
+  .ea-top b { font-size: 21px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F2F6F8; }
+  .ea-top span { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA8B1; }
+  .ea-dots { margin-left: auto; display: flex; gap: 6px; align-self: center; }
+  .ea-dots i { width: 8px; height: 8px; border-radius: 50%; background: #E5484D; }
+  .ea-dots i + i { background: #5A2A2E; }
+  .ea-bar { padding: 6px 10px; background: #C8202A; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; }
+  .ea p { margin: 12px 4px !important; font-size: 15px; line-height: 1.55; }
+  .ea-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+  .ea-foot span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: #9AA8B1; }
+  .ea-foot button { min-height: 36px; padding: 0 14px; border-radius: 3px; border: 1px solid #F07178; background: #C8202A; color: #FFFFFF; font: 700 13px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+  .ea-foot button:hover { background: #DC2B35; }
+  .ea-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; min-height: 120px; font-size: 15px; color: #D5DFE4; }
+  .ea-done button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--u-rule-strong); background: var(--u-surface); color: var(--u-ink); font: 14px var(--sans); cursor: pointer; }
+  .ea-done button:hover { border-color: var(--u-ink-3); }
+
+  /* ---- Crash guard / alerts: phone on the left of the list ---- */
+  .with-phone { display: grid; grid-template-columns: 200px minmax(0, var(--measure)); gap: var(--s-6); align-items: start; margin: var(--s-5) 0 var(--s-2); }
+  .with-phone ul { margin: 0 !important; }
+  .phone-shot { margin: 0; }
+  .phone-shot figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--u-ink-3); }
+  /* HTML phone for the emergency alert (linked to the PC alert demo) */
+  .phone { position: relative; display: flex; flex-direction: column; aspect-ratio: 387 / 991; border-radius: 22px; border: 4px solid #E5373D; background: #0A0B0D; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); overflow: hidden; transition: border-color 0.3s ease; }
+  .phone.calm { border-color: #2A3038; }
+  .ph-status { display: flex; justify-content: space-between; padding: 6px 12px 0; font-family: var(--sans); font-size: 10px; font-weight: 600; color: #E8EEF1; }
+  .ph-alert { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 12px; }
+  .ph-bar { padding: 5px 8px; background: #C8202A; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: #FFFFFF; }
+  .ph-alert b { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.15; color: #F2F2EE; }
+  .ph-sev, .ph-time { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; color: #9AA3AA; }
+  .ph-alert p { margin: 2px 0 !important; font-size: 10.5px; line-height: 1.6; color: #E8EEF1; }
+  .ph-alert button { width: 100%; min-height: 34px; margin-top: 4px; border-radius: 2px; font-family: var(--mono); letter-spacing: 0.1em; cursor: pointer; }
+  .ph-ack { border: 1px solid #F06060; background: #C8202A; color: #FFFFFF; font-size: 11px; }
+  .ph-ack:hover { background: #DC2B35; }
+  .ph-open { border: 1px solid #2A3038; background: #161A1E; color: #E8EEF1; font-size: 9px; }
+  .ph-open:hover { border-color: #5A6670; }
+  .ph-hint { font-size: 9.5px; color: #9AA3AA; text-align: center; }
+  .ph-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 0 12px; }
+  .ph-clock { font-size: 40px; font-weight: 300; color: #E8EEF1; }
+  .ph-msg { font-size: 11px; line-height: 1.5; color: #9AA3AA; }
+  .ph-nav { display: flex; justify-content: center; gap: 44px; padding: 8px 0; background: #121518; font-size: 12px; color: #C9D6DD; }
+
+  /* ---- Skin picker: try each skin, stickers on or off, light or dark ---- */
+  .skin-try { margin: var(--s-5) 0 var(--s-6); padding: var(--s-4); border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: var(--u-surface); }
+  .skin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
+  .skin-field { display: flex; align-items: center; gap: 10px; }
+  .skin-field > span { font-size: 14px; color: var(--u-ink-3); }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-md); border: 1px solid var(--u-rule); background: var(--u-bg); }
+  .seg button { min-height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--u-ink-2); font: 500 14px var(--sans); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  .seg button:hover { color: var(--u-ink); }
+  .seg button small { margin-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--u-ink-3); }
+  [data-skins] { flex-wrap: wrap; }
+  .skin-bar [hidden] { display: none; }
+  .seg button[aria-pressed="true"] { border-color: var(--u-rule-strong); background: var(--u-surface-2); color: var(--u-ink); }
+  .skin-check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--u-ink-2); cursor: pointer; }
+  .skin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--u-accent); cursor: pointer; }
+  .skin-shot { display: block; position: relative; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--u-rule); background: var(--u-bg); aspect-ratio: 16 / 9; }
+  .skin-shot:hover { border-color: var(--u-ink-3); }
+  .skin-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s ease; }
+  .skin-shot img.loading { opacity: 0.35; }
+  .skin-cap { margin: 12px 0 0 !important; max-width: var(--measure); font-size: 15px !important; line-height: 1.6; color: var(--u-ink-3); }
+  .skin-cap b { color: var(--u-ink); font-weight: 600; }
+
+  /* ---- Smaller screens ---- */
+  /* The highlighted nav link (or the project switcher) already names the page */
+  @media (max-width: 1024px) {
+    .topbar .brand a + a { display: none; }
+    .up-body { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+    .rail { position: static; max-height: none; overflow: visible; padding-bottom: var(--s-6); border-bottom: 1px solid var(--u-rule); }
+    .up .toc { columns: 2; column-gap: var(--s-6); }
+    .toc-group { break-after: avoid; }
+    .up .toc ol { break-inside: avoid-column; }
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+    .spec { max-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    .up { padding: 0 var(--s-4) var(--s-9); }
+    .up-hero { padding: var(--s-7) 0 var(--s-7); }
+    .hero-grid { margin-top: var(--s-5); }
+    .hero-grid .lead { font-size: var(--t-base); }
+    .actions .btn { flex: 1 1 auto; }
+    .topbar .brand a + a { display: none; }
+    .topbar .links > a:first-of-type { display: inline-flex; }
+    .topbar .links > a[aria-current] { display: none; }
+    .up .toc { columns: 1; }
+    .up .toc ol { margin-bottom: var(--s-5); }
+    .feature { padding-top: var(--s-6); }
+    .feature + .feature { margin-top: var(--s-7); }
+    .feature + .group-label { margin-top: var(--s-8); }
+    .shot { margin: var(--s-5) 0; }
+    .luca-orb { width: 80px; height: 80px; margin-left: var(--s-4); }
+    .with-phone { grid-template-columns: minmax(0, 1fr); }
+    .phone-shot { max-width: 220px; }
+    .skin-try { padding: 12px; }
+    .skin-bar { gap: 8px 16px; }
+    .ea-top b { font-size: 18px; }
+    .ea-bar { font-size: 13px; }
+    .up-end { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---- Motion: small and only where it explains something ---- */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    .up *, .up *::before, .up *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand" style="display:flex"><a href="../" style="text-decoration:none"><b>Strombos</b></a><a href="./" style="text-decoration:none"><span>Upcoming</span></a></div>
+  <nav class="links" aria-label="Site"><details class="proj"><summary aria-label="Project: Triton. Switch project">Triton<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="proj-menu"><span class="t">Projects</span><a href="../">Triton<small>Current</small></a><a href="../anasynthe/">Anasynthe</a></div></details><a href="../docs/">Docs</a><a href="./" aria-current="page">Upcoming</a><a href="../lab/">Lab</a><a href="../apps/">Apps</a><a href="../#download">Download</a></nav>
+</header>
+
+<main class="up" id="main">
+
+  <header class="up-hero">
+    <p class="kicker"><b>Triton</b> · Upcoming</p>
+    <h1>Pre-Release 0.1<span class="dot">.</span></h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">The next Triton release is Prototype 156. It follows Prototype 155 · Build 8. Here is what&rsquo;s coming in it, section by section.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../#download">Download Prototype 155<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn-ghost" href="../docs/">Read the docs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="hero-note">Pre-Release 0.1 isn&rsquo;t out yet. The download is the current release, Prototype 155.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Release</dt><dd>Pre-Release 0.1</dd></div>
+        <div><dt>Build</dt><dd>Prototype 156</dd></div>
+        <div><dt>Follows</dt><dd>Prototype 155 · Build 8</dd></div>
+        <div><dt>Jar size</dt><dd>About 1.67&nbsp;GB, down from 3.4&nbsp;GB</dd></div>
+        <div><dt>Status</dt><dd>In development</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="up-body">
+
+  <aside class="rail">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-group" id="toc-new">New in Pre-Release 0.1</span>
+    <ol aria-labelledby="toc-new">
+      <li><a href="#luca">Luca, a second assistant</a></li>
+      <li><a href="#space-map">Space Map side panel</a></li>
+      <li><a href="#dramatic-action">Troy: Dramatic Action</a></li>
+      <li><a href="#troy-new">Troy: names, self-diagnosis and speech</a></li>
+      <li><a href="#skins">New skins: Postcard and Liquid Glass</a></li>
+      <li><a href="#terminal-home">Terminal home screen</a></li>
+      <li><a href="#smart-lights">Smart lights and presence</a></li>
+      <li><a href="#new-apps">Weather, Retro Viewer and 2048 Too</a></li>
+      <li><a href="#discord">Discord Rich Presence</a></li>
+      <li><a href="#crash-guard">Crash guard and phone alerts</a></li>
+      <li><a href="#emergency-alerts">Emergency alerts</a></li>
+      <li><a href="#troy-remedies">Troy: Remedy</a></li>
+      <li><a href="#troy-remote-android">Troy Remote for Android</a></li>
+      <li><a href="#troy-remote-pc">Troy Remote pages on the PC</a></li>
+    </ol>
+    <span class="toc-group" id="toc-more">Also on this page</span>
+    <ol aria-labelledby="toc-more">
+      <li><a href="#developers">For app developers</a></li>
+      <li><a href="#fixes">Fixes</a></li>
+      <li><a href="#lab">Triton Lab</a></li>
+    </ol>
+  </nav>
+  </aside>
+
+  <div class="sections">
+
+  <p class="group-label">New in Pre-Release 0.1</p>
+
+  <section class="feature luca-card" aria-labelledby="luca">
+    <div class="doc">
+      <img class="luca-orb" src="../luca/luca-orb.webp" width="320" height="320" alt="">
+      <div class="f-meta">Second assistant</div>
+      <h2 id="luca">Luca, a second assistant</h2>
+      <p>Luca works alongside Troy, with his own name, orb, memory and personality. Troy can hand him a task, and both keep working.</p>
+      <ul>
+        <li><strong>His own AI model:</strong> set Luca to Claude, Hybrid, Local or Claude Code, separately from Troy, so the two can run on different models. If both are set to Local, they share the same local model.</li>
+        <li><strong>His own voice:</strong> Luca speaks in his own trained Piper voice, which ships with Triton.</li>
+        <li><strong>Lantern orb:</strong> a warm glass orb with two rings and a small copy of Cortex inside, which lights up when he&rsquo;s active. Nothing rotates: the orb breathes, pulses and swells with each word.</li>
+        <li><strong>Hand-off from Troy:</strong> Troy passes a task to Luca. Luca says &ldquo;Got it&hellip;&rdquo;, works on it in the background while Troy stays free, then reports back &ldquo;Done, Troy&hellip;&rdquo;. Each line is spoken in its speaker&rsquo;s own voice.</li>
+        <li><strong>Luca on a Mac:</strong> pair a Mac with the PC using a 6-digit code. Luca thinks on the Mac, his actions run on the PC, and permission prompts show on the PC screen.</li>
+        <li><strong>Luca Link</strong> now comes with Triton and installs itself the first time Triton runs.</li>
+      </ul>
+      <a class="go luca-go" href="../luca/">Meet Luca and try the hand-off<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="space-map">
+    <div class="doc">
+      <div class="f-meta">Folder Explorer</div>
+      <h2 id="space-map">Folder Explorer: Space Map side panel</h2>
+      <figure class="shot">
+        <a href="space-map-side-panel.jpg"><img src="space-map-side-panel.jpg" width="1462" height="604" alt="Folder Explorer showing drive D:\ on the left, with the Space Map open in a side panel on the right: a folder table with sizes and file counts, a list of file types, and a coloured map of what takes up the space"></a>
+        <figcaption>Folder Explorer with the Space Map open in a side panel.</figcaption>
+      </figure>
+      <ul>
+        <li>Right-click <strong>▦ Space Map</strong> (in the folder toolbar, and the Space Map buttons on the Core Code page) to open the map in a snap panel beside the window. The tab's own view doesn't change.</li>
+        <li>The panel adds an aqua button to the title bar to hide or show it. Both stay until you press the panel's red close button, which also stops the map's scan.</li>
+        <li>Right-clicking another folder's Space Map swaps the map in the same panel (one per window).</li>
+        <li>Double-click a folder in the side map to open it in the tab. Files open with their system app.</li>
+        <li>Left-click on Space Map works as before.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="dramatic-action">
+    <div class="doc">
+      <div class="f-meta">Troy · Optional</div>
+      <h2 id="dramatic-action">Troy: Dramatic Action</h2>
+      <p>An optional feature for Troy. While Troy performs an action, such as an Atlas query, Dramatic Action shows his process in a terminal as it happens.</p>
+      <figure class="shot">
+        <a href="dramatic-action.gif"><img src="dramatic-action.gif" width="800" height="450" loading="lazy" alt="Troy answering a question in Forge with Dramatic Action on: terminal windows open one after another, each showing a search Troy runs through the source code, its results, and Done when it finishes"></a>
+        <figcaption>Troy looking up code with Atlas, with Dramatic Action on: each search he runs opens in its own terminal.</figcaption>
+      </figure>
+      <h3>Turn it on</h3>
+      <p>In Triton&rsquo;s Settings, set <strong>Subsystem</strong> to <strong>LLM</strong> and <strong>Function</strong> to <strong>Optional Features</strong>. Under <strong>Dramatic Action</strong>, tick <strong>Show Troy&rsquo;s tool calls in terminals</strong>.</p>
+      <p>The same card has three options for where the terminals open:</p>
+      <ul>
+        <li><strong>Random position:</strong> terminals land at random spots across every screen, instead of in a column beside the app.</li>
+        <li><strong>Random radius from the app:</strong> how far from the app&rsquo;s edge they may land, in pixels. 0 means anywhere.</li>
+        <li><strong>Limit to app window:</strong> keeps them inside the app, tiled, so your other screens stay clear. The radius doesn&rsquo;t apply then.</li>
+      </ul>
+      <p>Changes apply from Troy&rsquo;s next tool call.</p>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="troy-new">
+    <div class="doc">
+      <div class="f-meta">Troy</div>
+      <h2 id="troy-new">Troy: names, self-diagnosis and speech</h2>
+      <ul>
+        <li><strong>Preferred name:</strong> add nicknames, for example &ldquo;Jarvis&rdquo;, that Troy wakes on and answers to.</li>
+        <li><strong>Self-diagnosis:</strong> say &ldquo;Hey Troy, run self diagnosis&rdquo; and he checks CPU, memory, stuck threads, lag, errors, crashes, the local model and speech. If the problem is in Triton&rsquo;s own code, Troy asks Forge to look it up.</li>
+        <li><strong>Forge steps up to Opus:</strong> on hard tasks, Forge switches from Sonnet 5.5 to Opus 5.5 and says why.</li>
+        <li><strong>Qwen speech settings:</strong> an on/off switch, the 0.6B or 1.7B model, speaker, language and speaking style. The status line shows which model is loaded.</li>
+        <li><strong>TTS Speaker app:</strong> a <strong>Speak as</strong> dropdown to pick Troy or Luca.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="skins">
+    <div class="doc">
+      <div class="f-meta">Appearance</div>
+      <h2 id="skins">New skins: Postcard and Liquid Glass</h2>
+      <p>A skin changes the shape of the whole desktop: windows, buttons, tabs and the backdrop. Pre-Release 0.1 adds two, Postcard and Liquid Glass. Modern and Windows 95 are already in Prototype 155. Pick one below to see it.</p>
+      <div class="skin-try" id="skin-try">
+        <div class="skin-bar" role="group" aria-label="Try the skins">
+          <div class="skin-field"><span id="skin-lbl">Skin</span><div class="seg" data-skins role="group" aria-labelledby="skin-lbl"></div></div>
+          <label class="skin-check"><input type="checkbox" data-stickers checked autocomplete="off">Stickers</label>
+          <div class="seg" data-modes role="group" aria-label="Appearance"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div>
+        </div>
+        <a class="skin-shot" href="postcard-skin-stickers.jpg?v=2"><img src="postcard-skin-stickers.jpg?v=2" width="1920" height="1080" alt="The Triton desktop with the Postcard skin in light mode and stickers on: a blue hand-drawn grid with pixel hearts, yellow sparkles and dark blue starbursts, and Echelon Center open on Appearance with a bold black outline and a hard shadow"></a>
+        <p class="skin-cap" aria-live="polite"><b>Postcard, light, with stickers.</b> Bold black outlines, hard shadows and a hand-drawn blue grid, with pixel hearts, sparkles and starbursts on the desktop. Theme: IntelliJ Light.</p>
+      </div>
+      <ul>
+        <li><strong>Change skin:</strong> in Echelon Center, open <strong>Appearance</strong>, then the <strong>Theme</strong> tab, and pick one under <strong>Skin</strong>.</li>
+        <li><strong>Postcard:</strong> bold black outlines, hard shadows and a hand-drawn blue grid. Tick <strong>Stickers</strong> next to it to scatter pixel hearts, sparkles and starbursts across the desktop.</li>
+        <li><strong>Liquid Glass:</strong> soft and rounded, with round window buttons and pill-shaped tabs, buttons and lists.</li>
+        <li><strong>Works with your theme:</strong> Skin is its own setting, next to Theme, so a skin goes with whichever theme and accent colour you use, in light or dark mode. Windows 95 is the exception: it has one look, with no light or dark mode.</li>
+      </ul>
+      <h3>Windows 95 taskbar: overflow button</h3>
+      <ul>
+        <li>When the Windows 95 taskbar runs out of room, the apps that don&rsquo;t fit move under a small &#9654;&#xFE0E; button just left of the clock. Click it to see them with their icons, and pick one to bring its window up.</li>
+        <li>The window you&rsquo;re using always keeps its button on the bar. If it was in the list, it swaps places with the last visible button.</li>
+        <li>Task buttons still shrink first, and only move into the &#9654;&#xFE0E; list once they&rsquo;re at their narrowest.</li>
+        <li><strong>Fixed:</strong> with many apps open, a horizontal scrollbar no longer appears over the taskbar, and Windows apps such as File Explorer and Discord no longer drop off it when it fills up.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="terminal-home">
+    <div class="doc">
+      <div class="f-meta">Triton Terminal</div>
+      <h2 id="terminal-home">Terminal: a home screen</h2>
+      <p>Terminal used to drop you straight into a shell, even when you wanted a different one. Now it opens on a home screen that asks what you want to open.</p>
+      <figure class="shot">
+        <a href="terminal-home.png"><img src="terminal-home.png" width="980" height="620" loading="lazy" alt="Triton Terminal open on its home screen: a menu titled What do you want to open?, with numbered entries in four groups (Triton, Shells, Linux and Tools), each with a short description, and the keys to move, open and close along the bottom"></a>
+        <figcaption>Terminal opens on its home screen. Pick what you want in the tab.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Triton:</strong> Triton Shell for Triton commands, with Tab to complete, and Troy Terminal to talk to Troy.</li>
+        <li><strong>Shells:</strong> Windows PowerShell, Command Prompt and WSL.</li>
+        <li><strong>Linux (unkernel):</strong> Alpine, a real Linux kernel in WebAssembly with apk (needs Node.js 24 or later), and Debian 13 with apt. Debian downloads 57 MB the first time.</li>
+        <li><strong>Tools:</strong> Codex Browser for guides, libraries and scripts, System Console for system attributes, and Hollywood, which fills the tab with busy-looking hacker panes.</li>
+        <li><strong>Keys:</strong> the arrow keys move, Enter or a number from 1 to 9 opens, and Esc closes the menu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="smart-lights">
+    <div class="doc">
+      <div class="f-meta">Home</div>
+      <h2 id="smart-lights">Smart lights and presence</h2>
+      <p>Triton now controls Tuya (Smart Life) bulbs over your home network, with the cloud as a fallback, and changes them depending on who&rsquo;s around.</p>
+      <h3>Lights</h3>
+      <ul>
+        <li><strong>By voice:</strong> switch lights on or off and set their brightness. Thai phrasing works too.</li>
+        <li><strong>Groups and profiles:</strong> group your lights and save profiles for them.</li>
+        <li><strong>Workstation Mode</strong> (<span class="keys"><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></span>): the work lights turn cool white and the others switch off.</li>
+        <li><strong>Midnight Mode:</strong> all lights go off for a cozy evening, with optional dimmed night lights.</li>
+      </ul>
+      <h3>Presence</h3>
+      <ul>
+        <li><strong>Presence rules:</strong> a different profile applies when you&rsquo;re at the PC, when someone else is here, and when nobody is here. After 10 minutes away, all lights go off.</li>
+        <li><strong>Welcome home:</strong> when your phone or a camera sees you come back after time away, the lights come on with a short greeting.</li>
+        <li><strong>Sleep:</strong> say &ldquo;I&rsquo;m taking a nap&rdquo; or &ldquo;good night&rdquo; and the lights go off, the screensaver starts and the light rules pause. Touch the mouse or keyboard, or say &ldquo;I&rsquo;m awake&rdquo;, to bring everything back.</li>
+      </ul>
+      <h3>Away from the PC</h3>
+      <ul>
+        <li>When you leave, CodeRewrite opens. After 3 minutes Triton locks itself, and both close when you come back.</li>
+        <li>A new screensaver: a glowing dotted grid across all monitors.</li>
+        <li>Shortcuts: <span class="keys"><kbd>Alt</kbd> + <kbd>L</kbd></span> locks, <span class="keys"><kbd>Alt</kbd> + <kbd>S</kbd></span> starts the screensaver and <span class="keys"><kbd>Alt</kbd> + <kbd>C</kbd></span> opens CodeRewrite.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="new-apps">
+    <div class="doc">
+      <div class="f-meta">New apps</div>
+      <h2 id="new-apps">Weather, Retro Viewer and 2048 Too</h2>
+      <h3>Weather</h3>
+      <p>Troy and Luca answer weather questions: now, today, tomorrow, the week ahead, when it will rain, and air quality. The new Weather app shows hourly and 7-day forecasts, UV, wind and an alerts banner, and refreshes every 30 minutes. It uses Open-Meteo, which needs no API key.</p>
+      <h3>Retro Viewer</h3>
+      <p>A PS1-style image viewer, with low-res modes, the console&rsquo;s dither pattern, palette modes, CRT scanlines and a 4:3 TV frame.</p>
+      <h3>2048 Too</h3>
+      <p>An original Game Boy Advance game, MIT-licensed, played with tiles 1 to 11. It has undo, autosave and a best score.</p>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="discord">
+    <div class="doc">
+      <div class="f-meta">Connectivity</div>
+      <h2 id="discord">Discord Rich Presence</h2>
+      <p>Your Discord status shows &ldquo;Playing Triton&rdquo; or &ldquo;Using &lt;app&gt;&rdquo;, with the elapsed time. Only app names are shared, never window titles. It works without any setup, and you can turn it off in <strong>Connectivity &rarr; Discord</strong>.</p>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="crash-guard">
+    <div class="doc">
+      <div class="f-meta">Reliability</div>
+      <h2 id="crash-guard">Crash guard and phone alerts</h2>
+      <ul>
+        <li><strong>Crash guard:</strong> a small watcher process restarts Triton when it ends without a Shutdown, Restart or boot screen close: a crash, End task or kill.</li>
+        <li><strong>Recovery limit:</strong> it stops restarting after 3 crashes in 15 minutes. Both numbers are settings: <code>crashguard.maxRecoveries</code> (0 = no limit) and <code>crashguard.windowMinutes</code>.</li>
+        <li><strong>Crash notice:</strong> after a recovery, Triton shows a “TRITON RECOVERED” notice with three beeps and sends a line to your phone, like a Troy reply. It uses the same <code>UrgentNotice</code> plate as <a href="#emergency-alerts">emergency alerts</a>.</li>
+        <li><strong>Your phone rings on a crash:</strong> the crash notice makes the phone play the emergency alert sound until you acknowledge it. The PC stays quiet and keeps the notice on screen until then.</li>
+        <li><strong>Planned stops:</strong> Triton tells linked phones just before a Shutdown, Restart or close, so they don't treat it as a crash.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="emergency-alerts">
+    <div class="doc">
+      <div class="f-meta">Safety</div>
+      <h2 id="emergency-alerts">Emergency alerts</h2>
+      <p>Triton works out where the PC actually is, from its network location rather than the operating system&rsquo;s region setting, and watches the official alert feeds for that country: WMO, the US National Weather Service, the Thai Meteorological Department, USGS earthquakes and GDACS. Alerts are checked for relevance, then announced with a plate, a sound, a bubble and Troy&rsquo;s voice.</p>
+      <div class="with-phone">
+        <figure class="phone-shot">
+          <div class="phone" id="phone-alert" aria-label="Phone showing the emergency alert">
+            <div class="ph-status" aria-hidden="true"><span>19:30</span><span>5G &#9646; 21%</span></div>
+            <div class="ph-alert">
+              <div class="ph-bar">EMERGENCY ALERT</div>
+              <b>TEST ALERT &mdash; UNTIL 19:40</b>
+              <span class="ph-sev">SEVERE</span>
+              <p>This is a test of Triton&rsquo;s emergency alerts. No action is needed. A real alert shows the issuer&rsquo;s own text here: what is happening and where. This covers your location.</p>
+              <span class="ph-time">TEST &middot; 19:30</span>
+              <button type="button" class="ph-ack">ACKNOWLEDGE</button>
+              <button type="button" class="ph-open">OPEN TROY REMOTE</button>
+              <span class="ph-hint" hidden>In the app this opens Troy Remote.</span>
+            </div>
+            <div class="ph-lock" hidden><span class="ph-clock">19:31</span><span class="ph-msg"></span></div>
+            <div class="ph-nav" aria-hidden="true"><span>&#9711;</span><span>&#8249;</span></div>
+          </div>
+          <figcaption>The same alert on the phone, over the lock screen. Acknowledge it here or on the PC below.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>The alert plate:</strong> a red banner with the alert&rsquo;s description and an Acknowledge button, on the least busy screen. One plate at a time; the rest wait in line, most serious first.</li>
+          <li><strong>Sound by severity:</strong> ordinary alerts beep three times and fold away after 45 seconds. Severe ones sound an alarm until acknowledged.</li>
+          <li><strong>Presence-aware alarm:</strong> if no camera sees anyone for 10 seconds, counted after Troy finishes speaking, the alarm goes quiet. It starts again when someone is seen.</li>
+          <li><strong>On every device:</strong> every Remote page and the Troy page get a red outline and the same plate. Acknowledging on any device closes it everywhere, the PC included.</li>
+          <li><strong>Control Center:</strong> a redesigned Notification Announcer page with an Emergency alerts section: on/off, location, alerts in force, banner, sound and speech switches, minimum severity, and Normal and Severe test buttons.</li>
+        </ul>
+      </div>
+      <h3>Try the PC alert</h3>
+      <p>This is the plate on the PC. It is linked to the phone above: acknowledge it on either one and it closes on both, as it does in Triton.</p>
+      <div class="alert-demo" id="alert-demo">
+        <p class="note">A copy of the PC alert, for this page. Nothing is sent.</p>
+        <div class="ea" role="alertdialog" aria-labelledby="ea-title" aria-describedby="ea-text">
+          <div class="ea-top"><b id="ea-title">Emergency alert</b><span>(Severe)</span><span class="ea-dots" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="ea-bar">Test alert &mdash; until 19:40</div>
+          <p id="ea-text">This is a test of Triton&rsquo;s emergency alerts. No action is needed. A real alert shows the issuer&rsquo;s own text here: what is happening and where. This covers your location.</p>
+          <div class="ea-foot"><span>TEST &middot; 19:30</span><button type="button">Acknowledge</button></div>
+        </div>
+        <div class="ea-done" hidden><span>&#10003; Acknowledged. The alert is closed.</span><button type="button">Show the test alert again</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="troy-remedies">
+    <div class="doc">
+      <div class="f-meta">Troy</div>
+      <h2 id="troy-remedies">Troy: Remedy</h2>
+      <p>When you ask Troy how to fix a known problem, he looks it up in Triton&rsquo;s list of remedies instead of writing a command himself. The command is built from your own install&rsquo;s paths.</p>
+      <div class="demo" id="remedy-demo">
+        <div class="demo-head"><span>Try it</span><span>A demo of the Troy page. Nothing runs on your computer.</span></div>
+        <div class="demo-chat" aria-live="polite"><p class="demo-empty">Send the message below to ask Troy.</p></div>
+        <form class="demo-input"><input type="text" value="how do I reset crash guard" aria-label="Message to Troy" autocomplete="off"><button type="submit">Send</button><button type="button" class="ghost" data-reset hidden>Start over</button></form>
+      </div>
+      <ul>
+        <li><strong>Run box:</strong> on the Troy page, the remedy&rsquo;s command shows under his reply in a code box with a Run button. Run asks first (Always allow, Allow once or Decline, remembered per remedy), then shows the result under the box.</li>
+        <li><strong>First remedy, crash guard reset:</strong> ask &ldquo;How do I reset crash guard&rdquo; and Troy offers to clear the crash guard&rsquo;s history, so it restarts Triton after the next crash again.</li>
+      </ul>
+      <h3>Known limits</h3>
+      <ul>
+        <li>Remedies run on the PC only. On a phone, Troy tells you so.</li>
+        <li>Troy&rsquo;s own chat window and voice give the answer without the Run box.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="troy-remote-android">
+    <div class="doc">
+      <div class="f-meta">Android</div>
+      <h2 id="troy-remote-android">Troy Remote for Android</h2>
+      <p>A native Android app for Troy Remote, now at version 1.0.475387. It shows your PC's Troy Remote pages, so updating Triton updates most of the app.</p>
+
+      <h3>Getting started</h3>
+      <ul>
+        <li>Pair by scanning the QR code, pasting the link, or opening it from the camera app. The pairing key is never backed up.</li>
+        <li>Voice works on your local network with Android's own speech recognition and text to speech. You no longer need <code>tailscale serve</code> for the mic.</li>
+        <li>Take a photo or pick one from the gallery. If the PC can't be reached, an offline screen lets you retry. The back gesture works.</li>
+        <li>The app icon is the Triton glyph.</li>
+      </ul>
+
+      <h3>Notifications</h3>
+      <ul>
+        <li>Emergency alerts on the alarm channel, with an Acknowledge button that also closes the alert on the PC.</li>
+        <li>A full-screen alert over the lock screen, or a normal banner while the phone is unlocked, with its own critical alert sound.</li>
+        <li>Troy's replies, Talk Hub items, missed calls and arrivals pop up as banners.</li>
+        <li>Talk Hub notifications show the bubble's options as buttons. The buttons go away once the bubble leaves the PC screen.</li>
+        <li>“Someone is in view” notifications come with a snapshot. Tap one to open that camera live.</li>
+        <li>If you turned notifications off, the app asks again. The background link starts even without that permission.</li>
+      </ul>
+
+      <h3>“PC not responding” alarm</h3>
+      <ul>
+        <li>Rings after 2 minutes without the PC, unless the phone is offline, on another network, or Triton said it was stopping. It loops the emergency sound and vibrates until you tap OK or the PC is back.</li>
+        <li>Works while the phone is locked: the app keeps checking the PC with the screen off, and asks once for unrestricted battery so Android doesn't pause it.</li>
+        <li>It has its own notification channel, so you can turn it off in Android settings without silencing emergency alerts.</li>
+      </ul>
+
+      <h3>Calls</h3>
+      <ul>
+        <li>An incoming call notification with Answer here, Decline, Let Troy answer, Send to my phone, and Answer on PC.</li>
+        <li>Answer on the phone: a call screen with mute, speaker, keypad and hang up, using about 0.5 MB of data a minute, with echo cancelling.</li>
+        <li>Answering needs the phone unlocked. If the phone goes quiet, Troy takes the call or it's hung up.</li>
+        <li>While a call is on the phone, Troy keeps listening on the PC, and the PC shows “On your phone”.</li>
+        <li>Missed-call notifications.</li>
+      </ul>
+
+      <h3>Lens on AR glasses</h3>
+      <ul>
+        <li>With XREAL glasses plugged into the phone, phone notifications appear on the glasses as quiet cards. The notification text never leaves the phone.</li>
+        <li>A new Lens settings screen in Troy Remote.</li>
+        <li>More about Lens mode in <a href="../lab/#lens-mode">Triton Lab</a>.</li>
+      </ul>
+
+      <h3>Updates</h3>
+      <ul>
+        <li>The app updates itself: a prompt when it opens, plus an “Update ready” notification.</li>
+        <li>Your PC serves the app. Open the Troy Remote home page in Chrome on your phone and press GET to download it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="troy-remote-pc">
+    <div class="doc">
+      <div class="f-meta">Troy Remote</div>
+      <h2 id="troy-remote-pc">Troy Remote pages on the PC</h2>
+      <ul>
+        <li><strong>Talk Hub</strong> (<code>/hub</code>): a channel dropdown and an “Allow actions on the PC” tick that starts off and turns itself off after 2 minutes.</li>
+        <li><strong>Cameras</strong> (<code>/camera</code>): live view, a camera picker and recent arrivals.</li>
+        <li><strong>Home screen tiles:</strong> Talk Hub, Cameras, Camera, Send photos, and a TRITON section for built-in apps: Settings, Control Center, Terminal, Downloads and Module Restorer.</li>
+        <li><strong>App tiles:</strong> long-press for Close App. A green dot shows when the app is open on the PC.</li>
+        <li><strong>Power:</strong> a Crash JVM card that stops Triton so crash recovery restarts it. It's refused when recovery isn't watching.</li>
+        <li><strong>Phone page:</strong> Answer on this phone, Move to phone or PC, and a Forward calls to setting (it needs the country code).</li>
+        <li><strong>Photos:</strong> Camera and Send photos save to the signed-in user's <code>Pictures</code> folder.</li>
+        <li><strong>Smoother:</strong> overlapping frame requests, 16 server threads instead of 4, and faster change detection while you're touching the screen.</li>
+        <li><strong>App view:</strong> app windows shrink to phone width, and their minimum size comes back afterwards. Forge gets a compact one-pane layout on a phone.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="group-label">Also on this page</p>
+
+  <section class="feature" aria-labelledby="developers">
+    <div class="doc">
+      <div class="f-meta">For app developers</div>
+      <h2 id="developers">API changes</h2>
+      <h3>SnapPanel</h3>
+      <ul>
+        <li>New optional <code>setCloseDisposes(true)</code>: the red close button disposes the panel and removes its aqua button, instead of hiding it. It's off by default, so the Forge, Volume and Meridian panels still just hide.</li>
+        <li>New <code>close()</code> method.</li>
+        <li>Closing a panel now only unregisters that panel, so a newer panel for the same window stays registered.</li>
+      </ul>
+      <h3>UrgentNotice</h3>
+      <ul>
+        <li>New <code>UrgentNotice</code>: one public class any service can use to raise the same interruption as an emergency alert, with its own title, text, optional alarm and speech, an acknowledge callback, and a handle to dismiss it. Crash guard&rsquo;s notice uses it.</li>
+        <li><code>UrgentNotice.ringPhones(true)</code>: any notice can ring linked phones without sounding the PC alarm.</li>
+      </ul>
+      <h3>Remedy registry</h3>
+      <ul>
+        <li>New <code>triton.troy.remedy</code>: a part of Triton can register a known problem, the words that name it and the remedy command for it. Troy&rsquo;s <code>troy.remedy</code> skill looks problems up there.</li>
+      </ul>
+      <h3>Telephony</h3>
+      <ul>
+        <li>Calls answered on a phone go through the new <code>PhoneCallAudio</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="fixes">
+    <div class="doc">
+      <div class="f-meta">In Pre-Release 0.1</div>
+      <h2 id="fixes">Fixes</h2>
+      <ul>
+        <li>Twilio call fixes (receiving calls).</li>
+        <li>Phones no longer miss messages sent right after a Triton restart.</li>
+        <li>Checking whether Settings was open no longer opens Settings.</li>
+        <li>Troy Remote for Android: no crash when the “PC not responding” alarm vibrates, and none on Android versions before 13.</li>
+        <li>Troy Remote for Android: notifications no longer fail silently when a permission is off.</li>
+        <li>Unplugging a camera no longer crashes Triton.</li>
+        <li>Audio output: the mixer&rsquo;s master <strong>Output</strong> switch now really changes the system output device, and each channel (sound effects, speech, Book Reader) can be sent to its own device.</li>
+        <li>Speech asked for during boot no longer shows a false &ldquo;Speech is off&rdquo; notice. It plays once speech is ready.</li>
+        <li>Sentinel: approving a permission now takes one popup instead of two (forge.find, screen look, calls, power, watch).</li>
+        <li>The intro animation now follows the motion-sickness setting.</li>
+        <li>CodeRewrite: the cap of 10 code frames is gone, and each screen&rsquo;s limit can be set to unlimited.</li>
+        <li>A smaller jar: about 9.6 MB of unused resources removed.</li>
+        <li>Store: 14 apps republished, 7 with updates and 7 with the classic95 icons.</li>
+        <li>Light rules: fixed a settings page that froze during a light scan, lights that didn&rsquo;t come back when you left, and announcements that said the wrong thing.</li>
+      </ul>
+      <h3>Triton OS (Linux build)</h3>
+      <ul>
+        <li>Folder Explorer opens files.</li>
+        <li>Fixes in the setup wizard.</li>
+        <li>Sound works again in a VM.</li>
+      </ul>
+      <h3>Bottom bar</h3>
+      <ul>
+        <li>Dragging a bottom-bar icon and letting go quickly no longer leaves the floating icon stuck on screen with the real button hidden until a restart.</li>
+        <li>An icon whose app closes mid-drag no longer leaves its floating copy behind.</li>
+        <li>Pressing an icon that still has a stuck floating copy clears it first.</li>
+        <li><strong>Changed:</strong> a drag now ends as soon as the left button is no longer held, even if the release never reaches the icon. The icon drops where it was last shown.</li>
+      </ul>
+      <h3>Tooltips</h3>
+      <ul>
+        <li>Long tooltips no longer run across the whole screen on one line. A tooltip longer than about 60 characters now wraps at spaces into a box of that width, in every skin. HTML tooltips get the same width.</li>
+        <li>Long runs with no spaces, such as paths and URLs, are cut where the line runs out.</li>
+        <li>Short tooltips, and tooltips with their own line breaks, look as before, and skins keep their own tooltip colours and borders.</li>
+        <li>The bottom bar&rsquo;s hand-drawn tooltip-style popup is unchanged.</li>
+      </ul>
+      <h3>Memory and CPU</h3>
+      <ul>
+        <li>Triton uses about 3.9 GB less RAM: the wake-word model no longer loads data it didn&rsquo;t need, and the wake word answers faster.</li>
+        <li>Vision models no longer keep CPU threads spinning while idle.</li>
+        <li>Wake-word listening no longer decodes silence, which used about one CPU core.</li>
+        <li>The vision model now unloads about a minute after the Media Player closes, instead of staying loaded.</li>
+        <li>The clipboard monitor no longer uses a full CPU core while another app holds the clipboard.</li>
+        <li>Logging no longer slows down once the console&rsquo;s buffer is full.</li>
+        <li>Triton keeps its files in its own folder: no more DLL folders piling up in Temp (about 2.7 GB on one PC), and settings are saved in settings.properties instead of the Windows registry.</li>
+      </ul>
+      <h3>Desktop</h3>
+      <ul>
+        <li>Apps you move into a desktop folder you made no longer come back as duplicate tiles after a restart or Refresh.</li>
+        <li>Properties for items in your desktop folders shows the real location, size and dates, and says what opening the item does.</li>
+        <li>The desktop layout can no longer be emptied if Triton is killed while saving it. A damaged layout is repaired automatically, with a popup that says what happened and a Repair Layout button.</li>
+        <li>No ghost desktop and no lost dock after unplugging a monitor.</li>
+        <li>The dynamic wallpaper&rsquo;s refresh interval setting now takes effect.</li>
+        <li>The tab strip in Settings (Desktop Setting, Appearance, Keybinds) has its line underneath in every skin.</li>
+        <li>Opening an app from your phone while Triton is locked no longer causes an error. The window opens without its zoom animation.</li>
+        <li>Settings, wallpaper, volume and layout files are now saved safely, so a crash in the middle of a save no longer loses them, and a failed read can no longer wipe your settings.</li>
+      </ul>
+      <h3>Troy and Luca</h3>
+      <ul>
+        <li>&ldquo;Unlock&rdquo; and &ldquo;clock&rdquo; no longer lock the desktop, and &ldquo;sleep&rdquo; no longer hibernates the PC.</li>
+        <li>Calendar: &ldquo;this afternoon at 3pm&rdquo; is saved at 3 pm, not 12:00.</li>
+        <li>Troy page: each chat gets its own reply, even when two run close together, and Rerun no longer shows &ldquo;(no reply)&rdquo;.</li>
+        <li>Luca now knows who is speaking (Voice ID), both when he runs on the Mac and when you start with &ldquo;Luca, …&rdquo; in the room.</li>
+        <li>Changing the voice model while Troy is speaking no longer shows an error.</li>
+        <li>Vortex says one short line when it checks for updates, instead of three.</li>
+        <li>A task handed off between assistants is no longer posted twice.</li>
+        <li>Self Improve: the Improve tab no longer errors during a run, and Dismiss and Queue clicks stick.</li>
+      </ul>
+      <h3>Apps and system</h3>
+      <ul>
+        <li>Programs started from Triton no longer freeze when they print a lot of output, and stuck speech and install tools now time out.</li>
+        <li>Terminal commands keep arguments that contain spaces together.</li>
+        <li>Notifications in languages other than English are no longer garbled, and notification listening starts again if it stops.</li>
+        <li>Face login works when a session was left signed in.</li>
+        <li>A download that was cut short is no longer installed as if it were complete.</li>
+        <li>A recording that fails to start no longer keeps the microphone, so captions keep working.</li>
+        <li>The phone&rsquo;s camera view no longer freezes after another camera restarts.</li>
+        <li>Sound board cues no longer stay stuck on &ldquo;loading&rdquo;.</li>
+        <li>The &ldquo;Save password?&rdquo; popup no longer closes early.</li>
+        <li>App privacy settings: apps with non-Latin names each get their own entry.</li>
+        <li>The restart dialog shown when Triton freezes now draws and can be clicked, and automatic restarts keep Triton&rsquo;s start-up options.</li>
+        <li>A plugin that fails to start no longer keeps running after a reload.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="lab">
+    <div class="doc">
+      <div class="f-meta">Side projects</div>
+      <h2 id="lab">Triton Lab</h2>
+      <p>Experiments that aren't part of a release yet, like the Media Player's Feed Analytic Framework, are in <a href="../lab/">Triton Lab</a>. They may merge into Triton at some point, or they may not.</p>
+    </div>
+  </section>
+
+  <section class="up-end" aria-labelledby="up-end-h">
+    <div>
+      <h2 id="up-end-h">Pre-Release 0.1 is in development.</h2>
+      <p>Until it ships, the download is Prototype 155. The docs guide you through Triton&rsquo;s apps and how to use them.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="../#download">Download Prototype 155</a>
+      <a class="btn btn-ghost" href="../docs/">Read the docs</a>
+    </div>
+  </section>
+
+  </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <span>Triton is a project by Strombos</span>
+  <span>© 2026 Strombos</span>
+</footer>
+<script>
+// Remedy demo: a fake Troy chat. Nothing is sent anywhere and nothing runs.
+(function () {
+  var box = document.getElementById('remedy-demo'); if (!box) return;
+  var chat = box.querySelector('.demo-chat'), form = box.querySelector('form'), input = form.querySelector('input');
+  var send = form.querySelector('button[type="submit"]'), reset = form.querySelector('[data-reset]'), always = false;
+  var START = 'how do I reset crash guard', EMPTY = '<p class="demo-empty">Send the message below to ask Troy.</p>';
+  var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var CMD = '<span class="kw">Remove-Item</span> <span class="op">-LiteralPath</span> \'&lt;your Triton folder&gt;\\.echelon-crashguard\'';
+  var result = function (troy, ok) {
+    troy.appendChild(el('div', 'remedy-result' + (ok ? '' : ' no'), ok
+      ? '&#10003; Done. The crash guard&rsquo;s history is cleared, so it restarts Triton after the next crash again.'
+      : 'Declined. Nothing ran.'));
+  };
+  var answer = function (text) {
+    var troy = el('div', 'msg-troy');
+    if (!/crash\s*guard|crashguard/i.test(text)) {
+      troy.appendChild(el('p', null, 'In this demo I only know one remedy. Try &ldquo;how do I reset crash guard&rdquo;.'));
+      return troy;
+    }
+    troy.appendChild(el('p', null, 'There&rsquo;s a remedy on file for that: <strong>Clear the crash guard&rsquo;s history.</strong>'));
+    troy.appendChild(el('p', null, 'The crash guard stopped restarting Triton after too many crashes in a row; clearing its crash history makes it recover the next crash again.'));
+    troy.appendChild(el('p', null, 'Nothing has run yet. Press <strong>Run</strong> and I&rsquo;ll ask first.'));
+    troy.appendChild(el('div', 'remedy-code', '<span class="lang">POWERSHELL</span><pre><code>' + CMD + '</code></pre>'));
+    var run = el('button', 'remedy-run', '&#9654; Run'); run.type = 'button';
+    troy.appendChild(run);
+    run.addEventListener('click', function () {
+      run.disabled = true;
+      if (always) { result(troy, true); return; }
+      var ask = el('div', 'remedy-ask', '<p>Run the remedy &ldquo;Clear the crash guard&rsquo;s history&rdquo; on this PC?</p>');
+      [['Always allow', 'primary', 'always'], ['Allow once', '', 'once'], ['Decline', '', 'no']].forEach(function (b) {
+        var btn = el('button', b[1], b[0]); btn.type = 'button';
+        btn.addEventListener('click', function () {
+          ask.remove();
+          if (b[2] === 'always') always = true;
+          result(troy, b[2] !== 'no');
+          if (b[2] === 'no') run.disabled = false;
+        });
+        ask.appendChild(btn);
+      });
+      troy.appendChild(ask);
+      ask.querySelector('button').focus();
+    });
+    return troy;
+  };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim(); if (!text || send.disabled) return;
+    var empty = chat.querySelector('.demo-empty'); if (empty) empty.remove();
+    chat.appendChild(el('div', 'msg-user', esc(text)));
+    input.value = ''; send.disabled = true;
+    var wait = el('span', 'thinking', 'Reasoning'); chat.appendChild(wait);
+    setTimeout(function () { wait.remove(); chat.appendChild(answer(text)); send.disabled = false; reset.hidden = false; }, 700);
+  });
+  reset.addEventListener('click', function () {
+    chat.innerHTML = EMPTY; input.value = START; reset.hidden = true; always = false; input.focus();
+  });
+})();
+</script>
+<script>
+// Emergency alert copies on the PC and the phone, linked: acknowledging on either closes both. Nothing is sent.
+(function () {
+  var pc = document.getElementById('alert-demo'), ph = document.getElementById('phone-alert'); if (!pc || !ph) return;
+  var plate = pc.querySelector('.ea'), done = pc.querySelector('.ea-done'), doneText = done.querySelector('span');
+  var phAlert = ph.querySelector('.ph-alert'), phLock = ph.querySelector('.ph-lock'), phMsg = ph.querySelector('.ph-msg'), hint = ph.querySelector('.ph-hint');
+  var set = function (acked, where) {
+    plate.hidden = acked; done.hidden = !acked;
+    phAlert.hidden = acked; phLock.hidden = !acked; ph.classList.toggle('calm', acked);
+    if (acked) {
+      doneText.innerHTML = '&#10003; Acknowledged on the ' + where + '. The alert closed on the PC and the phone.';
+      phMsg.textContent = where === 'phone' ? 'Alert acknowledged.' : 'Alert acknowledged on the PC.';
+    } else { hint.hidden = true; }
+  };
+  plate.querySelector('button').addEventListener('click', function () { set(true, 'PC'); done.querySelector('button').focus(); });
+  ph.querySelector('.ph-ack').addEventListener('click', function () { set(true, 'phone'); });
+  ph.querySelector('.ph-open').addEventListener('click', function () { hint.hidden = false; });
+  done.querySelector('button').addEventListener('click', function () { set(false); plate.querySelector('button').focus(); });
+})();
+</script>
+<script>
+// Skin picker: shows a screenshot for the chosen skin, stickers on or off, light or dark.
+// To add a skin, add an entry to SKINS with its screenshots; the buttons are built from this list.
+// Keys: 'light stickers', 'light plain', 'dark stickers', 'dark plain'; with stickers: false, just 'light' and 'dark';
+// with modes: false as well (no light or dark mode), just 'only'.
+// Optional tag, like 'In Prototype 155' for skins that already shipped: shown small on the button and in the caption.
+(function () {
+  var box = document.getElementById('skin-try'); if (!box) return;
+  var SKINS = [
+    { id: 'postcard', name: 'Postcard', shots: {
+      'light stickers': { src: 'postcard-skin-stickers.jpg?v=2', cap: 'Bold black outlines, hard shadows and a hand-drawn blue grid, with pixel hearts, sparkles and starbursts on the desktop. Theme: IntelliJ Light.',
+        alt: 'The Triton desktop with the Postcard skin in light mode and stickers on: a blue hand-drawn grid with pixel hearts, yellow sparkles and dark blue starbursts, and Echelon Center open on Appearance with a bold black outline and a hard shadow' },
+      'light plain': { src: 'postcard-skin.jpg?v=2', cap: 'The same skin with Stickers unticked: just the grid, the outlines and the hard shadows. Theme: IntelliJ Light.',
+        alt: 'The Triton desktop with the Postcard skin in light mode and stickers off: a blue hand-drawn grid, and Echelon Center open on Appearance with a bold black outline and a hard shadow' },
+      'dark stickers': { src: 'postcard-skin-dark.jpg?v=2', cap: 'In dark mode the grid turns a deeper blue, and the stickers stay. Theme: Nord.',
+        alt: 'The Triton desktop with the Postcard skin in dark mode with the Nord theme and stickers on: a deeper blue grid with hearts, sparkles and starbursts, and a dark Echelon Center window on Appearance' },
+      'dark plain': { src: 'postcard-skin-dark-plain.jpg', cap: 'Dark mode with Stickers unticked: the deeper blue grid on its own. Theme: One Dark.',
+        alt: 'The Triton desktop with the Postcard skin in dark mode with the One Dark theme and stickers off: a deeper blue hand-drawn grid, and a dark Echelon Center window with a light outline and a hard shadow' }
+    } },
+    { id: 'liquid-glass', name: 'Liquid Glass', stickers: false, shots: {
+      'light': { src: 'liquid-glass-skin-light.jpg', cap: 'Soft, rounded and glassy: round window buttons, pill-shaped tabs, buttons and lists, and a light frosted window. Theme: IntelliJ Light +.',
+        alt: 'The Triton desktop with the Liquid Glass skin in light mode: Echelon Center with round window buttons, pill-shaped tabs and buttons and a light frosted window, on a pale blueprint backdrop' },
+      'dark': { src: 'liquid-glass-skin-dark.jpg', cap: 'The same rounded glass in dark mode, here with a warm red accent. Theme: GitHub Dark.',
+        alt: 'The Triton desktop with the Liquid Glass skin in dark mode with the GitHub Dark theme: a dark rounded Echelon Center window with pill-shaped controls and red highlights, on a dark red blueprint backdrop' }
+    } },
+    { id: 'modern', name: 'Modern', tag: 'In Prototype 155', stickers: false, shots: {
+      'light': { src: 'modern-skin-light.jpg', cap: 'Flat and square: square window buttons, thin borders and plain controls. Theme: IntelliJ Light.',
+        alt: 'The Triton desktop with the Modern skin in light mode: Echelon Center with square window buttons and thin borders, on a pale blue blueprint backdrop' },
+      'dark': { src: 'modern-skin-dark.jpg', cap: 'The flat Modern look in dark mode. Theme: Nord.',
+        alt: 'The Triton desktop with the Modern skin in dark mode with the Nord theme: a dark flat Echelon Center window with square window buttons, on a dark blueprint backdrop' }
+    } },
+    { id: 'win95', name: 'Windows 95', tag: 'In Prototype 155', stickers: false, modes: false, shots: {
+      'only': { src: 'win95-skin.jpg', cap: 'Grey bevelled windows, a classic title bar, a teal desktop and a Start taskbar. It has one look, with no light or dark mode. Theme: Material Oceanic.',
+        alt: 'The Triton desktop with the Windows 95 skin: a teal desktop, a grey bevelled Echelon Center window with a teal title bar, a Cassette Player window, and a classic taskbar with a Start button' }
+    } }
+  ];
+  var skinSeg = box.querySelector('[data-skins]'), sticker = box.querySelector('[data-stickers]');
+  var modeBtns = Array.prototype.slice.call(box.querySelectorAll('[data-mode]'));
+  var link = box.querySelector('.skin-shot'), img = link.querySelector('img'), cap = box.querySelector('.skin-cap');
+  var state = { skin: SKINS[0], mode: 'light', stickers: true };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  var stickerLabel = sticker.closest('label'), modeSeg = box.querySelector('[data-modes]');
+  var render = function () {
+    // A skin without stickers (stickers: false) uses the keys 'light' and 'dark', and the Stickers box is hidden.
+    var hasStickers = state.skin.stickers !== false, hasModes = state.skin.modes !== false;
+    stickerLabel.hidden = !hasStickers; modeSeg.hidden = !hasModes;
+    var want = !hasModes ? 'only' : hasStickers ? state.mode + (state.stickers ? ' stickers' : ' plain') : state.mode;
+    var other = hasStickers ? state.mode + (state.stickers ? ' plain' : ' stickers') : '';
+    var shot = state.skin.shots[want], note = '';
+    if (!shot && other && state.skin.shots[other]) {
+      shot = state.skin.shots[other];
+      note = ' No screenshot ' + (state.stickers ? 'with' : 'without') + ' stickers in ' + state.mode + ' mode yet, so this one is ' + (state.stickers ? 'without' : 'with') + ' them.';
+    }
+    if (!shot) { shot = state.skin.shots[Object.keys(state.skin.shots)[0]]; note = ' No ' + state.mode + ' mode screenshot yet.'; }
+    var label = state.skin.name + (hasModes ? ', ' + state.mode : '') + (hasStickers ? ', ' + (state.stickers ? 'with' : 'without') + ' stickers.' : '.');
+    if (state.skin.tag) label += ' ' + state.skin.tag + '.';
+    cap.innerHTML = '<b>' + esc(label) + '</b> ' + esc(shot.cap + note);
+    if (img.getAttribute('src') !== shot.src) {
+      img.classList.add('loading');
+      img.onload = function () { img.classList.remove('loading'); };
+      img.src = shot.src; img.alt = shot.alt; link.href = shot.src;
+    }
+    Array.prototype.forEach.call(skinSeg.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-skin') === state.skin.id ? 'true' : 'false'); });
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.mode ? 'true' : 'false'); });
+    sticker.checked = state.stickers;
+  };
+  SKINS.forEach(function (sk) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = sk.name; b.setAttribute('data-skin', sk.id);
+    if (sk.tag) { var t = document.createElement('small'); t.textContent = sk.tag; b.appendChild(t); }
+    b.addEventListener('click', function () { state.skin = sk; render(); });
+    skinSeg.appendChild(b);
+  });
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); render(); }); });
+  sticker.addEventListener('change', function () { state.stickers = sticker.checked; render(); });
+  render();
+  // warm the other screenshots once the page is idle, so switching is instant
+  window.addEventListener('load', function () {
+    setTimeout(function () { SKINS.forEach(function (sk) { Object.keys(sk.shots).forEach(function (k) { new Image().src = sk.shots[k].src; }); }); }, 1500);
+  });
+})();
+</script>
+<script>
+// Section rail: highlights the section you're reading. Purely visual; the links work without it.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail .toc a[href^="#"]')); if (!links.length) return;
+  var items = links.map(function (a) { var h = document.getElementById(a.getAttribute('href').slice(1)); return { a: a, s: h && h.closest('section') }; }).filter(function (i) { return i.s; });
+  var current = null, ticking = false;
+  var update = function () {
+    ticking = false;
+    var line = window.innerHeight * 0.3, on = null;
+    items.forEach(function (i) { if (i.s.getBoundingClientRect().top <= line) on = i; });
+    // at the very bottom the last short sections can't reach the line, so the last one wins
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = items[items.length - 1];
+    if (on === current) return;
+    if (current) { current.a.classList.remove('is-active'); current.a.removeAttribute('aria-current'); }
+    current = on;
+    if (on) { on.a.classList.add('is-active'); on.a.setAttribute('aria-current', 'location'); }
+  };
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script src="../lightbox.js?v=1" defer></script>
+</body>
+</html>
