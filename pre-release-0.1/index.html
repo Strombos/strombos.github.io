@@ -131,9 +131,14 @@
   .shot a:hover { border-color: var(--u-ink-3); }
   .shot img { display: block; width: 100%; height: auto; }
   .shot figcaption { margin-top: var(--s-3); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
-  /* Two screenshots side by side, columns in proportion to their widths so both are the same height; stacked on phones */
   /* A small screenshot shown at its own size, not stretched */
   .shot-small { max-width: 292px; }
+  /* Text with a small screenshot beside it (Discord); the picture drops below the text on narrow screens */
+  .side-shot { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: var(--s-6); align-items: start; max-width: 860px; }
+  .side-shot > p { margin: 0 !important; font-size: 17px; }
+  .side-shot > .shot { margin: 4px 0 0; }
+  @media (max-width: 760px) { .side-shot { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+  /* Two screenshots side by side, columns in proportion to their widths so both are the same height; stacked on phones */
   .shot-pair { display: grid; grid-template-columns: 900fr 560fr; gap: var(--s-3); align-items: start; }
 
   /* ---- Luca: his orb and a link to his own page, in his lantern orange ---- */
@@ -540,11 +545,13 @@
     <div class="doc">
       <div class="f-meta">Connectivity</div>
       <h2 id="discord">Discord Rich Presence</h2>
-      <p>Your Discord status shows &ldquo;Playing Triton&rdquo; or &ldquo;Using &lt;app&gt;&rdquo;, with the elapsed time. Only app names are shared, never window titles. It works without any setup, and you can turn it off in <strong>Connectivity &rarr; Discord</strong>.</p>
-      <figure class="shot shot-small">
-        <a href="discord-rich-presence.png"><img src="discord-rich-presence.png" width="292" height="134" alt="A Discord profile card under Playing: the Triton logo, Triton, On the desktop, 4 apps open, and an elapsed time of 4:39:49"></a>
-        <figcaption>Triton on a Discord profile: on the desktop with 4 apps open.</figcaption>
-      </figure>
+      <div class="side-shot">
+        <p>Your Discord status shows &ldquo;Playing Triton&rdquo; or &ldquo;Using &lt;app&gt;&rdquo;, with the elapsed time. Only app names are shared, never window titles. It works without any setup, and you can turn it off in <strong>Connectivity &rarr; Discord</strong>.</p>
+        <figure class="shot shot-small">
+          <a href="discord-rich-presence.png"><img src="discord-rich-presence.png" width="292" height="134" alt="A Discord profile card under Playing: the Triton logo, Triton, On the desktop, 4 apps open, and an elapsed time of 4:39:49"></a>
+          <figcaption>Triton on a Discord profile: on the desktop with 4 apps open.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
