@@ -74,6 +74,12 @@
   .btn-ghost { border-color: var(--u-rule-strong); color: var(--u-ink); }
   .btn-ghost:hover { border-color: var(--u-ink-3); color: #FFFFFF; }
 
+  /* Desktop screenshot under the hero text: full width, opens in the image viewer */
+  .hero-shot { margin: var(--s-8) 0 0; }
+  .hero-shot a { display: block; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--u-rule-strong); background: var(--u-surface); transition: border-color 0.2s ease; }
+  .hero-shot a:hover { border-color: var(--u-ink-3); }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  .hero-shot figcaption { margin-top: var(--s-3); font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
   .spec { margin: 0; border-top: 1px solid var(--u-rule-strong); }
   .spec div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--u-rule); }
   .spec dt { font-family: var(--mono); font-size: var(--t-xs); line-height: 1.9; color: var(--u-ink-3); }
@@ -262,6 +268,8 @@
     .up { padding: 0 var(--s-4) var(--s-9); }
     .up-hero { padding: var(--s-7) 0 var(--s-7); }
     .hero-grid { margin-top: var(--s-5); }
+    .hero-shot { margin-top: var(--s-7); }
+    .hero-shot a { border-radius: var(--r-md); }
     .hero-grid .lead { font-size: var(--t-base); }
     .actions .btn { flex: 1 1 auto; }
     .topbar .brand a + a { display: none; }
@@ -320,6 +328,10 @@
         <div><dt>Status</dt><dd>In development</dd></div>
       </dl>
     </div>
+    <figure class="hero-shot">
+      <a href="desktop-prototype-156.png"><img src="desktop-prototype-156.png" width="1920" height="1080" alt="The Triton desktop in Prototype 156: a slate blueprint backdrop with a dotted grid, lettered and numbered edges and a title block reading Triton, dotted field, Prototype 156. A large clock shows Wednesday, December 16, 22:27 above a small media player strip, desktop icons for Meridian, Troy, Calendar, Folder Explorer, Programs and Trash sit on the left with a pixel-art character on Folder Explorer, and a Media Player card in the corner plays Beyond the Blue"></a>
+      <figcaption>The Triton desktop in Prototype 156.</figcaption>
+    </figure>
   </header>
 
   <div class="up-body">
