@@ -132,6 +132,8 @@
   .shot img { display: block; width: 100%; height: auto; }
   .shot figcaption { margin-top: var(--s-3); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
   /* Two screenshots side by side, columns in proportion to their widths so both are the same height; stacked on phones */
+  /* A small screenshot shown at its own size, not stretched */
+  .shot-small { max-width: 305px; }
   .shot-pair { display: grid; grid-template-columns: 900fr 560fr; gap: var(--s-3); align-items: start; }
 
   /* ---- Luca: his orb and a link to his own page, in his lantern orange ---- */
@@ -539,6 +541,10 @@
       <div class="f-meta">Connectivity</div>
       <h2 id="discord">Discord Rich Presence</h2>
       <p>Your Discord status shows &ldquo;Playing Triton&rdquo; or &ldquo;Using &lt;app&gt;&rdquo;, with the elapsed time. Only app names are shared, never window titles. It works without any setup, and you can turn it off in <strong>Connectivity &rarr; Discord</strong>.</p>
+      <figure class="shot shot-small">
+        <a href="discord-rich-presence.png"><img src="discord-rich-presence.png" width="305" height="146" alt="A Discord profile card under Playing: the Triton logo, Triton, On the desktop, 4 apps open, and an elapsed time of 4:39:49"></a>
+        <figcaption>Triton on a Discord profile: on the desktop with 4 apps open.</figcaption>
+      </figure>
     </div>
   </section>
 
