@@ -131,6 +131,8 @@
   .shot a:hover { border-color: var(--u-ink-3); }
   .shot img { display: block; width: 100%; height: auto; }
   .shot figcaption { margin-top: var(--s-3); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.55; color: var(--u-ink-3); }
+  /* Two screenshots side by side, columns in proportion to their widths so both are the same height; stacked on phones */
+  .shot-pair { display: grid; grid-template-columns: 900fr 560fr; gap: var(--s-3); align-items: start; }
 
   /* ---- Luca: his orb and a link to his own page, in his lantern orange ---- */
   .luca-card .doc { position: relative; }
@@ -281,6 +283,7 @@
     .feature + .feature { margin-top: var(--s-7); }
     .feature + .group-label { margin-top: var(--s-8); }
     .shot { margin: var(--s-5) 0; }
+    .shot-pair { grid-template-columns: minmax(0, 1fr); }
     .luca-orb { width: 80px; height: 80px; margin-left: var(--s-4); }
     .with-phone { grid-template-columns: minmax(0, 1fr); }
     .phone-shot { max-width: 220px; }
@@ -391,8 +394,11 @@
       <div class="f-meta">Folder Explorer</div>
       <h2 id="space-map">Folder Explorer: Space Map side panel</h2>
       <figure class="shot">
-        <a href="space-map-side-panel.jpg"><img src="space-map-side-panel.jpg" width="1462" height="604" alt="Folder Explorer showing drive D:\ on the left, with the Space Map open in a side panel on the right: a folder table with sizes and file counts, a list of file types, and a coloured map of what takes up the space"></a>
-        <figcaption>Folder Explorer with the Space Map open in a side panel.</figcaption>
+        <div class="shot-pair">
+          <a href="folder-explorer-c.png"><img src="folder-explorer-c.png" width="900" height="600" alt="Folder Explorer open on drive C:\, with Quick Access on the left and the drive's folders as icons, and a toolbar with New Folder, Sort, Group and Layout"></a>
+          <a href="space-map-panel.png"><img src="space-map-panel.png" width="560" height="600" alt="The Space Map side panel for C:\: scan details and volume usage at the top, a folder table with sizes and item counts, a list of file types, and a coloured map of what takes up the space"></a>
+        </div>
+        <figcaption>Folder Explorer on C:\, and the Space Map side panel for the same drive.</figcaption>
       </figure>
       <ul>
         <li>Right-click <strong>▦ Space Map</strong> (in the folder toolbar, and the Space Map buttons on the Core Code page) to open the map in a snap panel beside the window. The tab's own view doesn't change.</li>
