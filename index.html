@@ -377,6 +377,18 @@ a{color:#A9CFDB}a:hover{color:#FFFFFF}
       <sc-if value="{{ isWindows }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9D6DD">Windows 11 is Triton's primary platform.</p></sc-if>
       <sc-if value="{{ isLinux }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9D6DD">Linux support is still in beta — some features may not work yet.</p></sc-if>
       <sc-if value="{{ isMac }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9D6DD">Triton runs on macOS, but only partly — some features don't work there yet.</p></sc-if>
+      <sc-if value="{{ isMac }}" hint-placeholder-val="{{ false }}"><div id="mac-motion" role="note" aria-labelledby="mac-motion-title" style="display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 10px; border: 1px solid #2A3A46; border-left: 3px solid {{accent}}; background: #10181E; font-size: 14px; line-height: 1.55; color: #A3B1BA">
+        <strong id="mac-motion-title" style="font-size: 15px; font-weight: 600; color: #F2F6F8">Sensitive to motion or flicker?</strong>
+        <p style="margin: 0">Triton uses animations, gradients and dark colours, and on some setups people notice a faint shimmer or a sense of movement. It's most common on Apple silicon Macs (M1 and later) connected to a non-Apple monitor over HDMI. It comes from how the Mac sends its picture to the monitor, not from Triton, so other apps can show it too.</p>
+        <p style="margin: 0">If you notice it, or you're prone to motion sickness or migraines:</p>
+        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+          <li><strong style="font-weight: 600; color: #F2F6F8">Calm Triton's motion:</strong> in Settings → Accessibility → Anti motion sickness, tick <strong style="font-weight: 600; color: #F2F6F8">Enable all</strong>. <a href="docs/triton/accessibility/anti-motion-sickness/">What it changes</a></li>
+          <li><strong style="font-weight: 600; color: #F2F6F8">Use DisplayPort instead of HDMI.</strong> A USB-C to DisplayPort cable usually gives a cleaner signal.</li>
+          <li><strong style="font-weight: 600; color: #F2F6F8">Turn off the Mac's dithering</strong> with <a href="https://github.com/aiaf/Stillcolor">Stillcolor</a>, a free, open-source menu bar app for Apple silicon Macs.</li>
+          <li><strong style="font-weight: 600; color: #F2F6F8">Check the monitor's own settings.</strong> Dynamic contrast and overdrive (on ASUS monitors: ASCR and Trace Free) can add shimmer.</li>
+        </ul>
+        <p style="margin: 0">If you start to feel unwell, stop and take a break.</p>
+      </div></sc-if>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 20px">
