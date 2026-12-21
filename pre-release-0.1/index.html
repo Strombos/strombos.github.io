@@ -74,6 +74,21 @@
   .btn-ghost { border-color: var(--u-rule-strong); color: var(--u-ink); }
   .btn-ghost:hover { border-color: var(--u-ink-3); color: #FFFFFF; }
 
+  /* Split Download button: the main part downloads the default, the arrow opens a menu of builds */
+  .split { position: relative; display: inline-flex; }
+  .split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .split-toggle { min-width: 44px; padding: 0 12px; border-left: 1px solid rgba(6, 16, 20, 0.28); border-top-left-radius: 0; border-bottom-left-radius: 0; cursor: pointer; }
+  .split-toggle svg { transition: transform 0.2s var(--ease); }
+  .split-toggle:hover svg { transform: none; }
+  .split-toggle[aria-expanded="true"] svg, .split-toggle[aria-expanded="true"]:hover svg { transform: rotate(180deg); }
+  .split-menu { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; width: min(360px, calc(100vw - 32px)); padding: 6px; border-radius: var(--r-lg); border: 1px solid var(--u-rule-strong); background: var(--u-surface); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5); }
+  .dl-opt { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: var(--r-md); color: var(--u-ink); text-decoration: none; }
+  .dl-opt:hover, .dl-opt:focus-visible { background: var(--u-surface-2); color: #FFFFFF; }
+  .dl-opt b { font-size: 15px; font-weight: 600; }
+  .dl-opt span { font-size: 13px; line-height: 1.45; color: var(--u-ink-3); }
+  .dl-sum { display: block; margin: 2px 6px 4px; padding: 8px 6px 4px; border-top: 1px solid var(--u-rule); font-family: var(--mono); font-size: 12px; color: var(--u-ink-3); text-decoration: underline; text-decoration-color: var(--u-rule-strong); text-underline-offset: 3px; }
+  .dl-sum:hover { color: var(--u-ink); }
+
   /* Desktop screenshot under the hero text: full width, opens in the image viewer */
   .hero-shot { margin: var(--s-8) 0 0; }
   .hero-shot a { display: block; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--u-rule-strong); background: var(--u-surface); transition: border-color 0.2s ease; }
@@ -281,6 +296,8 @@
     .hero-shot a { border-radius: var(--r-md); }
     .hero-grid .lead { font-size: var(--t-base); }
     .actions .btn { flex: 1 1 auto; }
+    .actions .split { flex: 1 1 100%; }
+    .actions .split-toggle { flex: 0 0 auto; }
     .topbar .brand a + a { display: none; }
     .topbar .links > a:first-of-type { display: inline-flex; }
     .topbar .links > a[aria-current] { display: none; }
@@ -325,10 +342,19 @@
       <div>
         <p class="lead">The next Triton release is Prototype 156. It follows Prototype 155 · Build 8. Here is what&rsquo;s coming in it, section by section.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="../#download">Download Prototype 155<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
+          <!-- Download: Prototype 155 is the default; the arrow opens a menu with the experimental build (script at the end) -->
+          <div class="split" data-split>
+            <a class="btn btn-primary split-main" href="../#download">Download Prototype 155<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
+            <button type="button" class="btn btn-primary split-toggle" aria-expanded="false" aria-controls="dl-menu" aria-label="More downloads"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="split-menu" id="dl-menu" hidden>
+              <a class="dl-opt" href="../#download"><b>Prototype 155 &middot; Build 8</b><span>Current release, on the download page</span></a>
+              <a class="dl-opt" href="https://downloads.strombos.dev/pr01-exp-1221/triton.jar"><b>Experimental Pre-Release 0.1 (1221 Build)</b><span>Experimental, may have issues &middot; .jar &middot; 1.86&nbsp;GB</span></a>
+              <a class="dl-sum" href="https://downloads.strombos.dev/pr01-exp-1221/SHA256SUMS.txt">SHA-256 for the experimental build</a>
+            </div>
+          </div>
           <a class="btn btn-ghost" href="../docs/">Read the docs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
         </div>
-        <p class="hero-note">Pre-Release 0.1 isn&rsquo;t out yet. The download is the current release, Prototype 155.</p>
+        <p class="hero-note">Pre-Release 0.1 isn&rsquo;t out yet. The download is the current release, Prototype 155. An experimental build of 0.1 is in the arrow menu: it may have issues.</p>
       </div>
       <dl class="spec">
         <div><dt>Release</dt><dd>Pre-Release 0.1</dd></div>
@@ -1038,6 +1064,21 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+</script>
+<script>
+// Split Download button: the arrow opens and closes the menu of builds. Esc or a click outside closes it.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-split]'), function (box) {
+    var btn = box.querySelector('.split-toggle'), menu = box.querySelector('.split-menu');
+    var set = function (open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    btn.addEventListener('click', function () { var open = menu.hidden; set(open); if (open) menu.querySelector('a').focus(); });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !box.contains(e.target)) set(false); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); e.preventDefault(); }
+    });
+    box.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+  });
 })();
 </script>
 <script src="../lightbox.js?v=1" defer></script>
