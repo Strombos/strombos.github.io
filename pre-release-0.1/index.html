@@ -109,8 +109,9 @@
   .dl-opt:hover, .dl-opt:focus-visible { background: var(--u-surface-2); color: #FFFFFF; }
   .dl-opt b { font-size: 15px; font-weight: 600; }
   .dl-opt span { font-size: 13px; line-height: 1.45; color: var(--u-ink-3); }
-  .dl-sum { display: block; margin: 2px 6px 4px; padding: 8px 6px 4px; border-top: 1px solid var(--u-rule); font-family: var(--mono); font-size: 12px; color: var(--u-ink-3); text-decoration: underline; text-decoration-color: var(--u-rule-strong); text-underline-offset: 3px; }
-  .dl-sum:hover { color: var(--u-ink); }
+  .dl-sum { display: block; margin: 2px 6px 4px; padding: 8px 6px 4px; border-top: 1px solid var(--u-rule); font-family: var(--mono); font-size: 12px; color: var(--u-ink-3); }
+  .dl-sum a { color: inherit; text-decoration: underline; text-decoration-color: var(--u-rule-strong); text-underline-offset: 3px; }
+  .dl-sum a:hover, .dl-sum a:focus-visible { color: var(--u-ink); }
 
   /* Desktop screenshot under the hero text: full width, opens in the image viewer */
   .hero-shot { margin: var(--s-8) 0 0; }
@@ -373,15 +374,16 @@
             <button type="button" class="btn btn-primary split-toggle" aria-expanded="false" aria-controls="dl-menu" aria-label="More downloads"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="split-menu" id="dl-menu" hidden>
               <a class="dl-opt" href="../#download"><b>Prototype 155 &middot; Build 8</b><span>Current release, on the download page</span></a>
-              <a class="dl-opt" href="https://downloads.strombos.dev/pr01-exp-1221/triton.jar"><b>Experimental Pre-Release 0.1 (1221 Build)</b><span>Experimental, may have issues &middot; .jar &middot; 1.86&nbsp;GB</span></a>
-              <a class="dl-sum" href="https://downloads.strombos.dev/pr01-exp-1221/SHA256SUMS.txt">SHA-256 for the experimental build</a>
+              <a class="dl-opt" href="https://downloads.strombos.dev/pr01-exp-1222a/triton.jar"><b>Experimental Pre-Release 0.1 (1222A Build)</b><span>Newest experimental build, may have issues &middot; .jar &middot; 1.86&nbsp;GB</span></a>
+              <a class="dl-opt" href="https://downloads.strombos.dev/pr01-exp-1221/triton.jar"><b>Experimental Pre-Release 0.1 (1221 Build)</b><span>Previous experimental build &middot; .jar &middot; 1.86&nbsp;GB</span></a>
+              <p class="dl-sum">SHA-256: <a href="https://downloads.strombos.dev/pr01-exp-1222a/SHA256SUMS.txt">1222A</a> &middot; <a href="https://downloads.strombos.dev/pr01-exp-1221/SHA256SUMS.txt">1221</a></p>
             </div>
           </div>
           <a class="btn btn-ghost" href="../docs/">Read the docs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
         </div>
-        <p class="hero-note">Pre-Release 0.1 isn&rsquo;t out yet. The download is the current release, Prototype 155. An experimental build of 0.1 is in the arrow menu: it may have issues.</p>
-        <details class="drop" id="changes-1222">
-          <summary><span class="mn-tag" aria-hidden="true">1222</span>What&rsquo;s changed in the 1222 build<span class="mn-more">5 fixes</span><svg class="mn-chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="hero-note">Pre-Release 0.1 isn&rsquo;t out yet. The download is the current release, Prototype 155. Experimental builds of 0.1 are in the arrow menu: they may have issues.</p>
+        <details class="drop" id="changes-1222a">
+          <summary><span class="mn-tag" aria-hidden="true">1222A</span>What&rsquo;s changed in the 1222A build<span class="mn-more">5 fixes</span><svg class="mn-chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="mn-body">
             <h3>Bug fixes</h3>
             <ul>
