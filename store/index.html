@@ -71,6 +71,7 @@
   .row b, .row .two { display: block; overflow-wrap: anywhere; }
   .row b { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--fg-strong); }
   .row .two { margin-top: 2px; font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row .full { display: block; margin-top: 1px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--fg-body); overflow-wrap: anywhere; }
   .row small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--fg-muted); }
   .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
   .rows li { border-top: 1px solid var(--line-faint); }
@@ -138,7 +139,8 @@
   .top .head > div { min-width: 0; }
   .top .logo { width: 88px; height: 88px; }
   .top h1 { font-size: clamp(26px, 3.4vw, 38px); color: #FFFFFF; overflow-wrap: anywhere; }
-  .top .meta { margin: 6px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.84); }
+  .top .full { margin: 6px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35; color: #FFFFFF; overflow-wrap: anywhere; }
+  .top .meta { margin: 4px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.84); }
   .top .pitch { max-width: 62ch; margin: 18px 0 20px; font-size: 17px; line-height: 1.5; color: #FFFFFF; }
   .top .actions { margin-top: 20px; }
   .top .btn { background: #FFFFFF; color: #0A0E11; }
@@ -362,7 +364,7 @@
     var description = str(e.description);
     var p = {
       id: id, type: type, href: '#' + type + '/' + id,
-      name: str(e.name) || id, title: str(e.displayTitle),
+      name: str(e.name) || id, title: str(e.displayTitle) || str(e.name) || id,      // the short title goes in large type, the name under it
       version: str(e.version), size: +e.size || 0, author: str(e.author), date: /^\d{4}-\d{2}-\d{2}$/.test(str(e.updated)) ? str(e.updated) : '', updated: day(e.updated),
       category: str(e.category), categories: list(e.categories).map(str).filter(Boolean),
       line: str(e.tagline) || firstLine(description), description: description,
@@ -407,13 +409,13 @@
     list(idx.skillPacks).forEach(function (e) { keep(readCollection(e, 'skills', list(e && e.include).map(str))); });
     if (!all.length) throw new Error('empty index');
     home = list(idx.home).map(function (s) { return { layout: str(s && s.layout).toLowerCase(), title: str(s && s.title), items: list(s && s.items).map(str) }; });
-    all.sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
+    all.sort(function (a, b) { return a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }); });
   }
 
   // ── pieces both views use ─────────────────────────────────────
   function logo(p) {
     var letter = function () {
-      var l = el('span', 'logo letter', p.name.replace(/^\W+/, '').charAt(0).toUpperCase());
+      var l = el('span', 'logo letter', p.title.replace(/^\W+/, '').charAt(0).toUpperCase());
       l.setAttribute('aria-hidden', 'true');
       return l;
     };
@@ -450,12 +452,12 @@
     if (!p.neverNeeded) {
       var b = button('Open in Triton Store', 'btn', function () { showHow(p); });
       b.setAttribute('aria-haspopup', 'dialog');
-      b.setAttribute('aria-label', 'Open in Triton Store: ' + p.name);
+      b.setAttribute('aria-label', 'Open in Triton Store: ' + p.title);
       row.appendChild(b);
     }
     if (p.url) {
       var d = link(p.url, 'Download', 'text-btn');
-      d.setAttribute('aria-label', 'Download ' + p.name + (p.size ? ', ' + bytes(p.size) : '') + ', from GitHub');
+      d.setAttribute('aria-label', 'Download ' + p.title + (p.size ? ', ' + bytes(p.size) : '') + ', from GitHub');
       row.appendChild(d);
     }
     return row;
@@ -476,19 +478,19 @@
   function showHow(p) {
     var d = $('how'), ol = el('ol');
     d.textContent = '';
-    var h = el('h2', null, 'Get ' + p.name + ' in Triton Store');
+    var h = el('h2', null, 'Get ' + p.title + ' in Triton Store');
     h.id = 'how-h';
     add(d, h, el('p', null, 'Triton can’t be opened from a web page yet, so open the store there yourself.'));
     add(ol, el('li', null, 'Start Triton, sign in and open Triton Store.'));
     var li = el('li');
     if (p.kind === 'bundle') {
-      add(li, document.createTextNode('On Discover, scroll to Bundles and choose '), el('b', null, p.name), document.createTextNode('.'));
+      add(li, document.createTextNode('On Discover, scroll to Bundles and choose '), el('b', null, p.title), document.createTextNode('.'));
     } else if (p.kind === 'pack') {
-      add(li, document.createTextNode('On Discover, open '), el('b', null, p.name), document.createTextNode(' from the pictures at the top.'));
+      add(li, document.createTextNode('On Discover, open '), el('b', null, p.title), document.createTextNode(' from the pictures at the top.'));
     } else if (p.kind === 'skills') {
-      add(li, document.createTextNode('Open Skills and find '), el('b', null, p.name), document.createTextNode('.'));
+      add(li, document.createTextNode('Open Skills and find '), el('b', null, p.title), document.createTextNode('.'));
     } else {
-      add(li, document.createTextNode('Search for '), el('b', null, p.name), document.createTextNode('.'));
+      add(li, document.createTextNode('Search for '), el('b', null, p.title), document.createTextNode('.'));
     }
     add(ol, li);
     add(ol, el('li', null, p.kind === 'pack' ? 'Choose Get next to each item you want.' : p.kind === 'skills' ? 'Download the pack and pick the skills you want.'
@@ -499,7 +501,7 @@
     add(d, foot);
     var row = el('div', 'actions');
     var done = button('Close', 'btn', function () { d.close(); });
-    add(row, done, p.type !== 'collection' ? copyButton(p.name, 'Copy the name') : null, p.url ? link(p.url, 'Download instead', 'text-btn') : null);
+    add(row, done, p.type !== 'collection' ? copyButton(p.title, 'Copy the name') : null, p.url ? link(p.url, 'Download instead', 'text-btn') : null);
     add(d, row);
     d.showModal();
     done.focus();
@@ -588,7 +590,7 @@
 
   // ── cards ─────────────────────────────────────────────────────
   function row(p, detail) {
-    var t = add(el('span', 'txt'), el('b', null, p.name), p.line ? el('span', 'two', p.line) : null);
+    var t = add(el('span', 'txt'), el('b', null, p.title), detail && p.title !== p.name ? el('span', 'full', p.name) : null, p.line ? el('span', 'two', p.line) : null);
     if (detail) add(t, el('small', null, [meta(p), p.min && 'Triton ' + buildText(p.min) + ' or newer'].filter(Boolean).join(' · ')));
     else if (!p.line) add(t, el('span', 'two', meta(p)));
     return add(link(p.href, null, 'row'), logo(p), t, view());
@@ -601,7 +603,7 @@
   function hero(p) {
     var a = link(p.href, null, 'hero');
     return add(a, p.banner ? art(p.banner, a) : null,
-      add(el('div', 'hero-t'), el('span', 'kick', p.type === 'collection' ? p.category : typeOf(p.type).one + ' · ' + p.category), el('h2', null, p.title || p.name)),
+      add(el('div', 'hero-t'), el('span', 'kick', p.type === 'collection' ? p.category : typeOf(p.type).one + ' · ' + p.category), el('h2', null, p.title)),
       add(el('div', 'hero-f'), logo(p), el('span', 'txt', p.line || meta(p)), view()));
   }
   function show(p) {
@@ -702,7 +704,7 @@
     TYPES.forEach(function (k) {
       var some = its.filter(function (p) { return p.type === k.id; });
       if (!some.length) return;
-      if (words.length) some.sort(function (a, b) { return (b.name.toLowerCase().indexOf(words[0]) >= 0) - (a.name.toLowerCase().indexOf(words[0]) >= 0); });
+      if (words.length) some.sort(function (a, b) { return ((b.title + ' ' + b.name).toLowerCase().indexOf(words[0]) >= 0) - ((a.title + ' ' + a.name).toLowerCase().indexOf(words[0]) >= 0); });
       var g = el('section', 'group'), h = el('h2', null, k.name), pictured = some.filter(function (p) { return p.banner; }), plain = some.filter(function (p) { return !p.banner; });
       if (!single) { h.id = 'group-' + k.id; g.setAttribute('aria-labelledby', h.id); add(g, h); }
       if (pictured.length && !words.length) {
@@ -823,7 +825,7 @@
   }
 
   function renderItem(p) {
-    var box = $('item'), t = typeOf(p.type), h = el('h1', null, p.name), head = el('div'), top = el('div', 'top'), text = el('div', 'top-t');
+    var box = $('item'), t = typeOf(p.type), h = el('h1', null, p.title), head = el('div'), top = el('div', 'top'), text = el('div', 'top-t');
     box.textContent = '';
     h.tabIndex = -1;
     add(box, link('#' + t.id, 'All ' + t.name.toLowerCase(), 'text-btn'));
@@ -832,7 +834,7 @@
       img.addEventListener('error', function () { a.remove(); });
       add(top, add(a, img));
     } else if (p.logo) art(p.logo, top);                    // only for its colour
-    add(text, add(el('div', 'head'), logo(p), add(head, h, el('p', 'meta', meta(p, true)))));
+    add(text, add(el('div', 'head'), logo(p), add(head, h, p.title !== p.name ? el('p', 'full', p.name) : null, el('p', 'meta', p.type === 'collection' ? meta(p, true) : [p.author, p.category].filter(Boolean).join(' · ')))));
     if (p.line) add(text, el('p', 'pitch', p.line));
     if (p.neverNeeded) add(text, el('p', 'pitch', needsTriton(p)));
     add(box, add(top, add(text, actions(p))));
@@ -848,7 +850,7 @@
       var shots = el('ul', 'shots');
       p.shots.forEach(function (s, i) {
         var a = link(s), img = el('img');
-        img.alt = p.name + ', screenshot ' + (i + 1); img.loading = 'lazy';
+        img.alt = p.title + ', screenshot ' + (i + 1); img.loading = 'lazy';
         img.addEventListener('error', function () { a.parentNode.remove(); });
         img.src = s;
         add(shots, add(el('li'), add(a, img)));
@@ -903,7 +905,7 @@
     markSide(typed ? '?' : place.item ? place.type : place.key);
     if (isHome) { document.title = 'Triton Store'; return $('home-h'); }
     if (!isItem) { document.title = renderList() + ' · Triton Store'; return $('list-h'); }
-    document.title = (p ? p.name : 'Not found') + ' · Triton Store';
+    document.title = (p ? p.title : 'Not found') + ' · Triton Store';
     if (p) return renderItem(p);
     $('state').textContent = '';
     add($('state'), el('p', null, 'There is no item called “' + place.item + '” in the store right now.'), link('#', 'Go to Discover', 'text-btn'));
